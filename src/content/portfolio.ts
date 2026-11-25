@@ -12,12 +12,8 @@ export const profile = {
   tagline:
     "Mechanical engineer turned full-stack builder. I ship Solana DeFi products, AI agent systems and apps made for Malaysians.",
   location: "Malaysia",
-  /**
-   * Profile photo. Put your image in the /public folder (for example public/me.jpg)
-   * and change this to "/me.jpg". Use "" to show your initials instead.
-   */
-  // TODO(aiman): replace the placeholder with your photo.
-  photo: "/photo-placeholder.svg",
+  /** Profile photo in /public. Use "" to show your initials instead. */
+  photo: "/me.webp",
   about: [
     "I studied Mechanical Engineering at UTM, interned as a process engineer at Coherent, then fell down the crypto rabbit hole. Six years later I build the products I wish existed.",
     "Today I lead the MeteoraMY community, serve as a Jupiter Global Ambassador and run Twentifo Ventures, where I design, build and ship production apps on my own: from a non-custodial gold app on Solana to a court booking system and a Malay medical education site.",
