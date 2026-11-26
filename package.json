@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "preview:cloudflare": "next build && wrangler dev",
-    "deploy:cloudflare": "next build && wrangler deploy"
+    "deploy:cloudflare": "SITE_URL=https://noraimanaliff.noraimanaliff-portfolio.workers.dev next build && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^1.80.0",
