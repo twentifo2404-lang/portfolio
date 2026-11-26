@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // A Worker with no code: Cloudflare serves the static export in out/ from its edge.
+  "name": "noraimanaliff",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./out",
+    // /plain serves plain.html; unknown paths get the exported 404 page.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,0 +1,5 @@
+# Cloudflare picks content types from file extensions, and these generated images have none.
+/opengraph-image
+  Content-Type: image/png
+/apple-icon
+  Content-Type: image/png

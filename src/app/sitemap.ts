@@ -7,3 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}${PLAIN_PATH}`, changeFrequency: "monthly", priority: 0.8 },
   ];
 }
+
+// Static export: render this once at build time.
+export const dynamic = "force-static";

@@ -1,9 +1,15 @@
 import { education, email, profile, projects, socials, stack } from "@/content/portfolio";
 
-/** Absolute site URL. Vercel sets the production domain for us; locally it's the dev server. */
-export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+/**
+ * Absolute site URL, baked into the static build (canonical links, sitemap, share images).
+ * Set SITE_URL when building for Cloudflare; on Vercel the production domain is used; locally the dev server.
+ */
+export const siteUrl = (
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+).replace(/\/$/, "");
 
 export const PLAIN_PATH = "/plain";
 
