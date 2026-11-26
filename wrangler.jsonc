@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // A Worker with no code: Cloudflare serves the static export in out/ from its edge.
   "name": "noraimanaliff",
+  // Not a secret: tells CI which Cloudflare account to deploy to.
+  "account_id": "fdc44cee172bb0b4e2718bc29ff69115",
   "compatibility_date": "2026-11-26",
   "assets": {
     "directory": "./out",
