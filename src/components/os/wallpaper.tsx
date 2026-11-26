@@ -78,6 +78,8 @@ function Photos({ active, origin }: { active: PhotoId; origin?: { x: number; y: 
             src={p.src}
             alt=""
             draggable={false}
+            // Drop the reveal once it has played, so nothing can ever replay it.
+            onAnimationEnd={() => isActive && setShown((s) => ({ ...s, prev: s.active }))}
             className={`absolute inset-0 h-full w-full object-cover ${isActive && shown.prev !== shown.active ? "wp-reveal" : ""}`}
             style={
               {

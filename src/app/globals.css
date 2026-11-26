@@ -788,24 +788,23 @@ button.mb-item:hover,
 .wp-parallax {
   position: absolute;
   inset: -28px;
-  transform: translate3d(calc(var(--px, 0) * -16px), calc(var(--py, 0) * -12px), 0);
 }
 .cursor-light {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(560px circle at var(--mx, -999px) var(--my, -999px), rgb(255 255 255 / 0.2), transparent 60%);
+  /* A fixed 1120px light, moved with background-position from JS; starts off-screen. */
+  background: radial-gradient(circle closest-side, rgb(255 255 255 / 0.2), transparent) -2000px -2000px / 1120px 1120px no-repeat;
   mix-blend-mode: soft-light;
 }
 /* A specular glint slides across the dock glass under the cursor. */
 .dock { position: relative; }
-.dock::after {
-  content: "";
+.dock-glint {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(140px circle at calc(var(--mx, -999px) - var(--dock-left, 0px)) 0, rgb(255 255 255 / 0.35), transparent 70%);
+  background: radial-gradient(circle closest-side, rgb(255 255 255 / 0.35), transparent) -2000px -140px / 280px 280px no-repeat;
   mix-blend-mode: overlay;
 }
 

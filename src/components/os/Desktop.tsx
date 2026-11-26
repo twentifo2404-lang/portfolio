@@ -186,7 +186,9 @@ export default function Desktop() {
     return () => window.removeEventListener("pointerdown", press, true);
   }, []);
 
-  // Cursor light + wallpaper parallax, written straight to CSS variables so React never re-renders for it.
+  // Cursor light, dock glint and wallpaper parallax, written straight to the few elements that use them so
+  // React never re-renders for it. Nothing is set on the root: Safari restarts var()-based animations
+  // anywhere below an element whose inherited custom properties change.
   useEffect(() => {
     if (phase !== "on" || reducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
     const cur = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -195,14 +197,16 @@ export default function Desktop() {
     const tick = () => {
       cur.x += (goal.x - cur.x) * 0.12;
       cur.y += (goal.y - cur.y) * 0.12;
-      const el = rootRef.current;
-      if (el) {
-        el.style.setProperty("--mx", `${cur.x.toFixed(1)}px`);
-        el.style.setProperty("--my", `${cur.y.toFixed(1)}px`);
-        el.style.setProperty("--px", ((cur.x / window.innerWidth) * 2 - 1).toFixed(4));
-        el.style.setProperty("--py", ((cur.y / window.innerHeight) * 2 - 1).toFixed(4));
-        const dock = el.querySelector(".dock");
-        if (dock) el.style.setProperty("--dock-left", `${dock.getBoundingClientRect().left.toFixed(1)}px`);
+      const root = rootRef.current;
+      if (root) {
+        const px = (cur.x / window.innerWidth) * 2 - 1;
+        const py = (cur.y / window.innerHeight) * 2 - 1;
+        const wp = root.querySelector<HTMLElement>(".wp-parallax");
+        if (wp) wp.style.transform = `translate3d(${(px * -16).toFixed(2)}px, ${(py * -12).toFixed(2)}px, 0)`;
+        const light = root.querySelector<HTMLElement>(".cursor-light");
+        if (light) light.style.backgroundPosition = `${(cur.x - 560).toFixed(1)}px ${(cur.y - 560).toFixed(1)}px`;
+        const glint = root.querySelector<HTMLElement>(".dock-glint");
+        if (glint) glint.style.backgroundPosition = `${(cur.x - glint.getBoundingClientRect().left - 140).toFixed(1)}px -140px`;
       }
       raf = Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) > 0.3 ? requestAnimationFrame(tick) : 0;
     };
@@ -555,6 +559,7 @@ function Dock({
   return (
     <div className="dock-wrap" style={{ height: DOCK_SPACE }}>
       <div className="dock" onPointerMove={(e) => setMouseX(e.clientX)} onPointerLeave={() => setMouseX(null)}>
+        <span className="dock-glint" aria-hidden />
         {all.map((it) => (
           <DockIcon key={it.key} id={it.key} label={it.label} open={it.open} onClick={it.onClick} scaleFor={scaleFor} base={base}>
             {it.icon}
