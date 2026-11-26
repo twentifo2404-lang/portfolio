@@ -42,9 +42,13 @@ export type AppId =
   | "trash"
   | `project:${string}`;
 
+export type OsEffect = "matrix" | "collapse" | "barrelroll" | "warp";
+
 export type OsApi = {
   open: (id: AppId) => void;
   close: () => void;
+  /** Play a full-screen effect (the terminal's easter eggs). */
+  fx: (name: OsEffect) => void;
 };
 
 type AppDef = {
@@ -518,6 +522,11 @@ function runCommand(raw: string, os: OsApi): string[] | "clear" {
         "contact       how to reach me",
         "clear         clean the screen",
         "exit          close the terminal",
+        "",
+        "matrix        follow the green rain",
+        "warp          jump to lightspeed",
+        "barrelroll    do a barrel roll",
+        "…and one command you really shouldn't run as root.",
       ];
     case "whoami":
       return [profile.name, profile.role, "", profile.tagline];
@@ -547,7 +556,22 @@ function runCommand(raw: string, os: OsApi): string[] | "clear" {
       }
       return [`open: '${arg}' not found. Try 'ls'.`];
     }
+    case "matrix":
+      os.fx("matrix");
+      return ["entering the rain… click anywhere or press Esc to come back."];
+    case "warp":
+    case "hyperspace":
+      os.fx("warp");
+      return ["punch it 🚀"];
+    case "barrelroll":
+    case "roll":
+      os.fx("barrelroll");
+      return ["wheeee!"];
     case "sudo":
+      if (/^rm\s+-(rf|fr)\b/.test(args.join(" ").toLowerCase())) {
+        os.fx("collapse");
+        return ["removing /System…", "removing /Projects…", "removing /gravity…", "uh oh."];
+      }
       return ["Nice try. But if you want root access, try hiring me instead 😉"];
     case "rm":
       return ["Permission denied: this portfolio is load-bearing."];

@@ -1,3 +1,5 @@
+import { useState, type CSSProperties } from "react";
+
 type HillId = "golden" | "day" | "night";
 type WaveId = "aurora" | "ember";
 type PhotoId = "cat-headset" | "cat-coffee" | "cat-earth";
@@ -49,29 +51,48 @@ const palettes: Record<
 };
 
 /** Original illustrated wallpaper: rolling hills with the KL skyline on the horizon. */
-export function Wallpaper({ id }: { id: WallpaperId }) {
-  if (isPhoto(id)) return <Photos active={id} />;
+export function Wallpaper({ id, origin }: { id: WallpaperId; origin?: { x: number; y: number } }) {
+  if (isPhoto(id)) return <Photos active={id} origin={origin} />;
   if (id === "aurora" || id === "ember") return <Waves id={id} />;
   return <Hills id={id} />;
 }
 
-/** All photos stay mounted (so they're preloaded) and cross-fade when the active one changes. */
-function Photos({ active }: { active: PhotoId }) {
+/**
+ * All photos stay mounted (so they're preloaded). A new photo is revealed in a circle that grows from
+ * where the desktop was clicked, on top of the one it replaces.
+ */
+function Photos({ active, origin }: { active: PhotoId; origin?: { x: number; y: number } }) {
+  const [shown, setShown] = useState({ active, prev: active });
+  if (shown.active !== active) setShown({ active, prev: shown.active });
+  const ox = origin ? `${origin.x}px` : "50%";
+  const oy = origin ? `${origin.y}px` : "50%";
   return (
     <div className="absolute inset-0 overflow-hidden bg-black" aria-hidden>
-      {photoWallpapers.map((p) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={p.id}
-          src={p.src}
-          alt=""
-          draggable={false}
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-          style={{ opacity: p.id === active ? 1 : 0, objectPosition: p.position ?? "50% 50%" }}
-        />
-      ))}
+      {photoWallpapers.map((p) => {
+        const isActive = p.id === shown.active;
+        const isPrev = p.id === shown.prev && !isActive;
+        return (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={p.id}
+            src={p.src}
+            alt=""
+            draggable={false}
+            className={`absolute inset-0 h-full w-full object-cover ${isActive && shown.prev !== shown.active ? "wp-reveal" : ""}`}
+            style={
+              {
+                opacity: isActive || isPrev ? 1 : 0,
+                zIndex: isActive ? 2 : isPrev ? 1 : 0,
+                objectPosition: p.position ?? "50% 50%",
+                "--rx": ox,
+                "--ry": oy,
+              } as CSSProperties
+            }
+          />
+        );
+      })}
       {/* Light vignette keeps the menu bar, labels and name readable on busy photos. */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,.35))]" />
+      <div className="absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,.35))]" />
     </div>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BatteryFull, Check, LayoutGrid, Power, Search, Wifi } from "lucide-react";
 import { profile, projects, socials } from "@/content/portfolio";
-import { getApp, type AppId, type OsApi } from "./apps";
+import { getApp, type AppId, type OsApi, type OsEffect } from "./apps";
+import { MatrixRain, useKonami, Warp } from "./effects";
 import { Logo, MacIcon } from "./icons";
 import { photoWallpapers, Wallpaper, wallpapers, type WallpaperId } from "./wallpaper";
 import { Window, type WinState } from "./Window";
@@ -61,6 +62,10 @@ const searchable: AppId[] = [...desktopFolders, "terminal", "trash", ...projectI
 type Phase = "booting" | "on" | "shutting" | "off";
 type Menu = "logo" | "go" | "apps" | null;
 
+/** Where and when the last click landed, so a window can grow out of the icon that opened it. */
+const lastPress = { x: 0, y: 0, t: 0 };
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export default function Desktop() {
   const vp = useViewport();
   const compact = vp.w < 768;
@@ -76,6 +81,9 @@ export default function Desktop() {
   const [launchpad, setLaunchpad] = useState(false);
   const [spotlight, setSpotlight] = useState(false);
   const [wallpaper, setWallpaper] = useState<WallpaperId>(photoWallpapers[0].id);
+  const [wpOrigin, setWpOrigin] = useState<{ x: number; y: number }>();
+  const [effect, setEffect] = useState<OsEffect | "arrive" | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const topZ = (ws: WinState[]) => ws.reduce((m, w) => Math.max(m, w.z), 10) + 1;
 
@@ -107,6 +115,7 @@ export default function Desktop() {
       const h = Math.min(app.height, ah - 16);
       const offset = (wins.length % 6) * 26;
       const key = wins.reduce((m, x) => Math.max(m, x.key), 0) + 1;
+      const origin = performance.now() - lastPress.t < 800 ? { x: lastPress.x, y: lastPress.y } : undefined;
       setWins((ws) => [
         ...ws,
         {
@@ -119,6 +128,7 @@ export default function Desktop() {
           z,
           minimized: false,
           maximized: false,
+          origin,
         },
       ]);
       setFocused(key);
@@ -170,6 +180,67 @@ export default function Desktop() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    const press = (e: PointerEvent) => Object.assign(lastPress, { x: e.clientX, y: e.clientY, t: performance.now() });
+    window.addEventListener("pointerdown", press, true);
+    return () => window.removeEventListener("pointerdown", press, true);
+  }, []);
+
+  // Cursor light + wallpaper parallax, written straight to CSS variables so React never re-renders for it.
+  useEffect(() => {
+    if (phase !== "on" || reducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
+    const cur = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const goal = { ...cur };
+    let raf = 0;
+    const tick = () => {
+      cur.x += (goal.x - cur.x) * 0.12;
+      cur.y += (goal.y - cur.y) * 0.12;
+      const el = rootRef.current;
+      if (el) {
+        el.style.setProperty("--mx", `${cur.x.toFixed(1)}px`);
+        el.style.setProperty("--my", `${cur.y.toFixed(1)}px`);
+        el.style.setProperty("--px", ((cur.x / window.innerWidth) * 2 - 1).toFixed(4));
+        el.style.setProperty("--py", ((cur.y / window.innerHeight) * 2 - 1).toFixed(4));
+        const dock = el.querySelector(".dock");
+        if (dock) el.style.setProperty("--dock-left", `${dock.getBoundingClientRect().left.toFixed(1)}px`);
+      }
+      raf = Math.abs(goal.x - cur.x) + Math.abs(goal.y - cur.y) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      goal.x = e.clientX;
+      goal.y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [phase]);
+
+  const playEffect = useCallback((name: OsEffect) => {
+    if (name === "collapse") {
+      const root = document.querySelector(".desktop");
+      if (!root) return;
+      // Give every piece of the desktop its own fall: delay, spin and drift.
+      root.querySelectorAll<HTMLElement>(".desk-icon, .window, .dock-icon, .menubar, .name-widget").forEach((el) => {
+        el.style.setProperty("--fall-d", `${(Math.random() * 0.5).toFixed(2)}s`);
+        el.style.setProperty("--fall-r", `${((Math.random() - 0.5) * 140).toFixed(0)}deg`);
+        el.style.setProperty("--fall-x", `${((Math.random() - 0.5) * 220).toFixed(0)}px`);
+      });
+      setEffect("collapse");
+      setTimeout(() => {
+        setEffect(null);
+        setWins([]);
+        setPhase("booting");
+      }, 3400);
+      return;
+    }
+    setEffect(name);
+    if (name === "barrelroll") setTimeout(() => setEffect(null), 1500);
+  }, []);
+  useKonami(() => phase === "on" && playEffect("barrelroll"));
+
   const visibleTop = wins.filter((w) => !w.minimized).sort((a, b) => b.z - a.z)[0];
   const activeKey = focused !== null && visibleTop?.key === focused ? focused : (visibleTop?.key ?? null);
   const activeWin = wins.find((w) => w.key === activeKey);
@@ -184,8 +255,14 @@ export default function Desktop() {
   };
 
   return (
-    <div className="desktop fixed inset-0 select-none overflow-hidden">
-      <Wallpaper id={wallpaper} />
+    <div
+      ref={rootRef}
+      className={`desktop fixed inset-0 select-none overflow-hidden ${effect ? `fx-${effect}` : ""}`}
+    >
+      <div className="wp-parallax">
+        <Wallpaper id={wallpaper} origin={wpOrigin} />
+      </div>
+      <div className="cursor-light" aria-hidden />
 
       {/* ───────── Menu bar ───────── */}
       <nav className="menubar" style={{ height: MENU_H }}>
@@ -294,6 +371,7 @@ export default function Desktop() {
           }
           if (e.button !== 0) return;
           const i = photoWallpapers.findIndex((p) => p.id === wallpaper);
+          setWpOrigin({ x: e.clientX, y: e.clientY });
           setWallpaper(photoWallpapers[(i + 1) % photoWallpapers.length].id);
         }}
         onContextMenu={(e) => {
@@ -337,7 +415,7 @@ export default function Desktop() {
         {wins.map((w) => {
           const app = getApp(w.id as AppId);
           if (!app) return null;
-          const api: OsApi = { open, close: () => closeWin(w.key) };
+          const api: OsApi = { open, close: () => closeWin(w.key), fx: playEffect };
           return (
             <Window
               key={w.key}
@@ -347,6 +425,7 @@ export default function Desktop() {
               compact={compact}
               bounds={area}
               dockSpace={DOCK_SPACE}
+              topOffset={MENU_H}
               onFocus={() => focusWin(w.key)}
               onClose={() => closeWin(w.key)}
               onMinimize={() => {
@@ -399,6 +478,21 @@ export default function Desktop() {
       {launchpad && <Launchpad onOpen={open} onClose={() => setLaunchpad(false)} />}
       {spotlight && <Spotlight onOpen={open} onClose={() => setSpotlight(false)} />}
 
+      {effect === "collapse" && (
+        <div className="fx-panic">
+          <div>
+            <p className="text-lg font-semibold">AimanOS restarted because of a problem.</p>
+            <p className="mt-2 text-sm text-white/55">Turns out this portfolio really was load-bearing.</p>
+          </div>
+        </div>
+      )}
+      {effect === "matrix" && <MatrixRain onExit={() => setEffect(null)} />}
+      {effect === "warp" && <Warp
+          onDone={() => {
+            setEffect("arrive");
+            setTimeout(() => setEffect(null), 1100);
+          }}
+        />}
       {phase === "shutting" && <div className="shutdown-fade" />}
     </div>
   );
@@ -462,14 +556,14 @@ function Dock({
     <div className="dock-wrap" style={{ height: DOCK_SPACE }}>
       <div className="dock" onPointerMove={(e) => setMouseX(e.clientX)} onPointerLeave={() => setMouseX(null)}>
         {all.map((it) => (
-          <DockIcon key={it.key} label={it.label} open={it.open} onClick={it.onClick} scaleFor={scaleFor} base={base}>
+          <DockIcon key={it.key} id={it.key} label={it.label} open={it.open} onClick={it.onClick} scaleFor={scaleFor} base={base}>
             {it.icon}
           </DockIcon>
         ))}
         {!compact && (
           <>
             <span className="dock-sep" />
-            <DockIcon label="Recycle Bin" open={openIds.has("trash")} onClick={onTrash} scaleFor={scaleFor} base={base}>
+            <DockIcon id="trash" label="Recycle Bin" open={openIds.has("trash")} onClick={onTrash} scaleFor={scaleFor} base={base}>
               {trashApp.icon(base)}
             </DockIcon>
           </>
@@ -480,6 +574,7 @@ function Dock({
 }
 
 function DockIcon({
+  id,
   label,
   open,
   onClick,
@@ -487,6 +582,7 @@ function DockIcon({
   base,
   children,
 }: {
+  id: string;
   label: string;
   open?: boolean;
   onClick: () => void;
@@ -495,12 +591,19 @@ function DockIcon({
   children: ReactNode;
 }) {
   const [el, setEl] = useState<HTMLButtonElement | null>(null);
+  const [bouncing, setBouncing] = useState(false);
   const s = scaleFor(el);
   return (
     <button
       ref={setEl}
-      className="dock-icon"
-      onClick={onClick}
+      data-dock-id={id}
+      className={`dock-icon ${bouncing ? "dock-bounce" : ""}`}
+      onAnimationEnd={(e) => e.animationName === "dock-bounce" && setBouncing(false)}
+      onClick={() => {
+        // Launching an app that isn't running bounces it, like the real thing.
+        if (!open && id !== "launchpad") setBouncing(true);
+        onClick();
+      }}
       aria-label={label}
       style={{ width: base * s, height: base * s }}
     >
@@ -605,7 +708,9 @@ function BootScreen({ onSkip }: { onSkip: () => void }) {
   return (
     <button className="fixed inset-0 grid place-items-center bg-black text-white" onClick={onSkip} aria-label="Skip startup">
       <div className="flex flex-col items-center">
-        <Logo size={84} mono />
+        <span className="boot-logo">
+          <Logo size={84} mono />
+        </span>
         <div className="boot-progress mt-14">
           <span />
         </div>
