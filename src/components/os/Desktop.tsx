@@ -313,6 +313,7 @@ export default function Desktop() {
           <Dropdown left={6}>
             <button className="menu-item" onClick={() => open("about")}>About {profile.name.split(" ").slice(-2).join(" ")}</button>
             <button className="menu-item" onClick={() => open("readme")}>About AimanOS</button>
+            <a className="menu-item" href="/plain">Plain Version</a>
             <hr className="menu-sep" />
             <p className="menu-label">Wallpaper</p>
             {wallpapers.map((wp) => (
@@ -385,10 +386,6 @@ export default function Desktop() {
           setCtx({ x: Math.min(e.clientX, vp.w - 220), y: Math.min(e.clientY - MENU_H, area.h - 260) });
         }}
       >
-        <h1 className="sr-only">
-          {profile.name}: {profile.role}. {profile.tagline}
-        </h1>
-
         <div className={`icon-grid ${compact ? "icon-grid-compact" : ""}`}>
           {(compact ? [...desktopFolders, "terminal" as AppId, ...projectIds] : desktopFolders).map((id) => {
             const app = getApp(id)!;
@@ -711,16 +708,21 @@ function Spotlight({ onOpen, onClose }: { onOpen: (id: AppId) => void; onClose: 
 
 function BootScreen({ onSkip }: { onSkip: () => void }) {
   return (
-    <button className="fixed inset-0 grid place-items-center bg-black text-white" onClick={onSkip} aria-label="Skip startup">
-      <div className="flex flex-col items-center">
-        <span className="boot-logo">
-          <Logo size={84} mono />
-        </span>
-        <div className="boot-progress mt-14">
-          <span />
+    <>
+      <button className="fixed inset-0 grid place-items-center bg-black text-white" onClick={onSkip} aria-label="Skip startup">
+        <div className="flex flex-col items-center">
+          <span className="boot-logo">
+            <Logo size={84} mono />
+          </span>
+          <div className="boot-progress mt-14">
+            <span />
+          </div>
         </div>
-      </div>
-    </button>
+      </button>
+      <a className="boot-plain" href="/plain">
+        In a hurry? Read the plain version →
+      </a>
+    </>
   );
 }
 

@@ -720,6 +720,92 @@ button.mb-item:hover,
 }
 .power-btn:hover { background: rgb(255 255 255 / 0.08); }
 
+/* ───────── plain version + ways to reach it ───────── */
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 10000;
+  translate: -50% -200%;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+}
+.skip-link:focus-visible { translate: -50% 0; outline: 2px solid white; outline-offset: 2px; }
+
+.boot-plain {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.45);
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+.boot-plain:hover,
+.boot-plain:focus-visible { color: white; }
+
+.plain-page {
+  height: 100%;
+  overflow-y: auto;
+  background: #fbfbfd;
+  -webkit-font-smoothing: antialiased;
+}
+.plain-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  background: rgb(251 251 253 / 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--hairline);
+}
+.plain-nav a { color: var(--accent); }
+.plain {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #1d1d1f;
+}
+.plain h1 { font-size: clamp(36px, 7vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.plain h2 {
+  margin: 56px 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #86868b;
+}
+.plain h3 { font-size: 19px; font-weight: 650; line-height: 1.3; }
+.plain p + p { margin-top: 10px; }
+.plain a { color: var(--accent); text-underline-offset: 3px; }
+.plain a:hover { text-decoration: underline; }
+.plain ul { padding-left: 1.2em; list-style: disc; }
+.plain li + li { margin-top: 4px; }
+.plain-role { margin-top: 10px; font-size: 18px; font-weight: 600; color: #3a3a3c; }
+.plain-lead { margin-top: 14px; font-size: 19px; color: #3a3a3c; }
+.plain-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; padding: 0 !important; list-style: none !important; }
+.plain-links li + li { margin-top: 0; }
+.plain-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; padding: 0 !important; list-style: none !important; }
+.plain-stats li { margin: 0 !important; padding: 12px 14px; border-radius: 12px; background: white; box-shadow: 0 0 0 1px var(--hairline); }
+.plain-stats strong { display: block; font-size: 20px; }
+.plain-item { padding: 18px 0; border-top: 1px solid var(--hairline); }
+.plain-item:first-of-type { border-top: 0; padding-top: 0; }
+.plain-item > * + * { margin-top: 8px; }
+.plain-tagline { font-weight: 500; color: #3a3a3c; }
+.plain-meta { font-size: 14px; font-weight: 400; color: #6e6e73; }
+
 /* ───────── effects ───────── */
 
 /* Windows hang from the pointer while dragged and sway with its speed (--tilt is set from JS). */
@@ -788,6 +874,8 @@ button.mb-item:hover,
 .wp-parallax {
   position: absolute;
   inset: -28px;
+  /* Keep the photos' own z-indexes inside the wallpaper, whether or not parallax has moved it yet. */
+  isolation: isolate;
 }
 .cursor-light {
   position: absolute;

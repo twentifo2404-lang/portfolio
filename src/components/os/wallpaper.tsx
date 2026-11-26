@@ -67,7 +67,7 @@ function Photos({ active, origin }: { active: PhotoId; origin?: { x: number; y: 
   const ox = origin ? `${origin.x}px` : "50%";
   const oy = origin ? `${origin.y}px` : "50%";
   return (
-    <div className="absolute inset-0 overflow-hidden bg-black" aria-hidden>
+    <div className="absolute inset-0 isolate overflow-hidden bg-black" aria-hidden>
       {photoWallpapers.map((p) => {
         const isActive = p.id === shown.active;
         const isPrev = p.id === shown.prev && !isActive;
