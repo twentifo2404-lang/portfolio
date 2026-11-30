@@ -48,7 +48,7 @@ function useClock() {
 
 /* ───────── what lives where ───────── */
 
-const desktopFolders: AppId[] = ["about", "education", "background", "highlights", "projects", "contact", "readme"];
+const desktopFolders: AppId[] = ["about", "education", "certifications", "background", "highlights", "projects", "contact", "readme"];
 const projectIds = projects.map((p) => `project:${p.slug}` as AppId);
 const dockApps: AppId[] = [
   "projects",

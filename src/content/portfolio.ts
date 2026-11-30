@@ -64,6 +64,27 @@ export const education: TimelineItem[] = [
   },
 ];
 
+export type Certification = {
+  title: string;
+  issuer: string;
+  /** Completion date as shown on the site. */
+  date: string;
+  /** The public course page. */
+  href: string;
+};
+
+/** Certificates of completion, newest first. View them on the Anthropic Academy student profile. */
+export const certifications: Certification[] = [
+  { title: "AI Fluency for Educators", issuer: "Anthropic Academy", date: "Jul 2026", href: "https://anthropic.skilljar.com/ai-fluency-for-educators" },
+  { title: "Introduction to Model Context Protocol", issuer: "Anthropic Academy", date: "Jul 2026", href: "https://anthropic.skilljar.com/introduction-to-model-context-protocol" },
+  { title: "Building with the Claude API", issuer: "Anthropic Academy", date: "Jul 2026", href: "https://anthropic.skilljar.com/claude-with-the-anthropic-api" },
+  { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic Academy", date: "Jul 2026", href: "https://anthropic.skilljar.com/ai-fluency-framework-foundations" },
+  { title: "Claude Code in Action", issuer: "Anthropic Academy", date: "May 2026", href: "https://anthropic.skilljar.com/claude-code-in-action" },
+  { title: "Introduction to Claude Cowork", issuer: "Anthropic Academy", date: "May 2026", href: "https://anthropic.skilljar.com/introduction-to-claude-cowork" },
+  { title: "Claude Code 101", issuer: "Anthropic Academy", date: "May 2026", href: "https://anthropic.skilljar.com/claude-code-101" },
+  { title: "Claude 101", issuer: "Anthropic Academy", date: "May 2026", href: "https://anthropic.skilljar.com/claude-101" },
+];
+
 export const experience: TimelineItem[] = [
   {
     title: "Community Lead",

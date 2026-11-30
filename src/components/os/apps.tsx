@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  Award,
   ExternalLink,
   Globe,
   GraduationCap,
@@ -18,6 +19,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import {
+  certifications,
   education,
   experience,
   highlights,
@@ -34,6 +36,7 @@ export type AppId =
   | "readme"
   | "about"
   | "education"
+  | "certifications"
   | "background"
   | "highlights"
   | "projects"
@@ -100,6 +103,13 @@ export const systemApps = {
     width: 560,
     height: 440,
     render: () => <TimelineApp items={education} icon={<GraduationCap size={18} />} />,
+  },
+  certifications: {
+    title: "Certifications",
+    icon: (s: number) => <FolderIcon size={s} badge={g(Award, s)} />,
+    width: 560,
+    height: 480,
+    render: () => <CertificationsApp />,
   },
   background: {
     title: "Background",
@@ -240,6 +250,41 @@ function TimelineApp({ items, icon }: { items: TimelineItem[]; icon: ReactNode }
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+/* ───────────────────────── Certifications ───────────────────────── */
+
+function CertificationsApp() {
+  return (
+    <div className="pane">
+      <p className="mb-4 text-sm text-slate-600">
+        {certifications.length} certificates of completion from Anthropic Academy.
+      </p>
+      <ul className="space-y-2.5">
+        {certifications.map((c) => (
+          <li key={c.title}>
+            <a
+              href={c.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200 transition hover:ring-indigo-300"
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-indigo-50 text-indigo-600">
+                <Award size={18} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold text-slate-900">{c.title}</span>
+                <span className="block text-sm text-slate-600">
+                  {c.issuer} · {c.date}
+                </span>
+              </span>
+              <ExternalLink size={14} className="shrink-0 text-slate-400 group-hover:text-[#0a7cff]" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -519,6 +564,7 @@ function runCommand(raw: string, os: OsApi): string[] | "clear" {
         "open <name>   open a project, folder or app (e.g. open zahab)",
         "stack         tools I use",
         "stats         the numbers",
+        "certs         my certifications",
         "contact       how to reach me",
         "clear         clean the screen",
         "exit          close the terminal",
@@ -536,6 +582,9 @@ function runCommand(raw: string, os: OsApi): string[] | "clear" {
       return [stack.join(" · ")];
     case "stats":
       return highlights.map((h) => `${h.stat.padEnd(9)} ${h.label}`);
+    case "certs":
+    case "certifications":
+      return certifications.map((c) => `${c.date.padEnd(9)} ${c.title} (${c.issuer})`);
     case "contact":
       return socials.map((s) => `${s.label.padEnd(10)} ${s.handle.padEnd(20)} ${s.href}`);
     case "clear":

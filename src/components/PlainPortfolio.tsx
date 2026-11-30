@@ -1,4 +1,4 @@
-import { education, experience, highlights, profile, projects, socials, stack, type TimelineItem } from "@/content/portfolio";
+import { certifications, education, experience, highlights, profile, projects, socials, stack, type TimelineItem } from "@/content/portfolio";
 
 /**
  * The whole portfolio as plain, server-rendered HTML. It is the /plain page, and it also sits (visually
@@ -81,6 +81,17 @@ export function PlainPortfolio() {
         {education.map((e) => (
           <Timeline key={`${e.title}-${e.org}`} item={e} H3={H3} />
         ))}
+      </section>
+
+      <section aria-labelledby="plain-certifications">
+        <H2 id="plain-certifications">Certifications</H2>
+        <ul>
+          {certifications.map((c) => (
+            <li key={c.title}>
+              <a href={c.href}>{c.title}</a>, {c.issuer} <span className="plain-meta">· {c.date}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="plain-stack">
