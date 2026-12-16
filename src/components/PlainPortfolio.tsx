@@ -63,6 +63,12 @@ export function PlainPortfolio() {
                   <a href={p.repo}>Source code</a>.
                 </>
               )}
+              {p.link && (
+                <>
+                  {" "}
+                  <a href={p.link.href}>{p.link.label}</a>.
+                </>
+              )}
               {!p.url && p.note && <> {p.note}</>}
             </p>
           </article>

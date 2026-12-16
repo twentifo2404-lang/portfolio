@@ -149,6 +149,36 @@ export const stack = [
   "SolidWorks",
 ];
 
+export type PipelineAgent = {
+  name: string;
+  role: string;
+  job: string;
+  /** When it runs. */
+  when: string;
+  /** Avatar colour. */
+  color: string;
+  icon: "scout" | "manager" | "writer" | "designer" | "filmmaker" | "director" | "captions" | "guard";
+};
+
+export type PipelineStage = {
+  step: string;
+  hint: string;
+  agents?: PipelineAgent[];
+  /** A step done by a person, drawn dark so it stands out. */
+  human?: { title: string; detail: string };
+  /** Where the work ends up. */
+  outputs?: string[];
+};
+
+export type Pipeline = {
+  title: string;
+  intro: string;
+  stages: PipelineStage[];
+  stats: { value: string; label: string }[];
+  tools: string[];
+  footnote?: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -163,6 +193,10 @@ export type Project = {
   embeddable?: boolean;
   /** Shown on the window when the link needs a note (password, sign-in…). */
   note?: string;
+  /** An extra link shown as a button, e.g. a launch post. */
+  link?: { label: string; href: string };
+  /** A step-by-step diagram of how the project works, drawn in the project window. */
+  pipeline?: Pipeline;
   /** Screenshots in public/apps/shots, shown as a gallery in the project window. Blur anything private first. */
   screenshots?: { src: string; alt: string }[];
   repo?: string;
@@ -260,16 +294,62 @@ export const allProjects: Project[] = [
   {
     slug: "openclaw-agents",
     name: "OpenClaw Agents",
-    tagline: "AI agents that run my community and my day",
+    tagline: "An eight-agent team that makes Zahab's content",
     description: [
-      "A multi-agent system on OpenClaw with content, clip and ops agents that write, cut and post for the MeteoraMY community.",
-      "Plus Jamal, a Telegram AI assistant running on a Docker VPS and connected to Google Workspace.",
+      "Eight AI agents run Zahab's social media from one Mac. They scout trends, plan the week, write, design, film and check every post. The only human step is one tap in Telegram to approve it.",
+      "Rejecting a draft takes a reason, which the team learns before it redoes the post. The same kind of system runs content and community operations for MeteoraMY, next to Jamal, a Telegram assistant on a Docker VPS connected to Google Workspace.",
     ],
     role: "Builder and operator",
     year: "2026",
-    stack: ["OpenClaw", "Anthropic API", "Docker", "Telegram Bot API", "Google Workspace"],
+    stack: ["OpenClaw", "Claude", "ElevenLabs", "Blender", "HyperFrames", "Buffer", "Telegram Bot API", "Docker"],
     category: "AI",
-    note: "Runs privately: no public demo.",
+    link: { label: "See the launch post on Threads", href: "https://www.threads.com/@aliffishak__/post/DgjwjxpE-e9" },
+    pipeline: {
+      title: "From trend to posted",
+      intro: "Everything runs by itself on a schedule. Almost nothing goes out without a human yes.",
+      stages: [
+        {
+          step: "Find",
+          hint: "what people are talking about",
+          agents: [
+            { name: "Ngah", role: "The scout", job: "Reads Threads, TikTok and Instagram and spots what is breaking out.", when: "7:00 and 15:00", color: "#bbf7d0", icon: "scout" },
+            { name: "Long", role: "The manager", job: "Plans the week around real dates and sends the morning brief.", when: "Sundays 9:00", color: "#fde68a", icon: "manager" },
+          ],
+        },
+        {
+          step: "Make",
+          hint: "a day ahead",
+          agents: [
+            { name: "Alang", role: "The writer", job: "Writes tomorrow's post and the headline for its poster.", when: "18:00", color: "#fecaca", icon: "writer" },
+            { name: "Uda", role: "The designer", job: "Makes the gold price card, posters and infographics.", when: "7:50, live price", color: "#ddd6fe", icon: "designer" },
+            { name: "Andak", role: "The filmmaker", job: "Scripts, voices and renders three videos a day, back to back.", when: "from 9:00", color: "#bfdbfe", icon: "filmmaker" },
+          ],
+        },
+        {
+          step: "Check",
+          hint: "before anyone sees it",
+          agents: [
+            { name: "Teh", role: "The director", job: "Picks every shot, then looks at every frame and redraws the bad ones.", when: "checks every shot", color: "#fbcfe8", icon: "director" },
+            { name: "Acik", role: "The caption writer", job: "Rewrites each post in the voice of each platform.", when: "18:30", color: "#fef08a", icon: "captions" },
+            { name: "Usu", role: "The guard", job: "Checks every post against the brand rules. No AI, just code.", when: "never sleeps", color: "#cbd5e1", icon: "guard" },
+          ],
+        },
+        {
+          step: "Approve",
+          hint: "the only human step",
+          human: { title: "Draft lands in Telegram", detail: "Reject with a reason and the team learns it, then redoes the post." },
+        },
+        { step: "Publish", hint: "at the best time slot", outputs: ["Threads", "X", "TikTok", "Instagram"] },
+      ],
+      stats: [
+        { value: "5 a day", label: "1 post, 1 gold price card, 3 videos" },
+        { value: "3 min", label: "longest video, drawn in 3D shot by shot" },
+        { value: "10 rules", label: "brand rules checked by code on every post" },
+        { value: "1 tap", label: "to approve, from Telegram, anywhere" },
+      ],
+      tools: ["Claude", "ElevenLabs", "Blender", "HyperFrames", "Buffer"],
+      footnote: "Named the Malay way, eldest to youngest: Long, Ngah, Alang, Uda, Andak, Teh, Acik, Usu.",
+    },
     colors: ["#c4b5fd", "#4c1d95"],
     icon: "bot",
   },
@@ -365,6 +445,7 @@ export const allProjects: Project[] = [
   },
   {
     slug: "worktrack",
+    hidden: true,
     name: "WorkTrack",
     tagline: "Attendance and leave for growing teams",
     description: [

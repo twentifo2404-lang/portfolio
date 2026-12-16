@@ -28,6 +28,7 @@ import {
   type Project,
   type TimelineItem,
 } from "@/content/portfolio";
+import { AgentPipeline } from "./AgentPipeline";
 import { AppTile, DocumentIcon, FolderIcon, SystemTile, TrashIcon } from "./icons";
 
 export type AppId =
@@ -397,6 +398,7 @@ function ProjectApp({ project }: { project: Project }) {
                 {d}
               </p>
             ))}
+            {project.pipeline && <AgentPipeline pipeline={project.pipeline} />}
             {project.screenshots && project.screenshots.length > 0 && <Screenshots shots={project.screenshots} />}
             <div>
               <h3 className="section-label">My role</h3>
@@ -421,6 +423,11 @@ function ProjectApp({ project }: { project: Project }) {
                 <button className="btn-os" onClick={() => setTab("live")}>
                   Preview here
                 </button>
+              )}
+              {project.link && (
+                <a className="btn-os" href={project.link.href} target="_blank" rel="noreferrer">
+                  {project.link.label} <ExternalLink size={14} />
+                </a>
               )}
               {project.repo && (
                 <a className="btn-os" href={project.repo} target="_blank" rel="noreferrer">
