@@ -175,9 +175,11 @@ export type Project = {
   colors: [string, string];
   icon: string;
   featured?: boolean;
+  /** Kept here but left off the site. Delete the line to show it again. */
+  hidden?: boolean;
 };
 
-export const projects: Project[] = [
+export const allProjects: Project[] = [
   {
     slug: "zahab",
     logo: "/apps/zahab.png",
@@ -307,6 +309,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aimanfi",
+    hidden: true,
     logo: "/apps/aimanfi.svg",
     logoBg: "#080c14",
     name: "AimanFi",
@@ -346,6 +349,7 @@ export const projects: Project[] = [
   },
   {
     slug: "xstocks-backtester",
+    hidden: true,
     name: "xStocks Backtester",
     tagline: "Does an LP range beat just holding?",
     description: [
@@ -376,6 +380,7 @@ export const projects: Project[] = [
   },
   {
     slug: "sen",
+    hidden: true,
     logo: "/apps/sen.png",
     logoFit: "contain",
     logoBg: "#f7f5f0",
@@ -394,6 +399,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fitlog",
+    hidden: true,
     logo: "/apps/fitlog.png",
     name: "FitLog",
     tagline: "A phone-first health tracker with AI coaching",
@@ -410,6 +416,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pressure-sensor",
+    hidden: true,
     name: "Pressure Sensor",
     tagline: "A capacitive pressure sensor, built from scratch",
     description: [
@@ -425,6 +432,7 @@ export const projects: Project[] = [
   },
   {
     slug: "follow-me-trolley",
+    hidden: true,
     name: "Follow Me Trolley",
     tagline: "A trolley that follows you around",
     description: [
@@ -439,3 +447,6 @@ export const projects: Project[] = [
     icon: "cart",
   },
 ];
+
+/** The projects the site shows. */
+export const projects = allProjects.filter((p) => !p.hidden);

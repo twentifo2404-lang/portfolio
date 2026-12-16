@@ -278,10 +278,12 @@ function HighlightsApp({ os }: { os: OsApi }) {
 
 /* ───────────────────────── Projects folder ───────────────────────── */
 
-const categories = ["All", "Web3", "AI", "Product", "Mobile", "Engineering"] as const;
+const allCategories = ["All", "Web3", "AI", "Product", "Mobile", "Engineering"] as const;
+/** Only categories that still have a project on show. */
+const categories = allCategories.filter((c) => c === "All" || projects.some((p) => p.category === c));
 
 function ProjectsApp({ os }: { os: OsApi }) {
-  const [filter, setFilter] = useState<(typeof categories)[number]>("All");
+  const [filter, setFilter] = useState<(typeof allCategories)[number]>("All");
   const shown = projects.filter((p) => filter === "All" || p.category === filter);
   return (
     <div className="flex h-full">
