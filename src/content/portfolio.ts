@@ -163,6 +163,8 @@ export type Project = {
   embeddable?: boolean;
   /** Shown on the window when the link needs a note (password, sign-in…). */
   note?: string;
+  /** Screenshots in public/apps/shots, shown as a gallery in the project window. Blur anything private first. */
+  screenshots?: { src: string; alt: string }[];
   repo?: string;
   /** The app's real logo, in public/apps. Without one, a glyph tile is drawn. */
   logo?: string;
@@ -323,16 +325,22 @@ export const projects: Project[] = [
   {
     slug: "portfolio-tracker",
     logo: "/apps/portfolio-tracker.png",
-    name: "LP Tracker",
-    tagline: "Tracks Solana liquidity positions and real yield",
+    name: "Portfolio Tracker",
+    tagline: "Everything I own on-chain and off, in one place",
     description: [
-      "Reads concentrated-liquidity positions (Raydium CLMM, Meteora DLMM next) from your wallets: range, in-range status, holdings, unclaimed fees and an honest daily yield estimate based on your share of active liquidity.",
+      "One dashboard for all my money: Kamino savings vaults, stocks on Backpack and Solana, liquidity positions on Raydium, Meteora and Cetus, and long-term Bitcoin and gold. It charts total value against what I've actually put in, so profit is never guessed.",
+      "Each desk answers its own question. Savings shows what the vaults let me spend per day; Trading keeps a combined average across exchanges, a trade log and buy and sell plans; Active LP tracks ranges and fees and plans new ones; Long-term counts down to a Bitcoin and a gold goal. Everything switches between USD and MYR.",
     ],
     role: "Solo build",
     year: "2026",
     stack: ["Next.js", "Drizzle", "Neon", "Solana Kit"],
     category: "Web3",
-    note: "Private tool: it shows a personal portfolio, so there's no public demo.",
+    note: "Private tool: it shows a personal portfolio, so the screenshots have every amount blurred and there's no public demo.",
+    screenshots: [
+      { src: "/apps/shots/portfolio-tracker-overview.webp", alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred" },
+      { src: "/apps/shots/portfolio-tracker-savings.webp", alt: "Portfolio Tracker savings desk: Kamino vaults with yield and spendable income, amounts blurred" },
+      { src: "/apps/shots/portfolio-tracker-longterm.webp", alt: "Portfolio Tracker long-term desk: Bitcoin and gold goals with progress bars, amounts blurred" },
+    ],
     colors: ["#5eead4", "#0f766e"],
     icon: "line-chart",
   },

@@ -395,6 +395,7 @@ function ProjectApp({ project }: { project: Project }) {
                 {d}
               </p>
             ))}
+            {project.screenshots && project.screenshots.length > 0 && <Screenshots shots={project.screenshots} />}
             <div>
               <h3 className="section-label">My role</h3>
               <p className="text-sm font-medium text-slate-800">{project.role}</p>
@@ -426,6 +427,46 @@ function ProjectApp({ project }: { project: Project }) {
               )}
             </div>
           </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A main screenshot with thumbnails underneath; click the main one to open it full size. */
+function Screenshots({ shots }: { shots: NonNullable<Project["screenshots"]> }) {
+  const [active, setActive] = useState(0);
+  const shot = shots[active];
+
+  return (
+    <div>
+      <h3 className="section-label">Screenshots</h3>
+      <a
+        href={shot.src}
+        target="_blank"
+        rel="noreferrer"
+        className="block overflow-hidden rounded-lg ring-1 ring-slate-200 transition hover:ring-slate-400"
+        title="Open full size"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export: no image optimizer */}
+        <img src={shot.src} alt={shot.alt} className="block h-auto w-full" />
+      </a>
+      {shots.length > 1 && (
+        <div className="mt-2 flex gap-2">
+          {shots.map((s, i) => (
+            <button
+              key={s.src}
+              onClick={() => setActive(i)}
+              aria-label={`Show screenshot ${i + 1}`}
+              aria-pressed={i === active}
+              className={`w-24 overflow-hidden rounded-md ring-2 transition ${
+                i === active ? "ring-blue-500" : "ring-transparent opacity-70 hover:opacity-100"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export: no image optimizer */}
+              <img src={s.src} alt="" className="block h-auto w-full" loading="lazy" />
+            </button>
+          ))}
         </div>
       )}
     </div>
