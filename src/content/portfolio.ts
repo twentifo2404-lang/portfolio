@@ -133,7 +133,7 @@ export const highlights = [
   { stat: "RM15k", label: "swapped through Zahab" },
   { stat: "6 yrs", label: "in crypto and DeFi" },
   { stat: "~1,900", label: "commits since March 2026" },
-  { stat: "16", label: "products built" },
+  { stat: "17", label: "products built" },
   { stat: "Jupiter", label: "Global Ambassador" },
   { stat: "Lead", label: "of MeteoraMY" },
 ];
