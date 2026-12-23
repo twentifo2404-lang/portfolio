@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { profile } from "@/content/portfolio";
+import { siteUrl } from "@/lib/site";
 
 // Static export: render this image once at build time.
 export const dynamic = "force-static";
@@ -87,7 +88,7 @@ export default async function Image() {
               border: "1px solid rgba(255,255,255,0.25)",
             }}
           >
-            noraimanaliff.vercel.app
+            {new URL(siteUrl).host}
           </div>
         </div>
       </div>
