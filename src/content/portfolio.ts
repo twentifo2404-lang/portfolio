@@ -43,6 +43,8 @@ export type TimelineItem = {
   detail?: string;
   points?: string[];
   link?: { label: string; href: string };
+  /** The organisation's logo, in public/logos or public/apps. Shown beside the role on the home page. */
+  logo?: string;
 };
 
 export const education: TimelineItem[] = [
@@ -68,6 +70,7 @@ export const experience: TimelineItem[] = [
   {
     title: "Community Lead",
     org: "MeteoraMY",
+    logo: "/logos/meteora.svg",
     period: "May 2025 – now",
     points: [
       "Lead a Solana DeFi community of around 1,000 members across Discord and Telegram, as Twentifo24.",
@@ -80,6 +83,7 @@ export const experience: TimelineItem[] = [
   {
     title: "Global Ambassador",
     org: "Jupiter",
+    logo: "/logos/jupiter.svg",
     period: "Ongoing",
     detail: "Promote Jupiter's products to Malaysian users, and built Zahab on Jupiter's swap aggregator and Referral Program.",
   },
@@ -96,6 +100,7 @@ export const experience: TimelineItem[] = [
   {
     title: "Founder",
     org: "Zahab",
+    logo: "/apps/zahab.png",
     period: "2026 – now",
     detail: "A non-custodial app for buying gold on Solana, priced in ringgit per gram.",
   },
@@ -198,7 +203,7 @@ export type Project = {
   /** A step-by-step diagram of how the project works, drawn in the project window. */
   pipeline?: Pipeline;
   /** Screenshots in public/apps/shots, shown as a gallery in the project window. Blur anything private first. */
-  screenshots?: { src: string; alt: string }[];
+  screenshots?: { src: string; alt: string; caption?: string }[];
   repo?: string;
   /** The app's real logo, in public/apps. Without one, a glyph tile is drawn. */
   logo?: string;
@@ -284,7 +289,8 @@ export const allProjects: Project[] = [
     year: "2026",
     stack: ["Next.js", "Turso", "Drizzle", "Clerk", "Bayarcash", "Gemini"],
     category: "Product",
-    url: "https://iby-badminton.vercel.app",
+    // The live site is offline for now. When it's back, put its address here as `url` and delete the note.
+    note: "Client project: the live site is offline for now.",
     summary:
       "Court booking for a real badminton hall. Players pay by DuitNow QR, and AI checks each receipt before staff confirm it.",
     colors: ["#86efac", "#15803d"],
@@ -309,6 +315,30 @@ export const allProjects: Project[] = [
     colors: ["#fda4af", "#be123c"],
     icon: "briefcase",
     featured: true,
+  },
+  {
+    slug: "jomkahwin",
+    name: "JomKahwin",
+    tagline: "Find and budget for wedding vendors in Malaysia",
+    description: [
+      "A marketplace where couples find halls, photographers, makeup artists, caterers and more, filtered by location, budget and guest count. They save favourites to a shortlist, enter the prices they've agreed and see the total update as they go.",
+      "Vendors get their own side: they claim or create listings, add catalogues and answer enquiries. Admins approve claims, import vendors in bulk and handle requests for missing ones.",
+    ],
+    role: "Solo build",
+    year: "2025–26",
+    stack: ["React", "TypeScript", "Express", "Supabase", "Drizzle", "shadcn/ui"],
+    category: "Product",
+    note: "Retired: no longer online.",
+    summary:
+      "A marketplace for Malaysian weddings. Couples filter vendors by location, budget and guest count, build a shortlist, then track what it will all cost.",
+    screenshots: [
+      { src: "/apps/shots/jomkahwin-browse.webp", caption: "Browse and filter vendors", alt: "JomKahwin home page: a wedding couple under the headline Find Your Perfect Wedding Team, with filters and vendor cards below" },
+      { src: "/apps/shots/jomkahwin-vendor.webp", caption: "Vendor page with prices and dates", alt: "JomKahwin vendor page for a hotel ballroom, with price range, available dates and an enquiry button" },
+      { src: "/apps/shots/jomkahwin-shortlist.webp", caption: "Save favourites to a shortlist", alt: "JomKahwin shortlist drawer with four saved vendors and buttons to plan a budget or share" },
+      { src: "/apps/shots/jomkahwin-budget.webp", caption: "Plan the budget", alt: "JomKahwin budget page: agreed prices for three vendors and an estimated total" },
+    ],
+    colors: ["#f9a8c0", "#d81b5c"],
+    icon: "heart",
   },
   {
     slug: "openclaw-agents",
@@ -440,10 +470,40 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Drizzle", "Neon", "Solana Kit"],
     category: "Web3",
     note: "Private tool: it shows a personal portfolio, so the screenshots have every amount blurred and there's no public demo.",
+    summary:
+      "One dashboard for everything I own, on-chain and off: savings vaults, stocks, liquidity positions and long-term Bitcoin and gold, in USD or ringgit.",
+    cover: { src: "/apps/shots/portfolio-tracker-overview.webp", alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred" },
     screenshots: [
-      { src: "/apps/shots/portfolio-tracker-overview.webp", alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred" },
-      { src: "/apps/shots/portfolio-tracker-savings.webp", alt: "Portfolio Tracker savings desk: Kamino vaults with yield and spendable income, amounts blurred" },
-      { src: "/apps/shots/portfolio-tracker-longterm.webp", alt: "Portfolio Tracker long-term desk: Bitcoin and gold goals with progress bars, amounts blurred" },
+      {
+        src: "/apps/shots/portfolio-tracker-overview.webp",
+        caption: "Overview: everything in one chart",
+        alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-savings.webp",
+        caption: "Savings: what I can spend per day",
+        alt: "Portfolio Tracker savings desk: Kamino vaults with yield and spendable income, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-trading.webp",
+        caption: "Trading: positions, trade log and buy plans",
+        alt: "Portfolio Tracker trading desk: stock positions, a trade log and a step-by-step buy and exit plan, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-lp.webp",
+        caption: "Active LP: how each range performed",
+        alt: "Portfolio Tracker active LP desk: value over time and a table of every liquidity range with its result, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-fees.webp",
+        caption: "Fees earned, day by day",
+        alt: "Portfolio Tracker active LP desk: bar chart of fees earned per day, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-longterm.webp",
+        caption: "Long-term: Bitcoin and gold goals",
+        alt: "Portfolio Tracker long-term desk: Bitcoin and gold goals with progress bars, amounts blurred",
+      },
     ],
     colors: ["#5eead4", "#0f766e"],
     icon: "line-chart",
@@ -555,18 +615,24 @@ export const projects = allProjects.filter((p) => !p.hidden);
 
 /** The home page: what it opens with, which projects it leads with, and what you offer. */
 export const showcase = {
-  headline: "I design, build and ship products on my own.",
+  /** The headline is headlineStart followed by each of these in turn. The first is what shows without animation. */
+  headlineStart: "I design, build and ship",
+  headlineEndings: ["products on my own.", "gold apps on Solana.", "AI agent teams.", "apps for Malaysians."],
   intro:
     "Mechanical engineer turned full-stack builder in Malaysia. I make Solana DeFi products, AI agent systems and apps for Malaysians, from the first sketch to the live launch.",
-  proof: [
-    { title: "MeteoraMY", detail: "Community Lead. Around 1,000 members and 1,000 workshop attendees." },
-    { title: "Jupiter", detail: "Global Ambassador for Malaysian users." },
-    { title: "Zahab", detail: "Founder. Around RM15,000 swapped through the app." },
-    { title: "16 products", detail: "Built and shipped since 2024, most of them solo." },
+  /** Shown with their logos under the opening buttons. */
+  credentials: [
+    { org: "Jupiter", role: "Global Ambassador", logo: "/logos/jupiter.svg" },
+    { org: "MeteoraMY", role: "Community Lead", logo: "/logos/meteora.svg" },
   ],
   /** Project slugs. The lead is shown large; the cards sit under it; every other visible project goes in a short list. */
   lead: "zahab",
-  cards: ["fyp-format-fixer", "iby-badminton", "openclaw-agents"],
+  cards: ["fyp-format-fixer", "jomkahwin", "portfolio-tracker", "openclaw-agents"],
+  /**
+   * Project slugs for the "Don't take my word for it" window, in tab order. A project marked `embeddable`
+   * runs inside the page; any other shows its screenshot and a button to open it.
+   */
+  demos: ["fyp-format-fixer", "jobsearch-kit", "doktorpedia", "super-gig", "zahab"],
   capabilities: [
     {
       title: "Ship a whole product",
@@ -590,6 +656,5 @@ export const showcase = {
     },
   ],
   contactTitle: "Have something to build?",
-  // TODO(aiman): confirm this is what you want to say you're open to.
   contactNote: "I'm open to roles, freelance projects and collaborations. I reply fastest by email or Telegram.",
 };

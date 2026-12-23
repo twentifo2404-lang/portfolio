@@ -2,6 +2,7 @@ import { useId, type ReactNode } from "react";
 import {
   Bot,
   Briefcase,
+  Heart,
   CalendarCheck,
   ChartLine,
   Coins,
@@ -24,6 +25,7 @@ const projectGlyphs: Record<string, LucideIcon> = {
   "file-check": FileCheck,
   "calendar-check": CalendarCheck,
   briefcase: Briefcase,
+  heart: Heart,
   users: Users,
   stethoscope: Stethoscope,
   "line-chart": ChartLine,
