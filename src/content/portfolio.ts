@@ -231,9 +231,9 @@ export const allProjects: Project[] = [
     name: "Zahab",
     tagline: "Buy gold on Solana, priced in ringgit per gram",
     description: [
-      "Malaysians buying gold usually lose 6–10% to dealer spreads. Tokenised gold trades near spot on-chain, but it's priced in troy ounces and USD and needs crypto know-how.",
-      "Zahab lets people swap into PAXG through Jupiter, with prices and balances shown in MYR per gram. It's non-custodial by design, which keeps it outside Malaysia's exchange-licensing rules; I mapped each planned feature against the relevant laws before building it.",
-      "Around RM15,000 has been swapped through it so far. It earns a 0.5% in-swap fee through Jupiter's on-chain Referral Program, has an ambassador referral program and points, and is adding MYRC (Malaysia's ringgit stablecoin) as its main on-ramp.",
+      "Most gold accounts in Malaysia keep 3 to 8% of your money between buy and sell. Tokenised gold trades near spot on-chain, but it's priced in troy ounces and USD and needs crypto know-how.",
+      "Zahab lets people buy XAUt (Tether Gold) through Jupiter from RM15, with prices and balances shown in MYR per gram. It's non-custodial by design, which keeps it outside Malaysia's exchange-licensing rules; I mapped each planned feature against the relevant laws before building it.",
+      "Around RM15,000 has been swapped through it so far. It charges 0.5% each way through Jupiter's on-chain Referral Program, takes MYRC (Malaysia's ringgit stablecoin), USDC or USDT, and works on the web or inside Telegram, with savings goals and points for inviting friends.",
     ],
     role: "Founder: product, regulatory design and full-stack build",
     year: "2026",
