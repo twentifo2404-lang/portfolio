@@ -658,3 +658,53 @@ export const showcase = {
   contactTitle: "Have something to build?",
   contactNote: "I'm open to roles, freelance projects and collaborations. I reply fastest by email or Telegram.",
 };
+
+export type Film = {
+  title: string;
+  account: string;
+  /** Total views across every platform it was posted on. Left out when it isn't worth showing. */
+  views?: string;
+  /** A silent looping preview and its first frame: public/films/<preview>.mp4 and .webp. */
+  preview: string;
+  /** The full video: a YouTube id, or a file in public/films. */
+  source: { youtube: string } | { file: string };
+};
+
+/** The AI content section on the home page. Views were counted on 23 December 2026. */
+export const films: {
+  title: string;
+  intro: string;
+  items: Film[];
+  accounts: { name: string; about: string; links: { label: string; href: string }[] }[];
+} = {
+  title: "AI films people actually watch",
+  intro:
+    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos and posts passed 79,000 views across six platforms in December 2026 alone.",
+  items: [
+    { title: "Going home on RM1,230", account: "Zahab", views: "6.9k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
+    { title: "Where did the bonus go?", account: "Zahab", views: "4.9k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
+    { title: "Last day at work", account: "Zahab", views: "4.1k views", preview: "last-day", source: { youtube: "t99AVLUslpg" } },
+    { title: "Why gold shops scratch your gold", account: "Zahab", views: "2.8k views", preview: "gold-scratch", source: { youtube: "s9Ab439v3SU" } },
+    { title: "Sambal paste ad", account: "Layar Cinta", preview: "sambal", source: { file: "/films/sambal-full.mp4" } },
+    { title: "Crispy anchovy ad", account: "Layar Cinta", preview: "anchovy", source: { file: "/films/anchovy-full.mp4" } },
+  ],
+  accounts: [
+    {
+      name: "Zahab",
+      about: "Money stories in Malay, animated in 3D",
+      links: [
+        { label: "TikTok", href: "https://www.tiktok.com/@zahab.tech" },
+        { label: "Instagram", href: "https://www.instagram.com/zahab.tech/" },
+        { label: "YouTube", href: "https://www.youtube.com/@ZahabTech" },
+        { label: "Threads", href: "https://www.threads.com/@zahab.tech" },
+        { label: "X", href: "https://x.com/Zahabtech" },
+        { label: "Facebook", href: "https://www.facebook.com/zahabtechofficial" },
+      ],
+    },
+    {
+      name: "Layar Cinta",
+      about: "Lifelike product ads for the kitchen",
+      links: [{ label: "TikTok", href: "https://www.tiktok.com/@layarcintaofficial" }],
+    },
+  ],
+};

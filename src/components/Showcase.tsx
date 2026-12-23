@@ -3,6 +3,7 @@ import {
   education,
   email,
   experience,
+  films,
   highlights,
   profile,
   projects,
@@ -13,6 +14,7 @@ import {
 } from "@/content/portfolio";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SocialIcon } from "@/components/SocialIcon";
+import { Films } from "@/components/Films";
 import { LiveDemos, Spotlight } from "@/components/ShowcaseLive";
 
 /**
@@ -44,6 +46,7 @@ export function Showcase() {
             <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-7 gap-y-1">
               <a className="py-3 hover:text-[#ffc53d]" href="#work">Work</a>
               <a className="py-3 hover:text-[#ffc53d]" href="#live">Live demos</a>
+              <a className="py-3 hover:text-[#ffc53d]" href="#films">AI films</a>
               <a className="py-3 hover:text-[#ffc53d]" href="#experience">Experience</a>
               <a className="rounded-full bg-white px-5 py-3 text-[#080b16] hover:bg-[#ffc53d]" href="#contact">
                 Get in touch
@@ -214,6 +217,14 @@ export function Showcase() {
               <LiveDemos demos={demos} />
             </section>
           )}
+
+          <section id="films" aria-labelledby="films-title" className="pt-20">
+            <h2 id="films-title" className="showcase-h2 font-display">
+              {films.title}
+            </h2>
+            <p className="mt-4 max-w-[640px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[#dfe3f5]">{films.intro}</p>
+            <Films />
+          </section>
 
           <section id="experience" aria-labelledby="experience-title" className="pt-20">
             <h2 id="experience-title" className="showcase-h2 font-display">

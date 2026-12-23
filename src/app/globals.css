@@ -1204,6 +1204,68 @@ button.mb-item:hover,
   82% { scale: 1.08; filter: brightness(1.12); }
 }
 
+/* AI films: a strip that runs wider than the page column. On small screens it swipes. */
+.film-strip {
+  display: flex;
+  gap: 14px;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 6px 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+}
+.film-strip::-webkit-scrollbar { display: none; }
+.film-strip li { flex: 0 0 min(62vw, 250px); scroll-snap-align: start; }
+@media (min-width: 1080px) {
+  .film-strip { justify-content: center; padding-inline: 32px; overflow: visible; }
+  .film-strip li { flex: 0 1 250px; }
+}
+.film {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 20px;
+  text-align: left;
+  background: #111629;
+  transition: scale 0.25s ease, box-shadow 0.25s ease;
+}
+.film video { width: 100%; height: 100%; object-fit: cover; }
+.film-label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 72px 16px 16px;
+  color: white;
+  background: linear-gradient(to top, rgb(4 6 14 / 0.94) 38%, transparent);
+}
+.film-play {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #080b16;
+  background: #ffc53d;
+}
+.film:hover { scale: 1.03; box-shadow: 0 0 0 3px #ffc53d; }
+.film-dialog {
+  width: min(94vw, calc((100dvh - 100px) * 9 / 16));
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  color: white;
+  background: #111629;
+}
+.film-dialog::backdrop { background: rgb(4 6 14 / 0.88); }
+.film-dialog iframe,
+.film-dialog video { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: black; }
+
 /* Contact links: one row of six tiles, ruled in ink. The 2px gaps are the lines between them. */
 .social-grid {
   display: grid;
@@ -1271,5 +1333,5 @@ button.mb-item:hover,
   .ticker-track { width: auto; flex-wrap: wrap; row-gap: 6px; padding-inline: 20px; }
   .ticker-track [aria-hidden="true"] { display: none; }
   .lead-shot { transform: none; transition: none; }
-  .work-card { transition: none; }
+  .work-card, .film { transition: none; }
 }

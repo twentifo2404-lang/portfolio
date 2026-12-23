@@ -17,7 +17,8 @@ export function ScreenshotGallery({ name, shots }: { name: string; shots: Shot[]
         ref={dialog}
         aria-label={`${name} screenshots`}
         className="gallery-dialog"
-        onClose={() => setOpenAt(null)}
+        // The close event arrives late, so ignore it if something new has been opened since.
+        onClose={(e) => { if (!e.currentTarget.open) setOpenAt(null); }}
         onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       >
         {openAt !== null && (
