@@ -461,7 +461,7 @@ function Screenshots({ shots }: { shots: NonNullable<Project["screenshots"]> }) 
         <img src={shot.src} alt={shot.alt} className="block h-auto w-full" />
       </a>
       {shots.length > 1 && (
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 flex flex-wrap gap-2">
           {shots.map((s, i) => (
             <button
               key={s.src}

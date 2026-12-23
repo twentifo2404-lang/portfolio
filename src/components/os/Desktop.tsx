@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BatteryFull, Check, LayoutGrid, Power, Search, Wifi } from "lucide-react";
 import { profile, projects, socials } from "@/content/portfolio";
@@ -313,7 +314,7 @@ export default function Desktop() {
           <Dropdown left={6}>
             <button className="menu-item" onClick={() => open("about")}>About {profile.name.split(" ").slice(-2).join(" ")}</button>
             <button className="menu-item" onClick={() => open("readme")}>About AimanOS</button>
-            <a className="menu-item" href="/plain">Plain Version</a>
+            <Link className="menu-item" href="/">Back to Portfolio</Link>
             <hr className="menu-sep" />
             <p className="menu-label">Wallpaper</p>
             {wallpapers.map((wp) => (
@@ -719,9 +720,9 @@ function BootScreen({ onSkip }: { onSkip: () => void }) {
           </div>
         </div>
       </button>
-      <a className="boot-plain" href="/plain">
-        In a hurry? Read the plain version →
-      </a>
+      <Link className="boot-plain" href="/">
+        In a hurry? Go back to the portfolio →
+      </Link>
     </>
   );
 }

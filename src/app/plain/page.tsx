@@ -16,7 +16,7 @@ export default function PlainPage() {
     <div className="plain-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd() }} />
       <nav className="plain-nav">
-        <Link href="/">← Open the AimanOS desktop</Link>
+        <Link href="/">← Back to the portfolio</Link>
       </nav>
       <main>
         <PlainPortfolio />

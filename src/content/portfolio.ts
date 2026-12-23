@@ -43,6 +43,8 @@ export type TimelineItem = {
   detail?: string;
   points?: string[];
   link?: { label: string; href: string };
+  /** The organisation's logo, in public/logos or public/apps. Shown beside the role on the home page. */
+  logo?: string;
 };
 
 export const education: TimelineItem[] = [
@@ -68,6 +70,7 @@ export const experience: TimelineItem[] = [
   {
     title: "Community Lead",
     org: "MeteoraMY",
+    logo: "/logos/meteora.svg",
     period: "May 2025 – now",
     points: [
       "Lead a Solana DeFi community of around 1,000 members across Discord and Telegram, as Twentifo24.",
@@ -80,6 +83,7 @@ export const experience: TimelineItem[] = [
   {
     title: "Global Ambassador",
     org: "Jupiter",
+    logo: "/logos/jupiter.svg",
     period: "Ongoing",
     detail: "Promote Jupiter's products to Malaysian users, and built Zahab on Jupiter's swap aggregator and Referral Program.",
   },
@@ -96,6 +100,7 @@ export const experience: TimelineItem[] = [
   {
     title: "Founder",
     org: "Zahab",
+    logo: "/apps/zahab.png",
     period: "2026 – now",
     detail: "A non-custodial app for buying gold on Solana, priced in ringgit per gram.",
   },
@@ -198,13 +203,19 @@ export type Project = {
   /** A step-by-step diagram of how the project works, drawn in the project window. */
   pipeline?: Pipeline;
   /** Screenshots in public/apps/shots, shown as a gallery in the project window. Blur anything private first. */
-  screenshots?: { src: string; alt: string }[];
+  screenshots?: { src: string; alt: string; caption?: string }[];
   repo?: string;
   /** The app's real logo, in public/apps. Without one, a glyph tile is drawn. */
   logo?: string;
   /** "contain" pads a transparent logo on its background instead of filling the tile. */
   logoFit?: "cover" | "contain";
   logoBg?: string;
+  /** One short paragraph for the home page. Without it, the first description paragraph is used. */
+  summary?: string;
+  /** A wide screenshot for the home page, in public/apps/shots. */
+  cover?: { src: string; alt: string };
+  /** Up to three headline numbers, shown on the home page when the project leads the work section. */
+  facts?: { value: string; label: string }[];
   /** Glyph tile colours (used when there's no logo). */
   colors: [string, string];
   icon: string;
@@ -220,15 +231,23 @@ export const allProjects: Project[] = [
     name: "Zahab",
     tagline: "Buy gold on Solana, priced in ringgit per gram",
     description: [
-      "Malaysians buying gold usually lose 6–10% to dealer spreads. Tokenised gold trades near spot on-chain, but it's priced in troy ounces and USD and needs crypto know-how.",
-      "Zahab lets people swap into PAXG through Jupiter, with prices and balances shown in MYR per gram. It's non-custodial by design, which keeps it outside Malaysia's exchange-licensing rules; I mapped each planned feature against the relevant laws before building it.",
-      "Around RM15,000 has been swapped through it so far. It earns a 0.5% in-swap fee through Jupiter's on-chain Referral Program, has an ambassador referral program and points, and is adding MYRC (Malaysia's ringgit stablecoin) as its main on-ramp.",
+      "Most gold accounts in Malaysia keep 3 to 8% of your money between buy and sell. Tokenised gold trades near spot on-chain, but it's priced in troy ounces and USD and needs crypto know-how.",
+      "Zahab lets people buy XAUt (Tether Gold) through Jupiter from RM15, with prices and balances shown in MYR per gram. It's non-custodial by design, which keeps it outside Malaysia's exchange-licensing rules; I mapped each planned feature against the relevant laws before building it.",
+      "Around RM15,000 has been swapped through it so far. It charges 0.5% each way through Jupiter's on-chain Referral Program, takes MYRC (Malaysia's ringgit stablecoin), USDC or USDT, and works on the web or inside Telegram, with savings goals and points for inviting friends.",
     ],
     role: "Founder: product, regulatory design and full-stack build",
     year: "2026",
     stack: ["Next.js", "Solana", "Jupiter API", "Privy", "Supabase", "Telegram Mini App"],
     category: "Web3",
     url: "https://zahab.tech",
+    summary:
+      "Most gold accounts in Malaysia keep 3 to 8% of your money between buy and sell. Zahab charges 0.5% each way, shows prices in ringgit per gram and never holds your money or your gold.",
+    cover: { src: "/apps/shots/zahab-home.webp", alt: "Zahab home page: The cheapest way to invest in gold, with a ringgit-to-grams calculator" },
+    facts: [
+      { value: "RM15,000", label: "swapped so far" },
+      { value: "0.5%", label: "fee each way" },
+      { value: "Non-custodial", label: "built around Malaysian rules" },
+    ],
     colors: ["#f9d976", "#c88a12"],
     icon: "coins",
     featured: true,
@@ -249,6 +268,9 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Python", "FastAPI", "Supabase", "Railway"],
     category: "AI",
     url: "https://fyp-format-fixer.vercel.app",
+    summary:
+      "Upload a report and it checks the formatting against your lecturer's rules, marks every problem and returns a fixed copy.",
+    cover: { src: "/apps/shots/i-love-assignment-home.webp", alt: "I Love Assignment home page, with a report page marked up in red with formatting mistakes" },
     embeddable: true,
     colors: ["#7dd3fc", "#2563eb"],
     icon: "file-check",
@@ -267,7 +289,10 @@ export const allProjects: Project[] = [
     year: "2026",
     stack: ["Next.js", "Turso", "Drizzle", "Clerk", "Bayarcash", "Gemini"],
     category: "Product",
-    url: "https://iby-badminton.vercel.app",
+    // The live site is offline for now. When it's back, put its address here as `url` and delete the note.
+    note: "Client project: the live site is offline for now.",
+    summary:
+      "Court booking for a real badminton hall. Players pay by DuitNow QR, and AI checks each receipt before staff confirm it.",
     colors: ["#86efac", "#15803d"],
     icon: "calendar-check",
     featured: true,
@@ -292,6 +317,30 @@ export const allProjects: Project[] = [
     featured: true,
   },
   {
+    slug: "jomkahwin",
+    name: "JomKahwin",
+    tagline: "Find and budget for wedding vendors in Malaysia",
+    description: [
+      "A marketplace where couples find halls, photographers, makeup artists, caterers and more, filtered by location, budget and guest count. They save favourites to a shortlist, enter the prices they've agreed and see the total update as they go.",
+      "Vendors get their own side: they claim or create listings, add catalogues and answer enquiries. Admins approve claims, import vendors in bulk and handle requests for missing ones.",
+    ],
+    role: "Solo build",
+    year: "2025–26",
+    stack: ["React", "TypeScript", "Express", "Supabase", "Drizzle", "shadcn/ui"],
+    category: "Product",
+    note: "Retired: no longer online.",
+    summary:
+      "A marketplace for Malaysian weddings. Couples filter vendors by location, budget and guest count, build a shortlist, then track what it will all cost.",
+    screenshots: [
+      { src: "/apps/shots/jomkahwin-browse.webp", caption: "Browse and filter vendors", alt: "JomKahwin home page: a wedding couple under the headline Find Your Perfect Wedding Team, with filters and vendor cards below" },
+      { src: "/apps/shots/jomkahwin-vendor.webp", caption: "Vendor page with prices and dates", alt: "JomKahwin vendor page for a hotel ballroom, with price range, available dates and an enquiry button" },
+      { src: "/apps/shots/jomkahwin-shortlist.webp", caption: "Save favourites to a shortlist", alt: "JomKahwin shortlist drawer with four saved vendors and buttons to plan a budget or share" },
+      { src: "/apps/shots/jomkahwin-budget.webp", caption: "Plan the budget", alt: "JomKahwin budget page: agreed prices for three vendors and an estimated total" },
+    ],
+    colors: ["#f9a8c0", "#d81b5c"],
+    icon: "heart",
+  },
+  {
     slug: "openclaw-agents",
     name: "OpenClaw Agents",
     tagline: "An eight-agent team that makes Zahab's content",
@@ -304,6 +353,8 @@ export const allProjects: Project[] = [
     stack: ["OpenClaw", "Claude", "ElevenLabs", "Blender", "HyperFrames", "Buffer", "Telegram Bot API", "Docker"],
     category: "AI",
     link: { label: "See the launch post on Threads", href: "https://www.threads.com/@aliffishak__/post/DgjwjxpE-e9" },
+    summary:
+      "Eight AI agents scout, write, design, film and check five pieces of content a day. The only human step is one approval tap in Telegram.",
     pipeline: {
       title: "From trend to posted",
       intro: "Everything runs by itself on a schedule. Almost nothing goes out without a human yes.",
@@ -419,10 +470,40 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Drizzle", "Neon", "Solana Kit"],
     category: "Web3",
     note: "Private tool: it shows a personal portfolio, so the screenshots have every amount blurred and there's no public demo.",
+    summary:
+      "One dashboard for everything I own, on-chain and off: savings vaults, stocks, liquidity positions and long-term Bitcoin and gold, in USD or ringgit.",
+    cover: { src: "/apps/shots/portfolio-tracker-overview.webp", alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred" },
     screenshots: [
-      { src: "/apps/shots/portfolio-tracker-overview.webp", alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred" },
-      { src: "/apps/shots/portfolio-tracker-savings.webp", alt: "Portfolio Tracker savings desk: Kamino vaults with yield and spendable income, amounts blurred" },
-      { src: "/apps/shots/portfolio-tracker-longterm.webp", alt: "Portfolio Tracker long-term desk: Bitcoin and gold goals with progress bars, amounts blurred" },
+      {
+        src: "/apps/shots/portfolio-tracker-overview.webp",
+        caption: "Overview: everything in one chart",
+        alt: "Portfolio Tracker overview: portfolio value chart and money split by desk, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-savings.webp",
+        caption: "Savings: what I can spend per day",
+        alt: "Portfolio Tracker savings desk: Kamino vaults with yield and spendable income, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-trading.webp",
+        caption: "Trading: positions, trade log and buy plans",
+        alt: "Portfolio Tracker trading desk: stock positions, a trade log and a step-by-step buy and exit plan, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-lp.webp",
+        caption: "Active LP: how each range performed",
+        alt: "Portfolio Tracker active LP desk: value over time and a table of every liquidity range with its result, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-fees.webp",
+        caption: "Fees earned, day by day",
+        alt: "Portfolio Tracker active LP desk: bar chart of fees earned per day, amounts blurred",
+      },
+      {
+        src: "/apps/shots/portfolio-tracker-longterm.webp",
+        caption: "Long-term: Bitcoin and gold goals",
+        alt: "Portfolio Tracker long-term desk: Bitcoin and gold goals with progress bars, amounts blurred",
+      },
     ],
     colors: ["#5eead4", "#0f766e"],
     icon: "line-chart",
@@ -531,3 +612,99 @@ export const allProjects: Project[] = [
 
 /** The projects the site shows. */
 export const projects = allProjects.filter((p) => !p.hidden);
+
+/** The home page: what it opens with, which projects it leads with, and what you offer. */
+export const showcase = {
+  /** The headline is headlineStart followed by each of these in turn. The first is what shows without animation. */
+  headlineStart: "I design, build and ship",
+  headlineEndings: ["products on my own.", "gold apps on Solana.", "AI agent teams.", "apps for Malaysians."],
+  intro:
+    "Mechanical engineer turned full-stack builder in Malaysia. I make Solana DeFi products, AI agent systems and apps for Malaysians, from the first sketch to the live launch.",
+  /** Shown with their logos under the opening buttons. */
+  credentials: [
+    { org: "Jupiter", role: "Global Ambassador", logo: "/logos/jupiter.svg" },
+    { org: "MeteoraMY", role: "Community Lead", logo: "/logos/meteora.svg" },
+  ],
+  /** Project slugs. The lead is shown large; the cards sit under it; every other visible project goes in a short list. */
+  lead: "zahab",
+  cards: ["fyp-format-fixer", "jomkahwin", "portfolio-tracker", "openclaw-agents"],
+  /**
+   * Project slugs for the "Don't take my word for it" window, in tab order. A project marked `embeddable`
+   * runs inside the page; any other shows its screenshot and a button to open it.
+   */
+  demos: ["fyp-format-fixer", "jobsearch-kit", "doktorpedia", "super-gig", "zahab"],
+  capabilities: [
+    {
+      title: "Ship a whole product",
+      detail: "Design, front end, back end, payments, launch and fixes, without a team.",
+      tools: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Vercel"],
+    },
+    {
+      title: "Build on Solana",
+      detail: "DeFi apps designed around Malaysian rules from day one, backed by six years in crypto.",
+      tools: ["Solana", "Jupiter", "Privy", "Telegram Mini Apps"],
+    },
+    {
+      title: "Run AI agent systems",
+      detail: "Multi-agent pipelines that do real daily work, with a human approval step.",
+      tools: ["Anthropic API", "OpenClaw", "Python", "Docker"],
+    },
+    {
+      title: "Grow a community",
+      detail: "Workshops, mentoring, roadmaps and partner outreach, in Malay and English.",
+      tools: ["Discord", "Telegram", "X", "Live sessions"],
+    },
+  ],
+  contactTitle: "Have something to build?",
+  contactNote: "I'm open to roles, freelance projects and collaborations. I reply fastest by email or Telegram.",
+};
+
+export type Film = {
+  title: string;
+  account: string;
+  /** Total views across every platform it was posted on. Left out when it isn't worth showing. */
+  views?: string;
+  /** A silent looping preview and its first frame: public/films/<preview>.mp4 and .webp. */
+  preview: string;
+  /** The full video: a YouTube id, or a file in public/films. */
+  source: { youtube: string } | { file: string };
+};
+
+/** The AI content section on the home page. Views were counted on 23 December 2026. */
+export const films: {
+  title: string;
+  intro: string;
+  items: Film[];
+  accounts: { name: string; about: string; links: { label: string; href: string }[] }[];
+} = {
+  title: "AI films people actually watch",
+  intro:
+    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos and posts passed 79,000 views across six platforms in December 2026 alone.",
+  items: [
+    { title: "Going home on RM1,230", account: "Zahab", views: "6.9k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
+    { title: "Where did the bonus go?", account: "Zahab", views: "4.9k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
+    { title: "Last day at work", account: "Zahab", views: "4.1k views", preview: "last-day", source: { youtube: "t99AVLUslpg" } },
+    { title: "Why gold shops scratch your gold", account: "Zahab", views: "2.8k views", preview: "gold-scratch", source: { youtube: "s9Ab439v3SU" } },
+    { title: "Sambal paste ad", account: "Layar Cinta", preview: "sambal", source: { file: "/films/sambal-full.mp4" } },
+    { title: "Crispy anchovy ad", account: "Layar Cinta", preview: "anchovy", source: { file: "/films/anchovy-full.mp4" } },
+  ],
+  accounts: [
+    {
+      name: "Zahab",
+      about: "Money stories in Malay, animated in 3D",
+      links: [
+        { label: "TikTok", href: "https://www.tiktok.com/@zahab.tech" },
+        { label: "Instagram", href: "https://www.instagram.com/zahab.tech/" },
+        { label: "YouTube", href: "https://www.youtube.com/@ZahabTech" },
+        { label: "Threads", href: "https://www.threads.com/@zahab.tech" },
+        { label: "X", href: "https://x.com/Zahabtech" },
+        { label: "Facebook", href: "https://www.facebook.com/zahabtechofficial" },
+      ],
+    },
+    {
+      name: "Layar Cinta",
+      about: "Lifelike product ads for the kitchen",
+      links: [{ label: "TikTok", href: "https://www.tiktok.com/@layarcintaofficial" }],
+    },
+  ],
+};
