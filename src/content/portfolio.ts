@@ -205,6 +205,12 @@ export type Project = {
   /** "contain" pads a transparent logo on its background instead of filling the tile. */
   logoFit?: "cover" | "contain";
   logoBg?: string;
+  /** One short paragraph for the home page. Without it, the first description paragraph is used. */
+  summary?: string;
+  /** A wide screenshot for the home page, in public/apps/shots. */
+  cover?: { src: string; alt: string };
+  /** Up to three headline numbers, shown on the home page when the project leads the work section. */
+  facts?: { value: string; label: string }[];
   /** Glyph tile colours (used when there's no logo). */
   colors: [string, string];
   icon: string;
@@ -229,6 +235,14 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Solana", "Jupiter API", "Privy", "Supabase", "Telegram Mini App"],
     category: "Web3",
     url: "https://zahab.tech",
+    summary:
+      "Most gold accounts in Malaysia keep 3 to 8% of your money between buy and sell. Zahab charges 0.5% each way, shows prices in ringgit per gram and never holds your money or your gold.",
+    cover: { src: "/apps/shots/zahab-home.webp", alt: "Zahab home page: The cheapest way to invest in gold, with a ringgit-to-grams calculator" },
+    facts: [
+      { value: "RM15,000", label: "swapped so far" },
+      { value: "0.5%", label: "fee each way" },
+      { value: "Non-custodial", label: "built around Malaysian rules" },
+    ],
     colors: ["#f9d976", "#c88a12"],
     icon: "coins",
     featured: true,
@@ -249,6 +263,9 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Python", "FastAPI", "Supabase", "Railway"],
     category: "AI",
     url: "https://fyp-format-fixer.vercel.app",
+    summary:
+      "Upload a report and it checks the formatting against your lecturer's rules, marks every problem and returns a fixed copy.",
+    cover: { src: "/apps/shots/i-love-assignment-home.webp", alt: "I Love Assignment home page, with a report page marked up in red with formatting mistakes" },
     embeddable: true,
     colors: ["#7dd3fc", "#2563eb"],
     icon: "file-check",
@@ -268,6 +285,8 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Turso", "Drizzle", "Clerk", "Bayarcash", "Gemini"],
     category: "Product",
     url: "https://iby-badminton.vercel.app",
+    summary:
+      "Court booking for a real badminton hall. Players pay by DuitNow QR, and AI checks each receipt before staff confirm it.",
     colors: ["#86efac", "#15803d"],
     icon: "calendar-check",
     featured: true,
@@ -304,6 +323,8 @@ export const allProjects: Project[] = [
     stack: ["OpenClaw", "Claude", "ElevenLabs", "Blender", "HyperFrames", "Buffer", "Telegram Bot API", "Docker"],
     category: "AI",
     link: { label: "See the launch post on Threads", href: "https://www.threads.com/@aliffishak__/post/DgjwjxpE-e9" },
+    summary:
+      "Eight AI agents scout, write, design, film and check five pieces of content a day. The only human step is one approval tap in Telegram.",
     pipeline: {
       title: "From trend to posted",
       intro: "Everything runs by itself on a schedule. Almost nothing goes out without a human yes.",
@@ -531,3 +552,44 @@ export const allProjects: Project[] = [
 
 /** The projects the site shows. */
 export const projects = allProjects.filter((p) => !p.hidden);
+
+/** The home page: what it opens with, which projects it leads with, and what you offer. */
+export const showcase = {
+  headline: "I design, build and ship products on my own.",
+  intro:
+    "Mechanical engineer turned full-stack builder in Malaysia. I make Solana DeFi products, AI agent systems and apps for Malaysians, from the first sketch to the live launch.",
+  proof: [
+    { title: "MeteoraMY", detail: "Community Lead. Around 1,000 members and 1,000 workshop attendees." },
+    { title: "Jupiter", detail: "Global Ambassador for Malaysian users." },
+    { title: "Zahab", detail: "Founder. Around RM15,000 swapped through the app." },
+    { title: "16 products", detail: "Built and shipped since 2024, most of them solo." },
+  ],
+  /** Project slugs. The lead is shown large; the cards sit under it; every other visible project goes in a short list. */
+  lead: "zahab",
+  cards: ["fyp-format-fixer", "iby-badminton", "openclaw-agents"],
+  capabilities: [
+    {
+      title: "Ship a whole product",
+      detail: "Design, front end, back end, payments, launch and fixes, without a team.",
+      tools: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Vercel"],
+    },
+    {
+      title: "Build on Solana",
+      detail: "DeFi apps designed around Malaysian rules from day one, backed by six years in crypto.",
+      tools: ["Solana", "Jupiter", "Privy", "Telegram Mini Apps"],
+    },
+    {
+      title: "Run AI agent systems",
+      detail: "Multi-agent pipelines that do real daily work, with a human approval step.",
+      tools: ["Anthropic API", "OpenClaw", "Python", "Docker"],
+    },
+    {
+      title: "Grow a community",
+      detail: "Workshops, mentoring, roadmaps and partner outreach, in Malay and English.",
+      tools: ["Discord", "Telegram", "X", "Live sessions"],
+    },
+  ],
+  contactTitle: "Have something to build?",
+  // TODO(aiman): confirm this is what you want to say you're open to.
+  contactNote: "I'm open to roles, freelance projects and collaborations. I reply fastest by email or Telegram.",
+};

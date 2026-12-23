@@ -1095,8 +1095,34 @@ button.mb-item:hover,
   100% { transform: translateY(18px); opacity: 0; }
 }
 
+/* ───────── home page showcase ───────── */
+
+/* The root layout locks the body for the desktop, so the home page scrolls in its own container. */
+.showcase {
+  height: 100%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background: #f4f5f8;
+  color: #0e1320;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+.showcase section[id] { scroll-margin-top: 24px; }
+.showcase-h2 {
+  font-size: clamp(40px, 5.4vw, 64px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.showcase a:focus-visible {
+  outline: 3px solid #2340e8;
+  outline-offset: 3px;
+}
+.showcase #contact a:focus-visible,
+.showcase article.bg-\[\#2340e8\] a:focus-visible { outline-color: white; }
+
 @media (prefers-reduced-motion: reduce) {
   .wp-parallax { transform: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
   .pipeline-link::after { display: none; }
+  .showcase { scroll-behavior: auto; }
 }
