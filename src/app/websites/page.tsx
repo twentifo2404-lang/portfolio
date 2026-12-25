@@ -1,0 +1,178 @@
+import type { Metadata, Viewport } from "next";
+import { Anybody, Fraunces, Gloock, Lexend_Giga, Unbounded } from "next/font/google";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Stack } from "@/components/websites/index/Stack";
+import { Reveal } from "@/components/websites/motion";
+import { Photo, Split } from "@/components/websites/parts";
+import { email, profile, socials } from "@/content/portfolio";
+import { sampleSites } from "@/content/websites";
+import "./index.css";
+
+// Each sample's name is set in that sample's own typeface.
+const cafe = Gloock({ weight: "400", subsets: ["latin"], variable: "--wb-cafe" });
+const laundry = Unbounded({ subsets: ["latin"], variable: "--wb-laundry" });
+const apparel = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--wb-apparel" });
+const detailing = Lexend_Giga({ subsets: ["latin"], variable: "--wb-detailing" });
+const homestay = Fraunces({ subsets: ["latin"], axes: ["SOFT"], variable: "--wb-homestay" });
+const fonts = [cafe, laundry, apparel, detailing, homestay].map((f) => f.variable).join(" ");
+
+export const metadata: Metadata = {
+  title: `Sample websites for businesses: ${profile.name}`,
+  description:
+    "Five sample websites for five kinds of business: a café, a laundry, a clothing label, a car detailing studio and a homestay. Each designed and animated from scratch.",
+  alternates: { canonical: "/websites" },
+};
+
+export const viewport: Viewport = { themeColor: "#080b16" };
+
+const kinds = ["café.", "laundry.", "clothing label.", "detailing studio.", "homestay."];
+
+const promises = [
+  { title: "Designed around what you do.", text: "No templates. The kopitiam gets a menu that shows each dish as you point at it, the dobi gets a live machine board, the homestay gets a whole day to scroll through." },
+  { title: "Made for phones first.", text: "Most customers arrive from WhatsApp or Instagram on mobile data, so every page is checked on a small screen before a big one." },
+  { title: "Fast.", text: "These pages are plain files served from Cloudflare's network. They open almost at once, anywhere in Malaysia." },
+  { title: "Wired to how you take orders.", text: "WhatsApp, Google Maps, a booking calendar or online payment: the buttons marked as demos here would be connected for real." },
+  { title: "In Malay, English or both.", text: "Written the way your customers actually talk." },
+];
+
+export default function WebsitesPage() {
+  const telegram = socials.find((s) => s.label === "Telegram");
+  const mail = `mailto:${email}?subject=${encodeURIComponent("A website for my business")}`;
+
+  return (
+    <div className={`wb ${fonts}`}>
+      <a className="wb-skip" href="#samples">
+        Skip to the samples
+      </a>
+
+      <header className="wb-top">
+        <Link href="/" className="wb-name font-display">
+          {profile.name}
+        </Link>
+        <nav aria-label="Site">
+          <Link href="/">Portfolio</Link>
+          <a className="wb-pill" href={mail}>
+            Get in touch
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="wb-hero">
+          <h1 className="font-display">
+            <span className="wb-h1-line">
+              <Split text="A website for your" className="wb-h1-rise" />
+            </span>
+            <span className="sx-sr"> business.</span>
+            <span className="wb-kinds" aria-hidden="true">
+              <span className="wb-kinds-track">
+                {[...kinds, kinds[0]].map((kind, i) => (
+                  <span key={i}>{kind}</span>
+                ))}
+              </span>
+            </span>
+          </h1>
+          <div className="wb-hero-row">
+            <p>
+              Five sample sites for five made-up Malaysian businesses. Each one is designed from scratch around what that business does, with its own look and
+              its own animations. Open one and play with it.
+            </p>
+            <div className="wb-actions">
+              <a className="wb-btn wb-btn-blue" href="#samples">
+                See the samples
+              </a>
+              <a className="wb-btn wb-btn-line" href={mail}>
+                Ask about yours
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="samples" aria-label="Sample websites">
+          <Stack>
+            {sampleSites.map((site, i) => (
+              <li
+                key={site.slug}
+                className="wb-panel"
+                data-site={site.slug}
+                style={{ "--i": i, "--panel": site.panel, "--ink": site.ink, "--accent": site.accent, "--accent-ink": site.accentInk } as CSSProperties}
+              >
+                <article className="wb-card">
+                  <div className="wb-card-text">
+                    <p className="wb-kind">{site.kind}</p>
+                    <h2 style={{ fontFamily: `var(--wb-${site.slug}), var(--font-display), sans-serif` }}>{site.name}</h2>
+                    <p className="wb-where">{site.where}</p>
+                    <p className="wb-line">{site.line}</p>
+                    <ul className="wb-tries" aria-label="Things to try">
+                      {site.tries.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                    <Link className="wb-btn wb-btn-accent" href={`/websites/${site.slug}`}>
+                      Open {site.name}
+                    </Link>
+                  </div>
+                  <Link className="wb-shots" href={`/websites/${site.slug}`} tabIndex={-1} aria-hidden="true">
+                    <span className="wb-browser">
+                      <span className="wb-browser-bar">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <Photo src={`/websites/shots/${site.slug}-desktop.webp`} alt="" width={1440} height={900} eager={i === 0} />
+                    </span>
+                    <span className="wb-phone">
+                      <Photo src={`/websites/shots/${site.slug}-mobile.webp`} alt="" width={780} height={1560} eager={i === 0} />
+                    </span>
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </Stack>
+        </section>
+
+        <section className="wb-offer" aria-labelledby="offer-title">
+          <Reveal>
+            <h2 id="offer-title" className="font-display">
+              <Split text="Yours would be built the same way." className="sx-rise" />
+            </h2>
+          </Reveal>
+          <ul className="wb-promises">
+            {promises.map((p) => (
+              <Reveal as="li" key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+
+        <section className="wb-ask" aria-labelledby="ask-title">
+          <h2 id="ask-title" className="font-display">
+            Have a business that needs one?
+          </h2>
+          <div className="wb-ask-row">
+            <p>Tell me what you sell and how customers reach you today. I&apos;ll come back with what I would build for you.</p>
+            <div className="wb-actions">
+              <a className="wb-btn wb-btn-dark" href={mail}>
+                Email me
+              </a>
+              {telegram && (
+                <a className="wb-btn wb-btn-darkline" href={telegram.href} target="_blank" rel="noreferrer">
+                  Message on Telegram
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="wb-foot">
+        <p>
+          Built by <Link href="/">{profile.name}</Link>. The businesses on this page are made up; the websites are real.
+        </p>
+      </footer>
+    </div>
+  );
+}

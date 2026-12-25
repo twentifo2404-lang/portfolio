@@ -1,4 +1,5 @@
 import { education, experience, highlights, profile, projects, socials, stack, type TimelineItem } from "@/content/portfolio";
+import { sampleSites, websitesTeaser } from "@/content/websites";
 
 /**
  * The whole portfolio as plain, server-rendered HTML. It is the /plain page, and it also sits (visually
@@ -73,6 +74,24 @@ export function PlainPortfolio() {
             </p>
           </article>
         ))}
+      </section>
+
+      <section aria-labelledby="plain-websites">
+        <H2 id="plain-websites">{websitesTeaser.title}</H2>
+        <p>{websitesTeaser.intro}</p>
+        <ul>
+          {sampleSites.map((site) => (
+            <li key={site.slug}>
+              <a href={`/websites/${site.slug}`}>
+                {site.kind}: {site.name}
+              </a>
+              . {site.line}
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/websites">{websitesTeaser.cta}</a>
+        </p>
       </section>
 
       <section aria-labelledby="plain-experience">

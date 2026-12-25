@@ -1,0 +1,571 @@
+/* The list of sample websites at /websites. It wears the portfolio's own colours; the panels wear each sample's. */
+
+html:has(.wb) {
+  background: #080b16;
+}
+
+.wb {
+  --pad: clamp(18px, 3.4vw, 48px);
+  --blue: #3d5bff;
+  --gold: #ffc53d;
+  min-height: 100svh;
+  background: #080b16;
+  color: white;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+
+  h1, h2, h3, p, ul, ol {
+    margin: 0;
+    padding: 0;
+  }
+  ul, ol {
+    list-style: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wb-skip {
+    position: absolute;
+    left: 12px;
+    top: -80px;
+    z-index: 20;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: white;
+    color: #080b16;
+    font-weight: 600;
+  }
+  .wb-skip:focus {
+    top: 12px;
+  }
+
+  .wb-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 20px var(--pad) 0;
+    font-weight: 600;
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    nav a:not(.wb-pill) {
+      padding: 12px 0;
+      transition: color 0.15s ease;
+    }
+  }
+  .wb-name {
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .wb-pill {
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: white;
+    color: #080b16;
+    transition: background-color 0.15s ease, transform 0.16s var(--sx-out);
+  }
+  .wb-pill:active {
+    transform: scale(0.97);
+  }
+
+  .wb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 28px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.16s var(--sx-out), background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .wb-btn:active {
+    transform: scale(0.97);
+  }
+  .wb-btn-blue {
+    background: var(--blue);
+  }
+  .wb-btn-line {
+    box-shadow: inset 0 0 0 2px white;
+  }
+  .wb-btn-accent {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .wb-btn-dark {
+    background: #080b16;
+    color: white;
+  }
+  .wb-btn-darkline {
+    box-shadow: inset 0 0 0 2px #080b16;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wb-top nav a:not(.wb-pill):hover {
+      color: var(--gold);
+    }
+    .wb-pill:hover {
+      background: var(--gold);
+    }
+    .wb-btn-blue:hover {
+      background: #5a74ff;
+    }
+    .wb-btn-line:hover {
+      background: white;
+      color: #080b16;
+    }
+    .wb-btn-dark:hover {
+      background: #1b2140;
+    }
+    .wb-btn-darkline:hover {
+      background: #080b16;
+      color: white;
+    }
+  }
+
+  /* ───────── headline ───────── */
+
+  .wb-hero {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: clamp(40px, 7vw, 96px) var(--pad) clamp(44px, 6vw, 84px);
+
+    h1 {
+      font-size: clamp(40px, 8.6vw, 132px);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+    }
+  }
+  .wb-h1-line {
+    display: block;
+  }
+  .wb-h1-rise .w {
+    overflow: clip;
+    overflow-clip-margin: 0.06em;
+    padding-block: 0.1em;
+    margin-block: -0.1em;
+  }
+  .wb-h1-rise .wi {
+    animation: wb-rise 1s var(--sx-expo) calc(var(--i) * 70ms + 60ms) both;
+  }
+  /* One line tall; the words inside step up through it, the same way the home page's headline does. */
+  .wb-kinds {
+    display: block;
+    height: 1.06em;
+    overflow: clip;
+    color: var(--gold);
+    animation: wb-fade 0.6s ease 0.45s both;
+  }
+  .wb-kinds-track {
+    display: flex;
+    flex-direction: column;
+    animation: wb-kinds 12.5s var(--sx-in-out) 1.6s infinite;
+
+    span {
+      display: block;
+      height: 1.06em;
+      line-height: 1.06;
+      white-space: nowrap;
+    }
+  }
+  .wb-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 56px;
+    margin-top: clamp(28px, 4vw, 48px);
+    animation: wb-fade 0.8s ease 0.5s both;
+
+    p {
+      flex: 1 1 440px;
+      max-width: 620px;
+      color: #dfe3f5;
+      font-size: clamp(18px, 1.7vw, 22px);
+      text-wrap: pretty;
+    }
+  }
+  .wb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ───────── the stack of samples ───────── */
+
+  .wb-stack {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .wb-panel {
+    --cover: 0;
+    margin-bottom: 22px;
+  }
+  .wb-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: 28px clamp(24px, 4vw, 64px);
+    padding: clamp(22px, 3.4vw, 52px);
+    border-radius: 30px;
+    background: var(--panel);
+    color: var(--ink);
+    overflow: clip;
+  }
+  .wb-panel[data-site="detailing"] .wb-card {
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.2);
+  }
+  .wb-card-text {
+    min-width: 0;
+
+    h2 {
+      margin-top: 6px;
+      font-size: clamp(46px, 6vw, 96px);
+      font-weight: 400;
+      line-height: 0.95;
+      text-wrap: balance;
+    }
+  }
+  .wb-panel[data-site="cafe"] h2 {
+    letter-spacing: -0.03em;
+  }
+  .wb-panel[data-site="laundry"] h2 {
+    font-size: clamp(40px, 5.2vw, 84px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .wb-panel[data-site="apparel"] h2 {
+    font-weight: 900;
+    font-stretch: 135%;
+    font-style: normal;
+    letter-spacing: -0.03em;
+    transform: rotate(-4deg);
+    transform-origin: 0 100%;
+    text-transform: uppercase;
+  }
+  .wb-panel[data-site="detailing"] h2 {
+    font-size: clamp(36px, 4.6vw, 72px);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  .wb-panel[data-site="homestay"] h2 {
+    font-size: clamp(42px, 5.4vw, 86px);
+    font-weight: 500;
+    font-variation-settings: "SOFT" 100;
+    letter-spacing: -0.02em;
+  }
+  .wb-kind {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .wb-where {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    opacity: 0.82;
+  }
+  .wb-line {
+    max-width: 40ch;
+    margin-top: clamp(14px, 2vw, 26px);
+    font-size: clamp(18px, 1.6vw, 21px);
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .wb-tries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 clamp(22px, 2.6vw, 34px);
+
+    li {
+      padding: 7px 13px;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 45%, transparent);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+  }
+
+  .wb-shots {
+    position: relative;
+    display: block;
+    padding: 0 0 7% 9%;
+  }
+  .wb-browser {
+    display: block;
+    border-radius: 14px;
+    background: #14161f;
+    box-shadow: 0 30px 70px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.5);
+    overflow: clip;
+    transform-origin: 80% 60%;
+    transition: transform 0.7s var(--sx-expo);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  .wb-browser-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+
+    i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 0.28);
+    }
+  }
+  .wb-phone {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 23%;
+    border: 5px solid #14161f;
+    border-radius: clamp(14px, 2vw, 26px);
+    background: #14161f;
+    box-shadow: 0 24px 50px rgb(0 0 0 / 0.38);
+    overflow: clip;
+    transition: transform 0.7s var(--sx-expo);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 18;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wb-card:hover .wb-browser {
+      transform: scale(1.025) rotate(0.6deg);
+    }
+    .wb-card:hover .wb-phone {
+      transform: translate(-3%, -4%) rotate(-3deg);
+    }
+  }
+
+  /* On screens big enough to hold a whole panel, the panels stick and pile up like cards. */
+  @media (min-width: 1000px) and (min-height: 640px) {
+    .wb-stack {
+      padding-bottom: 8vh;
+    }
+    .wb-panel {
+      position: sticky;
+      top: calc(18px + var(--i) * 12px);
+      margin-bottom: 9vh;
+    }
+    .wb-card {
+      min-height: min(640px, calc(100svh - 110px));
+      transform: scale(calc(1 - var(--cover) * 0.05));
+      transform-origin: 50% 0;
+    }
+    .wb-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #080b16;
+      opacity: calc(var(--cover) * 0.5);
+      pointer-events: none;
+    }
+  }
+
+  /* ───────── what you get ───────── */
+
+  .wb-offer {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px clamp(32px, 6vw, 96px);
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: clamp(64px, 9vw, 140px) var(--pad);
+
+    h2 {
+      position: sticky;
+      top: 40px;
+      font-size: clamp(40px, 5.6vw, 84px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+  }
+  .wb-promises {
+    li {
+      padding: 26px 0;
+      border-top: 2px solid rgb(255 255 255 / 0.16);
+    }
+    h3 {
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    p {
+      max-width: 56ch;
+      margin-top: 8px;
+      color: #c9cfe6;
+      font-size: 18px;
+      text-wrap: pretty;
+    }
+  }
+  @media (scripting: enabled) {
+    .wb-promises li {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.9s var(--sx-expo);
+    }
+    .wb-promises li[data-in] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .wb-ask {
+    max-width: calc(1340px - var(--pad) * 2);
+    margin: 0 var(--pad);
+    padding: clamp(28px, 5vw, 72px);
+    border-radius: 30px;
+    background: var(--gold);
+    color: #080b16;
+
+    h2 {
+      font-size: clamp(44px, 8.4vw, 124px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+    a:focus-visible {
+      outline-color: #080b16;
+    }
+  }
+  @media (min-width: 1436px) {
+    .wb-ask {
+      margin-inline: auto;
+    }
+  }
+  .wb-ask-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    margin-top: clamp(24px, 4vw, 48px);
+
+    p {
+      flex: 1 1 320px;
+      max-width: 480px;
+      font-size: clamp(18px, 1.7vw, 21px);
+      font-weight: 500;
+    }
+  }
+
+  .wb-foot {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 36px var(--pad) 44px;
+    color: #c9cfe6;
+
+    a {
+      color: white;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  /* ───────── smaller screens ───────── */
+
+  @media (max-width: 999px) {
+    .wb-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wb-shots {
+      order: -1;
+    }
+    .wb-offer {
+      grid-template-columns: minmax(0, 1fr);
+
+      h2 {
+        position: static;
+      }
+    }
+  }
+  @media (max-width: 560px) {
+    font-size: 16px;
+
+    .wb-card {
+      border-radius: 22px;
+    }
+    .wb-top nav {
+      gap: 16px;
+    }
+    .wb-btn {
+      min-height: 52px;
+      padding: 0 22px;
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wb-h1-rise .wi,
+    .wb-kinds,
+    .wb-kinds-track,
+    .wb-hero-row {
+      animation: none;
+    }
+    .wb-card,
+    .wb-browser,
+    .wb-phone {
+      transform: none !important;
+      transition: none;
+    }
+    .wb-promises li {
+      transform: none;
+      transition: opacity 0.3s ease;
+    }
+  }
+}
+
+@keyframes wb-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+@keyframes wb-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Five words and a copy of the first: rest on each, then step up one line. */
+@keyframes wb-kinds {
+  0%, 14% { transform: translateY(0); }
+  20%, 34% { transform: translateY(calc(-100% / 6)); }
+  40%, 54% { transform: translateY(calc(-200% / 6)); }
+  60%, 74% { transform: translateY(calc(-300% / 6)); }
+  80%, 94% { transform: translateY(calc(-400% / 6)); }
+  100% { transform: translateY(calc(-500% / 6)); }
+}
