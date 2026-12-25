@@ -81,9 +81,6 @@ export function Showcase() {
                   <a className="rounded-full bg-[#3d5bff] px-7 py-4 text-white hover:bg-[#5a74ff]" href="#work">
                     See my work
                   </a>
-                  <WhatsAppLink message={hello} className="wa-btn rounded-full px-7 py-4">
-                    WhatsApp me
-                  </WhatsAppLink>
                   <EmailLink className="rounded-full px-7 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16]">Email me</EmailLink>
                 </div>
                 <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 text-[17px] leading-tight">
