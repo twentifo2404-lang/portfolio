@@ -1,20 +1,20 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Anybody } from "next/font/google";
+import Link from "next/link";
 import { DropAlert, Stops, type Stop } from "@/components/websites/apparel/Alerts";
 import { BagDock } from "@/components/websites/apparel/Bag";
 import { Countdown } from "@/components/websites/apparel/Countdown";
-import { DropGrid, type Product } from "@/components/websites/apparel/Drop";
+import { DropGrid } from "@/components/websites/apparel/Drop";
+import { FIT, IMG, looks, products, ticker } from "@/components/websites/apparel/drop07";
+import { Bar, Foot } from "@/components/websites/apparel/Frame";
 import { Lookbook, type Frame } from "@/components/websites/apparel/Lookbook";
 import { SizeGuide } from "@/components/websites/apparel/SizeGuide";
 import { Wordmark } from "@/components/websites/apparel/Wordmark";
 import { Reveal, ScrollScene } from "@/components/websites/motion";
 import { Marquee, Photo, Split } from "@/components/websites/parts";
 import { SampleChip } from "@/components/websites/SampleChip";
+import { display } from "./fonts";
 import "./apparel.css";
-
-// One variable font does all the display type: its width axis runs from squeezed (50) to stretched (150).
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--sg-display" });
 
 export const metadata: Metadata = {
   title: "Senget: sample clothing label website",
@@ -25,17 +25,6 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = { themeColor: "#c9c8c5" };
-
-const IMG = "/websites/apparel";
-
-const products: Product[] = [
-  { id: "tee-hitam", backdrop: "#c5c3c2", name: "Tee Hitam", note: "Washed black, small mark on the chest.", price: 89, img: `${IMG}/tee-hitam.webp`, alt: "Washed black boxy T-shirt with a small Senget mark on the chest", sizes: ["S", "M", "L", "XL"] },
-  { id: "tee-tulang", backdrop: "#bbb9b7", name: "Tee Tulang", note: "Bone white, the name across the back.", price: 89, img: `${IMG}/tee-tulang.webp`, alt: "Bone white boxy T-shirt with SENGET printed crooked across the back", sizes: ["S", "M", "L", "XL"] },
-  { id: "tee-awas", backdrop: "#c1c1c1", name: "Tee Awas", note: "Road-sign yellow, bend-ahead graphic.", price: 89, img: `${IMG}/tee-kuning.webp`, alt: "Road-sign yellow boxy T-shirt with a black diamond warning sign on the chest", sizes: ["S", "M", "L", "XL"] },
-  { id: "seluar", backdrop: "#cdcdcd", name: "Seluar Tukang", note: "Carpenter shorts in washed grey twill.", price: 129, img: `${IMG}/seluar.webp`, alt: "Baggy grey carpenter shorts with a hammer loop", sizes: ["S", "M", "L", "XL"] },
-  { id: "topi", backdrop: "#c9c9c9", name: "Topi Lima", note: "Five-panel cap, yellow woven tag.", price: 59, img: `${IMG}/topi.webp`, alt: "Black five-panel cap with a small yellow tag on the front", sizes: ["One size"] },
-  { id: "tote", backdrop: "#c2c2c2", name: "Beg Sikit", note: "Heavy canvas tote, holds a week of laundry.", price: 45, img: `${IMG}/tote.webp`, alt: "Natural canvas tote bag printed with the words Senget sikit", sizes: ["One size"] },
-];
 
 const frames: Frame[] = [
   { src: `${IMG}/look-1.webp`, word: "Lorong", note: "A back lane in Pudu, 11 pm. Tee Hitam in L, worn with trousers two sizes up.", alt: "A young man in a washed black boxy tee and baggy grey trousers leans against a yellow roller shutter at night, lit by flash" },
@@ -49,8 +38,6 @@ const stops: Stop[] = [
   { after: 14, days: 1, soon: "In two weeks", place: "Bumbung Bazaar", where: "Rooftop car park, Cheras", detail: "Level 5, from 4 pm. Bring cash for the satay man.", photo: `${IMG}/look-2.webp` },
   { after: 28, days: 2, soon: "In a month", place: "Kedai Sementara", where: "SS15, Subang Jaya", detail: "A two-day shop with the full drop and a printing table.", photo: `${IMG}/look-1.webp` },
 ];
-
-const ticker = ["Senget sikit, baru cantik", "Drop 07 lands Friday, 9 pm", "300 of each, no restock", "Free shipping over RM 150"];
 
 // Care symbols, drawn as hairlines. Each path has a length of 1 so the stylesheet can draw it in.
 const wash = <><path pathLength={1} d="M6 13l4 25h28l4-25" /><path pathLength={1} d="M8 21c4-4 8 4 12 0s8 4 12 0 6-2 8 0" /></>;
@@ -79,17 +66,7 @@ export default function ApparelPage() {
       <BagDock />
 
       <header className="sg-hero">
-        <nav className="sg-bar" aria-label="Senget">
-          <a className="sg-logo" href="#top" aria-label="Senget, top of the page">
-            Senget
-          </a>
-          <ul>
-            <li><a href="#drop">Drop 07</a></li>
-            <li><a href="#lookbook">Lookbook</a></li>
-            <li><a href="#kain">The fabric</a></li>
-            <li><a href="#jumpa">Find us</a></li>
-          </ul>
-        </nav>
+        <Bar here="home" />
 
         {/* Pointing anywhere in this band stands the word up straight; the band itself never moves. */}
         <div className="sg-wmzone">
@@ -147,6 +124,24 @@ export default function ApparelPage() {
             <p>Six pieces, 300 of each, and no restock. Orders leave Cheras within two working days; shipping is free over RM 150 anywhere in Malaysia.</p>
           </Reveal>
           <DropGrid products={products} />
+
+          {/* The way to the fit check. The picture is two of its looks with the cut halfway across, which is the whole idea. */}
+          <div className="sg-tease">
+            <div className="sg-tease-words">
+              <h3 className="sg-h3">Fit check</h3>
+              <p>See how Drop 07 sits on a body. One model, four looks: slide across him to change what he has on.</p>
+              <Link className="sg-btn" href={FIT}>
+                Open the fit check
+              </Link>
+            </div>
+            <Link className="sg-tease-shot" href={FIT} tabIndex={-1} aria-hidden="true">
+              <Photo src={looks[0].photo} alt="" width={1024} height={1536} />
+              <span className="sg-tease-over">
+                <Photo src={looks[2].photo} alt="" width={1024} height={1536} />
+              </span>
+              <span className="sg-tease-cut" />
+            </Link>
+          </div>
         </section>
 
         <Lookbook frames={frames} />
@@ -204,33 +199,7 @@ export default function ApparelPage() {
         </section>
       </main>
 
-      <footer className="sg-foot">
-        <div className="sg-wmzone">
-          <p className="sg-foot-wm">
-            <Wordmark label="Senget" />
-          </p>
-        </div>
-        <div className="sg-foot-row">
-          <p>Senget Supply, Cheras, Kuala Lumpur. Made a little crooked since 2021.</p>
-          <ul>
-            <li>
-              <a href="#top" data-demo="On a real site this opens the label's Instagram page.">
-                Instagram
-              </a>
-            </li>
-            <li>
-              <a href="#top" data-demo="On a real site this opens a WhatsApp chat about sizing or an order.">
-                WhatsApp us
-              </a>
-            </li>
-            <li>
-              <a href="#top" data-demo="On a real site this opens the returns page: 14 days, unworn, tags on.">
-                Returns
-              </a>
-            </li>
-          </ul>
-        </div>
-      </footer>
+      <Foot />
     </div>
   );
 }
