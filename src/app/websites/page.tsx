@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Fraunces, Gloock, Lexend_Giga, Unbounded } from "next/font/google";
+import { Anybody, Bodoni_Moda, Fraunces, Geologica, Gloock, Lexend_Giga, Schibsted_Grotesk, Sofia_Sans_Extra_Condensed, Unbounded } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Stack } from "@/components/websites/index/Stack";
@@ -15,18 +15,22 @@ const laundry = Unbounded({ subsets: ["latin"], variable: "--wb-laundry" });
 const apparel = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--wb-apparel" });
 const detailing = Lexend_Giga({ subsets: ["latin"], variable: "--wb-detailing" });
 const homestay = Fraunces({ subsets: ["latin"], axes: ["SOFT"], variable: "--wb-homestay" });
-const fonts = [cafe, laundry, apparel, detailing, homestay].map((f) => f.variable).join(" ");
+const salon = Bodoni_Moda({ subsets: ["latin"], variable: "--wb-salon" });
+const dental = Geologica({ subsets: ["latin"], variable: "--wb-dental" });
+const pilates = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--wb-pilates" });
+const renovation = Schibsted_Grotesk({ subsets: ["latin"], variable: "--wb-renovation" });
+const fonts = [cafe, laundry, apparel, detailing, homestay, salon, dental, pilates, renovation].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Sample websites for businesses: ${profile.name}`,
   description:
-    "Five sample websites for five kinds of business: a café, a laundry, a clothing label, a car detailing studio and a homestay. Each designed and animated from scratch.",
+    "Nine sample websites for nine kinds of business: a café, a laundry, a clothing label, a car detailing studio, a homestay, a hair salon, a dental clinic, a pilates studio and a renovation contractor. Each designed and animated from scratch.",
   alternates: { canonical: "/websites" },
 };
 
 export const viewport: Viewport = { themeColor: "#080b16" };
 
-const kinds = ["café.", "laundry.", "clothing label.", "detailing studio.", "homestay."];
+const kinds = ["café.", "laundry.", "clothing label.", "detailing studio.", "homestay.", "hair salon.", "dental clinic.", "pilates studio.", "renovation firm."];
 
 const promises = [
   { title: "Designed around what you do.", text: "No templates. The kopitiam gets a menu that shows each dish as you point at it, the dobi gets a live machine board, the homestay gets a whole day to scroll through." },
@@ -75,7 +79,7 @@ export default function WebsitesPage() {
           </h1>
           <div className="wb-hero-row">
             <p>
-              Five sample sites for five made-up Malaysian businesses. Each one is designed from scratch around what that business does, with its own look and
+              Nine sample sites for nine made-up Malaysian businesses. Each one is designed from scratch around what that business does, with its own look and
               its own animations. Open one and play with it.
             </p>
             <div className="wb-actions">
@@ -87,6 +91,16 @@ export default function WebsitesPage() {
               </a>
             </div>
           </div>
+          <nav className="wb-jump" aria-label="Samples by kind of business">
+            <p>Or go straight to your kind of business:</p>
+            <ul>
+              {sampleSites.map((site) => (
+                <li key={site.slug}>
+                  <Link href={`/websites/${site.slug}`}>{site.kind}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         <section id="samples" aria-label="Sample websites">
