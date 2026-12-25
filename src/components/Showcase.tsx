@@ -9,9 +9,11 @@ import {
   projects,
   showcase,
   socials,
+  whatsappLink,
   type Project,
   type TimelineItem,
 } from "@/content/portfolio";
+import { EmailLink, WhatsAppLink } from "@/components/Contact";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SocialIcon } from "@/components/SocialIcon";
 import { Films } from "@/components/Films";
@@ -31,7 +33,10 @@ export function Showcase() {
     const p = projects.find((project) => project.slug === slug);
     return p?.url ? { slug: p.slug, name: p.name, tagline: p.tagline, url: p.url, runsHere: Boolean(p.embeddable), cover: p.cover } : [];
   });
-  const contactLinks = socials.filter((s) => s.label !== "Email");
+  // Email and WhatsApp have buttons of their own above the grid, which is six tiles so that none is left on its own.
+  const contactLinks = socials.filter((s) => s.label !== "Email" && s.label !== "WhatsApp");
+  const hello = "Hi, I saw your portfolio.";
+  const hasWhatsApp = whatsappLink(hello) !== null;
   const [firstEnding, ...otherEndings] = showcase.headlineEndings;
 
   return (
@@ -76,9 +81,10 @@ export function Showcase() {
                   <a className="rounded-full bg-[#3d5bff] px-7 py-4 text-white hover:bg-[#5a74ff]" href="#work">
                     See my work
                   </a>
-                  <a className="rounded-full px-7 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16]" href={`mailto:${email}`}>
-                    Email me
-                  </a>
+                  <WhatsAppLink message={hello} className="wa-btn rounded-full px-7 py-4">
+                    WhatsApp me
+                  </WhatsAppLink>
+                  <EmailLink className="rounded-full px-7 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16]">Email me</EmailLink>
                 </div>
                 <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 text-[17px] leading-tight">
                   {showcase.credentials.map((c) => (
@@ -299,12 +305,13 @@ export function Showcase() {
               </h2>
               <div className="mt-8 flex flex-wrap items-center justify-between gap-x-12 gap-y-7 sm:mt-10">
                 <p className="max-w-[460px] flex-[1_1_300px] text-[clamp(18px,1.7vw,21px)] font-medium leading-normal">{showcase.contactNote}</p>
-                <a
-                  className="max-w-full rounded-full bg-[#080b16] px-[1.3em] py-[0.85em] text-[clamp(15px,2.1vw,26px)] font-semibold leading-tight text-white transition-colors hover:bg-[#2340e8]"
-                  href={`mailto:${email}`}
-                >
-                  {email}
-                </a>
+                {/* WhatsApp first and solid, where there is a number for it; then the address is the quieter of the two. */}
+                <div className="flex max-w-full flex-wrap items-center gap-3 text-[clamp(15px,2.1vw,26px)] font-semibold leading-tight">
+                  <WhatsAppLink message={hello} className="wa-dark rounded-full px-[1.3em] py-[0.85em]">
+                    WhatsApp me
+                  </WhatsAppLink>
+                  <EmailLink className={`contact-mail max-w-full rounded-full px-[1.3em] py-[0.85em]${hasWhatsApp ? " contact-mail-quiet" : ""}`}>{email}</EmailLink>
+                </div>
               </div>
             </div>
             <ul className="social-grid">

@@ -26,7 +26,25 @@ export type Social = { label: string; handle: string; href: string };
 
 export const email = "noraimanaliffishak@gmail.com";
 
+/**
+ * Your WhatsApp number: digits only, with the country code and no plus sign, like 60123456789.
+ * While this is empty, every WhatsApp button and link stays off the site.
+ */
+export const whatsappNumber: string = "60199559404";
+
+const hasWhatsApp = /^\d{8,15}$/.test(whatsappNumber);
+
+/** A link that opens a WhatsApp chat with a first message already typed, or null while there is no number. */
+export function whatsappLink(message: string) {
+  return hasWhatsApp ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : null;
+}
+
+/** The number as people write it: +60 12-345 6789 for a Malaysian mobile, and plain digits after a plus for any other. */
+const whatsappShown = whatsappNumber.replace(/^60(1\d)(\d{3,4})(\d{4})$/, "+60 $1-$2 $3").replace(/^(\d)/, "+$1");
+
 export const socials: Social[] = [
+  // First, because it is the quickest way to reach me.
+  ...(hasWhatsApp ? [{ label: "WhatsApp", handle: whatsappShown, href: `https://wa.me/${whatsappNumber}` }] : []),
   { label: "Email", handle: email, href: `mailto:${email}` },
   { label: "X", handle: "@twentifo24", href: "https://x.com/twentifo24" },
   { label: "Telegram", handle: "@twentifo24", href: "https://t.me/twentifo24" },
@@ -656,7 +674,9 @@ export const showcase = {
     },
   ],
   contactTitle: "Have something to build?",
-  contactNote: "I'm open to roles, freelance projects and collaborations. I reply fastest by email or Telegram.",
+  contactNote: hasWhatsApp
+    ? "I'm open to roles, freelance projects and collaborations. WhatsApp is the quickest way to reach me."
+    : "I'm open to roles, freelance projects and collaborations. I reply fastest by email or Telegram.",
 };
 
 export type Film = {

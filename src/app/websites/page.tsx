@@ -5,7 +5,8 @@ import type { CSSProperties } from "react";
 import { Stack } from "@/components/websites/index/Stack";
 import { Reveal } from "@/components/websites/motion";
 import { Photo, Split } from "@/components/websites/parts";
-import { email, profile, socials } from "@/content/portfolio";
+import { EmailLink, WhatsAppLink } from "@/components/Contact";
+import { profile, socials, whatsappLink } from "@/content/portfolio";
 import { sampleSites } from "@/content/websites";
 import "./index.css";
 
@@ -42,7 +43,10 @@ const promises = [
 
 export default function WebsitesPage() {
   const telegram = socials.find((s) => s.label === "Telegram");
-  const mail = `mailto:${email}?subject=${encodeURIComponent("A website for my business")}`;
+  const subject = "A website for my business";
+  const hello = "Hi, I saw your sample websites. I need one for my business.";
+  // WhatsApp is the main way in wherever there is a number for it. Without one, email takes its place.
+  const hasWhatsApp = whatsappLink(hello) !== null;
 
   return (
     <div className={`wb ${fonts}`}>
@@ -56,9 +60,15 @@ export default function WebsitesPage() {
         </Link>
         <nav aria-label="Site">
           <Link href="/">Portfolio</Link>
-          <a className="wb-pill" href={mail}>
-            Get in touch
-          </a>
+          {hasWhatsApp ? (
+            <WhatsAppLink message={hello} className="wb-pill wa-plain">
+              WhatsApp me
+            </WhatsAppLink>
+          ) : (
+            <EmailLink subject={subject} className="wb-pill">
+              Get in touch
+            </EmailLink>
+          )}
         </nav>
       </header>
 
@@ -86,9 +96,15 @@ export default function WebsitesPage() {
               <a className="wb-btn wb-btn-blue" href="#samples">
                 See the samples
               </a>
-              <a className="wb-btn wb-btn-line" href={mail}>
-                Ask about yours
-              </a>
+              {hasWhatsApp ? (
+                <WhatsAppLink message={hello} className="wb-btn wa-btn">
+                  Ask on WhatsApp
+                </WhatsAppLink>
+              ) : (
+                <EmailLink subject={subject} className="wb-btn wb-btn-line">
+                  Ask about yours
+                </EmailLink>
+              )}
             </div>
           </div>
           <nav className="wb-jump" aria-label="Samples by kind of business">
@@ -169,9 +185,12 @@ export default function WebsitesPage() {
           <div className="wb-ask-row">
             <p>Tell me what you sell and how customers reach you today. I&apos;ll come back with what I would build for you.</p>
             <div className="wb-actions">
-              <a className="wb-btn wb-btn-dark" href={mail}>
+              <WhatsAppLink message={hello} className="wb-btn wa-dark">
+                WhatsApp me
+              </WhatsAppLink>
+              <EmailLink subject={subject} className={`wb-btn ${hasWhatsApp ? "wb-btn-darkline" : "wb-btn-dark"}`}>
                 Email me
-              </a>
+              </EmailLink>
               {telegram && (
                 <a className="wb-btn wb-btn-darkline" href={telegram.href} target="_blank" rel="noreferrer">
                   Message on Telegram

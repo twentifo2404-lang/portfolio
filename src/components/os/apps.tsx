@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Lock,
   Mail,
+  MessageCircle,
   MapPin,
   RotateCw,
   Sparkles,
@@ -502,6 +503,8 @@ function ContactApp() {
           >
             {s.label === "Email" ? (
               <Mail size={18} className="text-[#0a7cff]" />
+            ) : s.label === "WhatsApp" ? (
+              <MessageCircle size={18} className="text-[#0a7cff]" />
             ) : (
               <Globe size={18} className="text-[#0a7cff]" />
             )}
