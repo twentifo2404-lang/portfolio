@@ -52,7 +52,7 @@ export const sampleSites: SampleSite[] = [
     name: "Senget",
     where: "Streetwear from Kuala Lumpur",
     line: "Everything sits a few degrees off, leans harder when you scroll fast, and straightens when you look.",
-    tries: ["Scroll fast", "Add a tee to the bag", "Walk the lookbook sideways"],
+    tries: ["Slide new outfits onto the model", "Add a tee to the bag", "Walk the lookbook sideways"],
     panel: "#ffd60a",
     ink: "#000000",
     accent: "#000000",

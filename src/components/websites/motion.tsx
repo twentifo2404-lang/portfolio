@@ -228,7 +228,10 @@ export function useInView(ref: RefObject<HTMLElement | null>, margin = "0px") {
 
 type SpringOptions = { stiffness?: number; damping?: number; mass?: number };
 
-/** A damped spring that runs only while it is moving. `set` retargets it mid-flight and keeps its speed. */
+/**
+ * A damped spring that runs only while it is moving. `set` retargets it mid-flight and keeps its speed;
+ * give it a `kick` (units a second) to send it off at a speed of your own, such as the speed of a drag just let go.
+ */
 export function createSpring(onUpdate: (value: number) => void, { stiffness = 170, damping = 22, mass = 1 }: SpringOptions = {}) {
   let value = 0;
   let target = 0;
@@ -259,8 +262,9 @@ export function createSpring(onUpdate: (value: number) => void, { stiffness = 17
   };
 
   return {
-    set(next: number) {
+    set(next: number, kick?: number) {
       target = next;
+      if (kick !== undefined) speed = kick;
       if (!raf) {
         last = performance.now();
         raf = requestAnimationFrame(step);

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { bag, useBag } from "@/components/websites/apparel/bag-store";
 import { prefersReducedMotion } from "@/components/websites/motion";
@@ -11,7 +12,8 @@ const ringgit = (value: number) => `RM ${value}`;
 /** "size M", or "one size" for the cap and the tote. */
 const sizeWords = (size: string) => (size.length > 3 ? size.toLowerCase() : `size ${size}`);
 
-export function BagDock() {
+/** `shop` is where an empty bag sends you: the drop, wherever it is from the page the bag is on. */
+export function BagDock({ shop = { href: "#drop", label: "Drop 07 is just below." } }: { shop?: { href: string; label: string } }) {
   const items = useBag();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -74,7 +76,10 @@ export function BagDock() {
       <div id="sg-bag-panel" className="sg-panel" data-open={open || undefined} inert={!open} role="region" aria-label="Your bag">
         {items.length === 0 ? (
           <p className="sg-panel-empty">
-            Nothing in here yet. <a href="#drop" onClick={() => setOpen(false)}>Drop 07 is just below.</a>
+            Nothing in here yet.{" "}
+            <Link href={shop.href} onClick={() => setOpen(false)}>
+              {shop.label}
+            </Link>
           </p>
         ) : (
           <>
