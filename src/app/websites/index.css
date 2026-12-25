@@ -165,10 +165,11 @@ html:has(.wb) {
   .wb-h1-rise .wi {
     animation: wb-rise 1s var(--sx-expo) calc(var(--i) * 70ms + 60ms) both;
   }
-  /* One line tall; the words inside step up through it, the same way the home page's headline does. */
+  /* One line tall, with room for the tails of y and p; the words inside step up through it, the same way the home page's headline does. */
   .wb-kinds {
     display: block;
-    height: 1.06em;
+    height: 1.24em;
+    margin-block: -0.09em;
     overflow: clip;
     color: var(--gold);
     animation: wb-fade 0.6s ease 0.45s both;
@@ -176,12 +177,12 @@ html:has(.wb) {
   .wb-kinds-track {
     display: flex;
     flex-direction: column;
-    animation: wb-kinds 12.5s var(--sx-in-out) 1.6s infinite;
+    animation: wb-kinds 22.5s var(--sx-in-out) 1.6s infinite;
 
     span {
       display: block;
-      height: 1.06em;
-      line-height: 1.06;
+      height: 1.24em;
+      line-height: 1.24;
       white-space: nowrap;
     }
   }
@@ -206,6 +207,40 @@ html:has(.wb) {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+
+  /* Nine kinds of business in one line: the short way to the one you came for. */
+  .wb-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 26px;
+    margin-top: clamp(28px, 3.4vw, 44px);
+    color: #c9cfe6;
+    animation: wb-fade 0.8s ease 0.6s both;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 26px;
+    }
+    a {
+      display: block;
+      padding: 9px 0;
+      color: white;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgb(255 255 255 / 0.4);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 6px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wb-jump a:hover {
+      color: var(--gold);
+      text-decoration-color: currentColor;
+    }
   }
 
   /* ───────── the stack of samples ───────── */
@@ -272,6 +307,26 @@ html:has(.wb) {
     font-weight: 500;
     font-variation-settings: "SOFT" 100;
     letter-spacing: -0.02em;
+  }
+  .wb-panel[data-site="salon"] h2 {
+    font-size: clamp(56px, 7.4vw, 118px);
+    letter-spacing: -0.035em;
+  }
+  .wb-panel[data-site="dental"] h2 {
+    font-size: clamp(44px, 5.8vw, 92px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+  .wb-panel[data-site="pilates"] h2 {
+    font-size: clamp(72px, 10vw, 160px);
+    font-weight: 300;
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+  }
+  .wb-panel[data-site="renovation"] h2 {
+    font-size: clamp(56px, 7.6vw, 122px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
   }
   .wb-kind {
     font-size: 17px;
@@ -376,7 +431,7 @@ html:has(.wb) {
     }
     .wb-panel {
       position: sticky;
-      top: calc(18px + var(--i) * 12px);
+      top: calc(18px + var(--i) * 7px);
       margin-bottom: 9vh;
     }
     .wb-card {
@@ -534,7 +589,8 @@ html:has(.wb) {
     .wb-h1-rise .wi,
     .wb-kinds,
     .wb-kinds-track,
-    .wb-hero-row {
+    .wb-hero-row,
+    .wb-jump {
       animation: none;
     }
     .wb-card,
@@ -560,12 +616,16 @@ html:has(.wb) {
     opacity: 0;
   }
 }
-/* Five words and a copy of the first: rest on each, then step up one line. */
+/* Nine words and a copy of the first: rest on each, then step up one line. */
 @keyframes wb-kinds {
-  0%, 14% { transform: translateY(0); }
-  20%, 34% { transform: translateY(calc(-100% / 6)); }
-  40%, 54% { transform: translateY(calc(-200% / 6)); }
-  60%, 74% { transform: translateY(calc(-300% / 6)); }
-  80%, 94% { transform: translateY(calc(-400% / 6)); }
-  100% { transform: translateY(calc(-500% / 6)); }
+  0%, 7.78% { transform: translateY(0); }
+  11.11%, 18.89% { transform: translateY(calc(-100% / 10)); }
+  22.22%, 30% { transform: translateY(calc(-200% / 10)); }
+  33.33%, 41.11% { transform: translateY(calc(-300% / 10)); }
+  44.44%, 52.22% { transform: translateY(calc(-400% / 10)); }
+  55.56%, 63.33% { transform: translateY(calc(-500% / 10)); }
+  66.67%, 74.44% { transform: translateY(calc(-600% / 10)); }
+  77.78%, 85.56% { transform: translateY(calc(-700% / 10)); }
+  88.89%, 96.67% { transform: translateY(calc(-800% / 10)); }
+  100% { transform: translateY(calc(-900% / 10)); }
 }

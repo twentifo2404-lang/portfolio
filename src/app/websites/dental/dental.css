@@ -1,0 +1,1732 @@
+/*
+ * Geraham, a sample dental clinic website. Enamel white, deep pine ink and peppermint, with one warm coral that is only ever
+ * used for pain: the tooth that hurts, and the page while "Sakit sekarang?" is on.
+ * Photographs do the work; anything drawn on them is drawn like an instrument, in hairlines and small figures.
+ */
+
+/* Registered so that turning the switch on fades every accent on the page together. */
+@property --gr-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #11312a;
+}
+@property --gr-on-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f5f6f2;
+}
+
+html:has(.geraham) {
+  background: #f5f6f2;
+}
+
+.geraham {
+  --gr-page: #f5f6f2;
+  --gr-ink: #11312a;
+  --gr-soft: #45605a;
+  --gr-line: rgb(17 49 42 / 0.2);
+  --gr-mint: #c5eadb;
+  --gr-pale: #e2f2ea;
+  --gr-coral: #f4744f;
+  /* The coral where it is a line or a large figure, and where it is small type. */
+  --gr-coral-line: #d6431f;
+  --gr-coral-ink: #ab2c12;
+  --gr-accent: #11312a;
+  --gr-on-accent: #f5f6f2;
+  --gr-gut: clamp(20px, 3.4vw, 60px);
+  --gr-bar: 58px;
+
+  background: var(--gr-page);
+  color: var(--gr-ink);
+  font-family: var(--gr-font), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 350;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: --gr-accent 0.45s ease, --gr-on-accent 0.45s ease;
+
+  &[data-urgent] {
+    --gr-accent: #f4744f;
+    --gr-on-accent: #11312a;
+  }
+
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, address, table {
+    margin: 0;
+    padding: 0;
+  }
+  h1, h2, h3, th {
+    font-weight: 450;
+    text-align: left;
+  }
+  ul, ol {
+    list-style: none;
+  }
+  fieldset {
+    border: 0;
+    min-width: 0;
+  }
+  address {
+    font-style: normal;
+  }
+  /* No paragraph ends on a word by itself. */
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--gr-ink);
+    outline-offset: 3px;
+  }
+  section[id],
+  div[id] {
+    scroll-margin-top: calc(var(--gr-bar) + 8px);
+  }
+
+  .gr-skip {
+    position: absolute;
+    left: 12px;
+    top: -90px;
+    z-index: 20;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--gr-ink);
+    color: var(--gr-page);
+    font-weight: 500;
+  }
+  .gr-skip:focus {
+    top: calc(var(--sx-strip) + 10px);
+  }
+
+  .gr-h1 {
+    font-size: clamp(34px, 9vw, 56px);
+    font-weight: 400;
+    line-height: 0.99;
+    letter-spacing: -0.045em;
+  }
+  .gr-h2 {
+    font-size: clamp(33px, 5.1vw, 74px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+  }
+
+  /* ───────── buttons ───────── */
+
+  .gr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 10px;
+    background: var(--gr-accent);
+    color: var(--gr-on-accent);
+    font-weight: 500;
+    font-size: 15.5px;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    transition: transform 0.35s var(--sx-out), box-shadow 0.2s ease;
+  }
+  .gr-btn:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+  .gr-btn-small {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+  .gr-btn-big {
+    min-height: 60px;
+    padding: 0 28px;
+    font-size: 18px;
+  }
+  .gr-link {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font-size: 15px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .gr-link:active {
+    opacity: 0.6;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .gr-btn:hover {
+      box-shadow: inset 0 0 0 100px rgb(255 255 255 / 0.12);
+    }
+    .gr-link:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  /* ───────── the bar ───────── */
+
+  .gr-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--gr-bar);
+    padding: 0 var(--gr-gut);
+    background: rgb(197 234 219 / 0.9);
+    backdrop-filter: blur(16px);
+  }
+  .gr-mark {
+    margin-right: auto;
+    padding: 8px 0;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+  .gr-bar nav {
+    display: none;
+  }
+  .gr-bar .gr-btn {
+    background: var(--gr-ink);
+    color: var(--gr-page);
+  }
+  .gr-bar .gr-btn span {
+    display: none;
+  }
+
+  .gr-pain {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 9px 0 15px;
+    border: 1px solid rgb(17 49 42 / 0.32);
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 500;
+    font-size: 14.5px;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s var(--sx-out);
+  }
+  .gr-pain:active {
+    transform: scale(0.97);
+    transition-duration: 0.35s, 0.35s, 0.08s;
+  }
+  .gr-pain-track {
+    position: relative;
+    width: 38px;
+    height: 24px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(17 49 42 / 0.5);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .gr-pain-knob {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gr-ink);
+    transition: transform 0.5s var(--sx-spring), background-color 0.3s ease;
+  }
+  .gr-pain[aria-pressed="true"] {
+    border-color: var(--gr-coral);
+    background: var(--gr-coral);
+  }
+  .gr-pain[aria-pressed="true"] .gr-pain-track {
+    background: var(--gr-ink);
+    box-shadow: inset 0 0 0 1px var(--gr-ink);
+  }
+  .gr-pain[aria-pressed="true"] .gr-pain-knob {
+    background: var(--gr-coral);
+    transform: translateX(14px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .gr-pain[aria-pressed="false"]:hover {
+      border-color: var(--gr-ink);
+    }
+  }
+
+  /* On a phone the bar's three things still end at the gutter. */
+  @media (max-width: 430px) {
+    .gr-bar {
+      gap: 8px;
+    }
+    .gr-mark {
+      font-size: 19px;
+    }
+    .gr-pain {
+      gap: 7px;
+      padding: 0 7px 0 12px;
+      font-size: 14px;
+    }
+    .gr-bar .gr-btn {
+      padding: 0 13px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 374px) {
+    .gr-bar {
+      gap: 6px;
+    }
+    .gr-mark {
+      font-size: 18px;
+    }
+    .gr-bar .gr-btn {
+      padding: 0 10px;
+    }
+  }
+
+  /* ───────── the top of the page ───────── */
+
+  .gr-hero {
+    display: grid;
+    grid-template: "words" auto "chart" auto "panel" auto / minmax(0, 1fr);
+    margin-top: calc(-1 * var(--gr-bar));
+    padding-top: var(--gr-bar);
+    background: var(--gr-mint);
+  }
+  .gr-calm,
+  .gr-when {
+    grid-area: words;
+    padding: 20px var(--gr-gut) 0;
+  }
+  .gr-calm .gr-h1 {
+    max-width: 9.3em;
+  }
+  .gr-lede {
+    max-width: 36em;
+    margin-top: 12px;
+    font-size: 15.5px;
+    line-height: 1.42;
+    color: var(--gr-soft);
+    text-wrap: balance;
+  }
+  .gr-open {
+    display: none;
+  }
+
+  /* Calm words and urgent words are laid over each other in one place, so switching moves nothing else on the page. */
+  .gr-calm,
+  .gr-when,
+  .gr-until,
+  .gr-chart,
+  .gr-panel {
+    transition: opacity 0.22s ease, translate 0.5s var(--sx-out), visibility 0s 0.22s;
+  }
+  .gr-when,
+  .gr-until {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 14px;
+  }
+  &[data-urgent] .gr-calm {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -14px;
+  }
+  &[data-urgent] :is(.gr-when, .gr-until),
+  &:not([data-urgent]) .gr-calm {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    transition: opacity 0.35s ease 0.12s, translate 0.7s var(--sx-out) 0.08s, visibility 0s;
+  }
+
+  .gr-next-label {
+    display: block;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  .gr-next-time {
+    display: block;
+    margin-top: 2px;
+    font-size: clamp(54px, 13.4vw, 76px);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    color: var(--gr-coral-line);
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-next-time > span {
+    font-size: 0.42em;
+    letter-spacing: -0.03em;
+  }
+  .gr-next-wait {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--gr-soft);
+  }
+  .gr-when {
+    display: grid;
+    grid-template: "next slots" auto "wait slots" auto "call call" auto / minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-content: start;
+  }
+  .gr-next {
+    grid-area: next;
+  }
+  .gr-next-wait {
+    grid-area: wait;
+  }
+  /* A weekday has five slots and a Sunday two: room for five is always kept, so the jaw below sits still. */
+  .gr-slots {
+    grid-area: slots;
+    min-height: 108px;
+    font-size: 14.5px;
+    line-height: 17.4px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-slots p {
+    font-size: 16px;
+    line-height: 20.8px;
+  }
+  .gr-slots p span {
+    display: none;
+  }
+  .gr-slots li {
+    color: var(--gr-soft);
+  }
+  .gr-slots li[data-state="gone"] {
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .gr-slots li[data-state="next"] {
+    font-weight: 600;
+    color: var(--gr-coral-ink);
+  }
+  .gr-when .gr-btn {
+    grid-area: call;
+    min-height: 54px;
+    margin-top: 12px;
+  }
+
+  /* ───────── the tooth chart ───────── */
+
+  .gr-chart {
+    grid-area: chart;
+  }
+  .gr-tile {
+    position: relative;
+    width: max(300px, min(100% - 2 * clamp(18px, 6vw, 30px), (100svh - 352px) * 1.15));
+    aspect-ratio: 920 / 800;
+    margin: 26px auto 34px;
+    container-type: inline-size;
+  }
+  .gr-arch {
+    width: 100%;
+    height: 100%;
+    animation: gr-settle 1.3s var(--sx-expo) backwards;
+  }
+
+  .gr-teeth,
+  .gr-tooth,
+  .gr-marks {
+    position: absolute;
+    inset: 0;
+  }
+  .gr-tooth,
+  .gr-marks,
+  .gr-no {
+    pointer-events: none;
+  }
+  .gr-tooth input {
+    position: absolute;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The areas that answer to the pointer meet each other all the way round, numbers included. */
+  .gr-hit {
+    position: absolute;
+    inset: var(--reach-y) var(--reach-x);
+    pointer-events: auto;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gr-marks {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--gr-ink);
+    stroke-linecap: round;
+  }
+  .gr-ring {
+    stroke-width: 3;
+    stroke-dasharray: 1.02 1;
+    stroke-dashoffset: 1.02;
+    opacity: 0;
+    transition: stroke-dashoffset 0.12s linear 0.12s, opacity 0.14s ease, stroke-width 0.25s var(--sx-out), stroke 0.25s ease;
+  }
+  .gr-lead {
+    stroke-width: 2.2;
+    opacity: 0.42;
+    transition: opacity 0.2s ease, stroke 0.25s ease;
+    animation: gr-appear 0.5s ease calc(0.5s + var(--k) * 40ms) backwards;
+  }
+  .gr-tooth[data-shown] .gr-ring,
+  .gr-tooth[data-on] .gr-ring {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.55s var(--sx-out), opacity 0.05s linear, stroke-width 0.25s var(--sx-out), stroke 0.25s ease;
+  }
+  .gr-tooth[data-shown] .gr-lead,
+  .gr-tooth[data-on] .gr-lead {
+    opacity: 1;
+  }
+  .gr-tooth[data-on] .gr-marks {
+    stroke: var(--gr-coral-line);
+  }
+  .gr-tooth[data-on] .gr-ring {
+    stroke-width: 5;
+  }
+  /* On a small jaw the same lines need a little more weight to stay lines. */
+  @container (max-width: 520px) {
+    .gr-ring {
+      stroke-width: 3.9;
+    }
+    .gr-lead {
+      stroke-width: 2.8;
+    }
+    .gr-tooth[data-on] .gr-ring {
+      stroke-width: 6;
+    }
+  }
+  .gr-no {
+    position: absolute;
+    padding: 3px 4px;
+    border-radius: 5px;
+    translate: -50% -50%;
+    font-weight: 450;
+    font-size: clamp(12px, 2.5cqw, 15px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: rgb(17 49 42 / 0.78);
+    transition: color 0.2s ease, scale 0.4s var(--sx-spring), background-color 0.15s ease;
+    animation: gr-appear 0.5s ease calc(0.5s + var(--k) * 40ms) backwards;
+  }
+  .gr-tooth[data-shown] .gr-no {
+    color: var(--gr-ink);
+    font-weight: 600;
+    scale: 1.18;
+  }
+  .gr-tooth[data-on] .gr-no {
+    color: var(--gr-coral-ink);
+    font-weight: 600;
+    scale: 1.18;
+  }
+  /* The keyboard is on this tooth: a heavier ring, and its number in a solid tab. */
+  .gr-tooth:has(input:focus-visible) .gr-ring {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    stroke-width: 7.5;
+  }
+  .gr-tooth:has(input:focus-visible) .gr-no {
+    background: var(--gr-ink);
+    color: var(--gr-page);
+  }
+  /* On arrival a ring runs once round the jaw. */
+  .gr-tile[data-tour] .gr-ring {
+    animation: gr-tour 0.85s ease calc(0.95s + var(--k) * 60ms) backwards;
+  }
+
+  .gr-read {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    width: 41%;
+    translate: -50% -50%;
+    text-align: center;
+    pointer-events: none;
+  }
+  .gr-read-no {
+    font-size: 15.5cqw;
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-read-name {
+    margin-top: 1.4cqw;
+    font-size: clamp(16px, 3.9cqw, 25px);
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .gr-read-malay {
+    margin-top: 0.6cqw;
+    font-size: clamp(12.5px, 2.6cqw, 16px);
+    line-height: 1.25;
+    color: var(--gr-soft);
+    text-wrap: balance;
+  }
+  .gr-read-from {
+    margin-top: 1.8cqw;
+    font-size: clamp(14px, 3cqw, 19px);
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-side {
+    position: absolute;
+    top: calc(100% + 4px);
+    translate: -50% 0;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--gr-soft);
+  }
+  .gr-side[data-side="left"] {
+    left: 14%;
+  }
+  .gr-side[data-side="right"] {
+    left: 86.4%;
+  }
+
+  .gr-swap {
+    animation: gr-swap 0.4s var(--sx-out);
+  }
+
+  /* ───────── what that tooth usually needs ───────── */
+
+  .gr-panel {
+    grid-area: panel;
+    padding: 30px var(--gr-gut) 0;
+    background: var(--gr-page);
+  }
+  .gr-panel-title {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .gr-panel-title span {
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-panel-sub {
+    margin-top: 6px;
+    min-height: 2.8em;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--gr-soft);
+  }
+  .gr-cards {
+    display: grid;
+    margin-top: 14px;
+  }
+  .gr-card {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.1s linear, visibility 0s 0.1s;
+  }
+  .gr-card[data-on] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease 0.06s, visibility 0s;
+  }
+  .gr-card-about {
+    min-height: 3em;
+    padding-bottom: 14px;
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  .gr-fix {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 16px;
+    padding: 13px 0 14px;
+    border-top: 1px solid var(--gr-line);
+  }
+  .gr-fix h3 {
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .gr-fix-price {
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-fix-price span {
+    font-weight: 350;
+  }
+  .gr-fix-when,
+  .gr-fix-time {
+    grid-column: 1 / -1;
+    font-size: 14.5px;
+    line-height: 1.38;
+    color: var(--gr-soft);
+  }
+  .gr-panel-foot {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gr-line);
+  }
+
+  /* ───────── until you get here ───────── */
+
+  .gr-until {
+    grid-area: chart;
+    align-self: center;
+    padding: 24px var(--gr-gut) 20px;
+  }
+  .gr-until h2 {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .gr-until > p {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--gr-soft);
+  }
+  .gr-until ol {
+    margin-top: 12px;
+    counter-reset: gr-step;
+  }
+  .gr-until li {
+    position: relative;
+    padding: 11px 0 12px 44px;
+    border-top: 1px solid var(--gr-line);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--gr-soft);
+    counter-increment: gr-step;
+  }
+  .gr-until li::before {
+    content: counter(gr-step);
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--gr-coral-line);
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-until strong {
+    display: block;
+    font-weight: 500;
+    font-size: 16.5px;
+    line-height: 1.3;
+    color: var(--gr-ink);
+  }
+  .gr-until .gr-until-note {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--gr-line);
+    font-size: 14px;
+    line-height: 1.42;
+    color: var(--gr-ink);
+  }
+
+  /* On a narrow screen the three steps take the chart's place, and the prices under them start with the toothache visit. */
+  @media (max-width: 759px) {
+    &[data-urgent] .gr-chart {
+      opacity: 0;
+      visibility: hidden;
+    }
+    &[data-urgent] .gr-card:first-child ul {
+      display: grid;
+    }
+    &[data-urgent] .gr-card:first-child li:last-child {
+      order: -1;
+    }
+  }
+  @media (min-width: 600px) and (max-width: 759px) {
+    .gr-panel-sub {
+      min-height: 1.4em;
+    }
+  }
+  @media (min-width: 540px) and (max-width: 759px) {
+    .gr-until h2 {
+      font-size: 32px;
+    }
+    .gr-until ol {
+      margin-top: 18px;
+    }
+    .gr-until li {
+      padding-block: 16px 18px;
+    }
+    .gr-until li::before {
+      top: 14px;
+    }
+    .gr-until .gr-until-note {
+      padding-top: 16px;
+    }
+  }
+  @media (max-width: 430px) {
+    .gr-next-label,
+    .gr-slots p {
+      font-size: 14px;
+    }
+  }
+
+  /* ───────── photographs ───────── */
+
+  .gr-shot {
+    --cover: var(--gr-page);
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .gr-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gr-room {
+    padding-top: 56px;
+    background: var(--gr-page);
+  }
+  .gr-room > div {
+    --t: clamp(0, (var(--p, 1) - 0.1) / 0.32, 1);
+    aspect-ratio: 4 / 3;
+    max-height: 88svh;
+    width: 100%;
+    overflow: hidden;
+    clip-path: inset(0 calc((1 - var(--t)) * var(--gr-gut)) round calc((1 - var(--t)) * 10px));
+  }
+  .gr-room img {
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    object-position: 46% 50%;
+    transform: translateY(calc(var(--p, 0.5) * -10.7%));
+    will-change: transform;
+  }
+  .gr-room figcaption {
+    padding: 12px var(--gr-gut) 0;
+    font-size: 14.5px;
+    color: var(--gr-soft);
+  }
+
+  /* ───────── sections ───────── */
+
+  .gr-sec {
+    padding: clamp(76px, 10vw, 150px) var(--gr-gut);
+  }
+  .gr-head {
+    display: grid;
+    gap: 14px;
+    margin-bottom: clamp(30px, 4.4vw, 60px);
+  }
+  .gr-head p {
+    max-width: 34em;
+    font-size: 16.5px;
+    line-height: 1.48;
+    color: var(--gr-soft);
+  }
+
+  /* ───────── the first visit, to scale ───────── */
+
+  .gr-steps > li {
+    --f: clamp(0, (var(--m) - var(--from)) / var(--long), 1);
+    --run: to bottom;
+    display: grid;
+    grid-template-columns: 34px 43% minmax(0, 1fr);
+    column-gap: 14px;
+    min-height: calc(var(--long) * 27px);
+  }
+  .gr-rule {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+  }
+  /* One tick a minute. */
+  .gr-rule::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 8px;
+    background: repeating-linear-gradient(var(--run), rgb(17 49 42 / 0.42) 0 1px, transparent 1px calc(100% / var(--long)));
+  }
+  .gr-steps > li:last-child .gr-rule::before {
+    border-bottom: 1px solid rgb(17 49 42 / 0.42);
+  }
+  .gr-rule-at,
+  .gr-rule-end {
+    position: absolute;
+    left: 0;
+    top: -0.1em;
+    font-size: 17px;
+    font-weight: 450;
+    line-height: 1;
+  }
+  .gr-rule-end {
+    top: auto;
+    bottom: -0.4em;
+  }
+  .gr-rule-line {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 2px;
+    background: var(--gr-ink);
+    transform: scaleY(var(--f));
+    transform-origin: 50% 0;
+  }
+  .gr-rule-needle {
+    position: absolute;
+    right: 0;
+    top: calc(var(--f) * 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 34px;
+    height: 20px;
+    margin-top: -10px;
+    padding-right: 16px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--gr-soft);
+    opacity: 0;
+  }
+  .gr-rule-needle::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 11px;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--gr-ink);
+  }
+  li[data-on] > .gr-rule .gr-rule-needle {
+    opacity: 1;
+  }
+  .gr-steps .gr-shot {
+    margin-bottom: 6px;
+    min-height: 100px;
+    contain: size;
+  }
+  .gr-steps img {
+    object-position: var(--wide);
+  }
+  .gr-step {
+    padding-bottom: 18px;
+  }
+  .gr-step h3 {
+    font-size: 21px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .gr-step h3 span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14.5px;
+    font-weight: 350;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--gr-soft);
+  }
+  .gr-step p {
+    margin-top: 7px;
+    font-size: 14.5px;
+    line-height: 1.42;
+  }
+
+  /* ───────── fees ───────── */
+
+  .gr-fees {
+    padding: clamp(64px, 8vw, 120px) var(--gr-gut);
+    background: var(--gr-pale);
+  }
+  .gr-fees .gr-head {
+    align-content: start;
+  }
+  .gr-fees-list > p {
+    max-width: 40em;
+    padding-top: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--gr-soft);
+  }
+  .gr-fees table {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 1px solid var(--gr-line);
+  }
+  .gr-fees tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    align-items: baseline;
+    padding: 14px 0 15px;
+    border-top: 1px solid var(--gr-line);
+  }
+  .gr-fees tbody th {
+    font-size: 17.5px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .gr-fees tbody th span {
+    display: block;
+    margin-top: 3px;
+    font-size: 14.5px;
+    font-weight: 350;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: var(--gr-soft);
+    text-wrap: balance;
+  }
+  .gr-fees td {
+    padding: 0;
+  }
+  .gr-fees-price {
+    grid-area: 1 / 2;
+    font-size: 17.5px;
+    font-weight: 450;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-fees-price span {
+    font-weight: 350;
+    font-size: 0.86em;
+  }
+  .gr-fees-visits {
+    grid-column: 1 / -1;
+    font-size: 14.5px;
+    line-height: 1.35;
+    color: var(--gr-soft);
+  }
+
+  /* ───────── the dentists ───────── */
+
+  .gr-people > li {
+    display: grid;
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--gr-line);
+  }
+  .gr-people .gr-shot {
+    aspect-ratio: 4 / 5;
+  }
+  .gr-people h3 {
+    font-size: 24px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .gr-people li > div > p {
+    margin-top: 7px;
+    font-size: 15.5px;
+    line-height: 1.38;
+  }
+  .gr-people dl {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.36;
+  }
+  .gr-people dl > div {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 5px;
+  }
+  .gr-people dt {
+    color: var(--gr-soft);
+  }
+
+  .gr-kids {
+    display: grid;
+    gap: 22px;
+    margin-top: clamp(56px, 8vw, 120px);
+  }
+  .gr-kids .gr-shot {
+    aspect-ratio: 3 / 2;
+  }
+  .gr-kids p {
+    max-width: 34em;
+    margin-top: 14px;
+    font-size: 16.5px;
+    line-height: 1.48;
+    color: var(--gr-soft);
+  }
+
+  /* ───────── finding the clinic, after dark ───────── */
+
+  .gr-find {
+    background: var(--gr-ink);
+    color: #eaf4ef;
+  }
+  .gr-find-photo {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    max-height: 92svh;
+    width: 100%;
+    overflow: hidden;
+  }
+  .gr-find-photo img {
+    width: 100%;
+    height: 110%;
+    object-fit: cover;
+    object-position: 72% 50%;
+    transform: translateY(calc(var(--p, 0.5) * -9%));
+    will-change: transform;
+  }
+  .gr-find-photo::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 32%;
+    background: linear-gradient(to top, var(--gr-ink), rgb(17 49 42 / 0));
+  }
+  .gr-find-words {
+    display: grid;
+    gap: 34px;
+    padding: 20px var(--gr-gut) 56px;
+  }
+  .gr-find-words > div > p {
+    max-width: 30em;
+    margin-top: 16px;
+    font-size: 16.5px;
+    line-height: 1.48;
+    color: #b5cdc3;
+  }
+  .gr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .gr-find .gr-btn {
+    background: var(--gr-mint);
+    color: var(--gr-ink);
+  }
+  .gr-find .gr-btn-line {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1px rgb(234 244 239 / 0.42);
+  }
+  .gr-find a:focus-visible,
+  .gr-foot a:focus-visible {
+    outline-color: var(--gr-mint);
+  }
+  .gr-find dl > div {
+    padding: 12px 0;
+    border-top: 1px solid rgb(234 244 239 / 0.2);
+  }
+  .gr-find dt {
+    font-size: 14px;
+    color: #9cb9ad;
+  }
+  .gr-find dd {
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  .gr-hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .gr-hours :is(th, td) {
+    padding: 9px 0;
+    border-top: 1px solid rgb(234 244 239 / 0.2);
+    font-weight: 350;
+    vertical-align: baseline;
+  }
+  .gr-hours td {
+    text-align: right;
+  }
+  .gr-hours tr[data-today] :is(th, td) {
+    font-weight: 550;
+    color: var(--gr-mint);
+  }
+
+  .gr-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    padding: 20px var(--gr-gut) 84px;
+    background: var(--gr-ink);
+    color: #9cb9ad;
+    font-size: 14.5px;
+  }
+  .gr-foot a {
+    margin-block: -5px;
+    padding-block: 5px;
+    text-underline-offset: 4px;
+  }
+
+  /* ───────── from a small tablet up ───────── */
+
+  @media (min-width: 760px) {
+    --gr-bar: 68px;
+
+    .gr-bar {
+      gap: 14px;
+    }
+    .gr-mark {
+      font-size: 24px;
+    }
+    .gr-bar .gr-btn span {
+      display: inline;
+      white-space: pre;
+    }
+    .gr-open {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 18px;
+      font-size: 14.5px;
+      color: var(--gr-soft);
+    }
+    .gr-open::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1.5px var(--gr-soft);
+    }
+    .gr-open[data-open]::before {
+      background: #1f8a62;
+      box-shadow: none;
+    }
+
+    .gr-hero {
+      grid-template: "words words" auto "chart panel" auto / minmax(0, 1fr) minmax(300px, 38%);
+      column-gap: 30px;
+      padding-inline: var(--gr-gut);
+      padding-bottom: 40px;
+    }
+    .gr-calm,
+    .gr-when {
+      padding: 26px 0 8px;
+    }
+    /* On one line. */
+    .gr-calm .gr-h1 {
+      max-width: none;
+      font-size: min(56px, 6.9vw);
+    }
+    .gr-when {
+      max-width: 480px;
+    }
+    /* The jaw keeps up with the list of prices beside it, which is longer. */
+    .gr-chart {
+      position: sticky;
+      top: var(--gr-bar);
+      align-self: start;
+    }
+    .gr-tile {
+      width: min(100% - 44px, (100svh - 200px) * 1.15);
+      margin-top: 34px;
+    }
+    .gr-panel {
+      display: flex;
+      flex-direction: column;
+      padding: 20px 0 0;
+      background: none;
+    }
+    .gr-until {
+      grid-area: panel;
+      align-self: start;
+      padding: 20px 0 0;
+    }
+    &[data-urgent] .gr-panel {
+      opacity: 0;
+      visibility: hidden;
+    }
+    /* In a narrow column the longest name and its price still share a line. */
+    @media (max-width: 1339px) {
+      .gr-fix {
+        column-gap: 12px;
+      }
+      .gr-fix h3,
+      .gr-fix-price {
+        font-size: 16px;
+      }
+    }
+
+    .gr-room {
+      padding-top: 0;
+      background: linear-gradient(var(--gr-mint) 50%, var(--gr-page) 50%);
+    }
+    .gr-room > div {
+      aspect-ratio: 16 / 9;
+    }
+    .gr-room figcaption {
+      padding-top: 14px;
+      background: var(--gr-page);
+    }
+
+    .gr-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 27em);
+      align-items: end;
+      gap: 40px;
+    }
+
+    .gr-people {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 1.6vw, 26px);
+    }
+    .gr-people > li {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+    .gr-people li > div:last-child {
+      padding-top: 18px;
+    }
+    .gr-people h3 {
+      font-size: clamp(24px, 2.4vw, 34px);
+    }
+    .gr-people dl > div {
+      margin-top: 0;
+      padding: 9px 0;
+      border-top: 1px solid var(--gr-line);
+    }
+    .gr-people li > div > p {
+      min-height: 2.76em;
+    }
+
+    .gr-kids {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      align-items: end;
+      gap: clamp(28px, 4vw, 64px);
+    }
+    .gr-kids > .gr-shot {
+      order: 2;
+    }
+
+    .gr-find-photo {
+      aspect-ratio: 2 / 1;
+    }
+    .gr-find-photo img {
+      object-position: 50% 46%;
+    }
+    .gr-find-words {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px clamp(32px, 4.4vw, 72px);
+      padding-block: 30px 80px;
+    }
+    .gr-find-words > div:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ───────── wide enough for the jaw to stand between the words and the prices ───────── */
+
+  @media (min-width: 1080px) {
+    .gr-bar nav {
+      display: flex;
+      gap: clamp(18px, 2vw, 32px);
+      margin: 0 auto 0 clamp(24px, 3.4vw, 60px);
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .gr-bar nav a {
+      padding: 10px 0;
+      text-decoration: underline transparent 1px;
+      text-underline-offset: 7px;
+      transition: text-decoration-color 0.2s ease;
+    }
+    .gr-mark {
+      margin-right: 0;
+    }
+
+    /* The first screen, which the words and the jaw keep to even where the list of prices is taller. */
+    .gr-hero {
+      --tall: min(100svh - var(--sx-strip) - var(--gr-bar), 900px);
+      grid-template: "words chart panel" minmax(var(--tall), auto) / minmax(0, 22.5%) minmax(0, 1fr) minmax(300px, 25%);
+      column-gap: clamp(18px, 1.6vw, 40px);
+      padding-bottom: 0;
+    }
+    .gr-calm,
+    .gr-when {
+      align-self: start;
+      min-height: var(--tall);
+    }
+    .gr-calm,
+    .gr-when,
+    .gr-panel,
+    .gr-until {
+      padding: 34px 0 44px;
+    }
+    .gr-calm {
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      pointer-events: none;
+    }
+    .gr-calm a {
+      pointer-events: auto;
+    }
+    /* The headline runs on past its column, into the corner that the curve of the jaw leaves free. */
+    .gr-calm .gr-h1 {
+      width: 6.2em;
+      font-size: clamp(56px, min(6vw, 11.4svh), 118px);
+    }
+    .gr-lede {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.46;
+    }
+    .gr-when {
+      display: flex;
+      flex-direction: column;
+      max-width: none;
+    }
+    .gr-next-label {
+      max-width: 12em;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .gr-next-time {
+      margin-top: 14px;
+      font-size: clamp(76px, min(7.8vw, 15svh), 150px);
+      white-space: nowrap;
+    }
+    .gr-next-wait {
+      margin-top: 16px;
+      font-size: 16.5px;
+      text-wrap: balance;
+    }
+    .gr-slots {
+      margin-top: auto;
+      padding-top: 12px;
+      min-height: 0;
+      border-top: 1px solid var(--gr-line);
+      font-size: 15px;
+      line-height: 1.4;
+      text-align: left;
+    }
+    .gr-slots p {
+      font-size: 14.5px;
+      line-height: 1.3;
+      color: var(--gr-soft);
+    }
+    .gr-slots p span {
+      display: inline;
+    }
+    .gr-slots ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      margin-top: 4px;
+    }
+    .gr-slots li {
+      color: var(--gr-ink);
+    }
+    .gr-when .gr-btn {
+      min-height: 60px;
+      margin-top: 20px;
+    }
+    .gr-chart {
+      position: static;
+      container-type: inline-size;
+    }
+    .gr-tile {
+      --w: min(100cqw - 30px, (100svh - 220px) * 1.15);
+      width: var(--w);
+      margin-block: max(36px, (var(--tall) - var(--w) / 1.15) / 2) 44px;
+    }
+    .gr-panel-title,
+    .gr-until h2 {
+      font-size: 32px;
+    }
+    .gr-cards {
+      margin-top: 22px;
+    }
+    .gr-until ol {
+      margin-top: 18px;
+    }
+    .gr-until li {
+      padding-block: 15px 17px;
+    }
+    .gr-until .gr-until-note {
+      padding-top: 16px;
+    }
+
+    @media (max-width: 1339px) {
+      .gr-panel-title,
+      .gr-until h2 {
+        font-size: 28px;
+      }
+    }
+    /* A low window: the list of prices closes up, so that its button is still in the first screen. */
+    @media (max-height: 800px) {
+      .gr-panel,
+      .gr-until {
+        padding-block: 22px 24px;
+      }
+      .gr-cards {
+        margin-top: 10px;
+      }
+      .gr-card-about {
+        padding-bottom: 10px;
+        font-size: 15.5px;
+      }
+      .gr-fix {
+        row-gap: 1px;
+        padding-block: 9px 10px;
+      }
+      .gr-panel-foot {
+        padding-top: 12px;
+      }
+      .gr-until li {
+        padding-block: 11px 12px;
+      }
+    }
+
+    .gr-steps {
+      display: grid;
+      grid-template-columns: var(--columns);
+    }
+    .gr-steps > li {
+      --run: to right;
+      display: block;
+      min-height: 0;
+    }
+    .gr-rule {
+      height: 62px;
+    }
+    .gr-rule::before {
+      inset: auto 0 0;
+      width: auto;
+      height: 9px;
+    }
+    .gr-steps > li:last-child .gr-rule::before {
+      border-width: 0 1px 0 0;
+      border-right: 1px solid rgb(17 49 42 / 0.42);
+    }
+    .gr-rule-at,
+    .gr-rule-end {
+      top: 0;
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: -0.04em;
+    }
+    .gr-rule-end {
+      left: auto;
+      right: 0;
+      bottom: auto;
+    }
+    .gr-rule-line {
+      inset: auto 0 0;
+      width: auto;
+      height: 2px;
+      transform: scaleX(var(--f));
+      transform-origin: 0 50%;
+    }
+    .gr-rule-needle {
+      right: auto;
+      left: calc(var(--f) * 100%);
+      top: auto;
+      bottom: 0;
+      justify-content: center;
+      align-items: flex-start;
+      width: 40px;
+      height: 34px;
+      margin: 0 0 0 -20px;
+      padding: 0;
+      font-size: 14px;
+    }
+    .gr-rule-needle::after {
+      right: 50%;
+      top: auto;
+      bottom: 0;
+      width: 2px;
+      height: 17px;
+      margin: 0 -1px 0 0;
+    }
+    .gr-steps .gr-shot {
+      height: clamp(300px, 50svh, 460px);
+      margin: 14px 8px 0 0;
+      contain: none;
+    }
+    .gr-steps > li:last-child .gr-shot {
+      margin-right: 0;
+    }
+    .gr-steps img {
+      object-position: var(--tall);
+    }
+    .gr-step {
+      max-width: 26em;
+      padding: 18px 14px 0 0;
+    }
+    .gr-step h3 {
+      font-size: 23px;
+    }
+    .gr-step p {
+      font-size: 15px;
+    }
+
+    .gr-fees {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      gap: clamp(40px, 6vw, 100px);
+    }
+    .gr-fees .gr-head {
+      position: sticky;
+      top: calc(var(--gr-bar) + 40px);
+      display: block;
+      align-self: start;
+      margin: 0;
+    }
+    .gr-fees .gr-head p {
+      max-width: 25em;
+      margin-top: 22px;
+    }
+    .gr-fees tbody tr {
+      grid-template-columns: minmax(0, 1fr) 11.5em 11.5em;
+      padding: 16px 0 17px;
+    }
+    .gr-fees tbody th {
+      font-size: 19px;
+    }
+    .gr-fees-price {
+      grid-area: 1 / 3;
+      font-size: 21px;
+      letter-spacing: -0.01em;
+    }
+    .gr-fees-visits {
+      grid-area: 1 / 2;
+    }
+
+    /* "Find us" lands with the lit sign just under the bar and the address already in view. */
+    section.gr-find {
+      scroll-margin-top: calc(var(--gr-bar) - 25svh);
+    }
+    .gr-find-photo {
+      aspect-ratio: 1440 / 760;
+    }
+    .gr-find-words {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 4fr);
+    }
+    .gr-find-words > div:first-child {
+      grid-column: auto;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gr-bar nav a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* ───────── photographs arriving ───────── */
+
+  @media (scripting: enabled) {
+    /* A blind in the page's own colour slides off each photograph. */
+    .gr-shot::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: var(--cover);
+      transform-origin: 100% 50%;
+      transition: transform 1.1s var(--sx-in-out) calc(var(--i, 0) * var(--gr-each, 0ms));
+    }
+    .gr-shot img {
+      scale: 1.12;
+      transition: scale 1.7s var(--sx-out) calc(var(--i, 0) * var(--gr-each, 0ms) + 0.1s);
+    }
+    .gr-shot[data-in]::after {
+      transform: scaleX(0);
+    }
+    .gr-shot[data-in] img {
+      scale: 1;
+    }
+  }
+  /* Photographs that share a row follow each other. */
+  @media (min-width: 760px) {
+    .gr-people {
+      --gr-each: 110ms;
+    }
+  }
+  @media (min-width: 1080px) {
+    .gr-steps {
+      --gr-each: 130ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+    .gr-room img,
+    .gr-find-photo img {
+      transform: translateY(-5%);
+    }
+    .gr-room > div {
+      clip-path: none;
+    }
+    .gr-calm,
+    .gr-when,
+    .gr-until {
+      translate: none !important;
+    }
+  }
+}
+
+@keyframes gr-settle {
+  from {
+    opacity: 0;
+    transform: translateY(5%) scale(0.965);
+  }
+}
+@keyframes gr-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gr-tour {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1.02;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes gr-swap {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}

@@ -225,16 +225,20 @@ export function Showcase() {
               {websitesTeaser.title}
             </h2>
             <p className="mt-4 max-w-[640px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[#dfe3f5]">{websitesTeaser.intro}</p>
-            <ul className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-4">
+            {/* Nine sites, three rows of three at every width: each tile is that site's own first screen. A phone gets the phone's screen. */}
+            <ul className="site-wall mt-7">
               {sampleSites.map((site) => (
                 <li key={site.slug}>
-                  <Link
-                    href={`/websites/${site.slug}`}
-                    className="site-tile flex min-h-[150px] flex-col justify-between rounded-[20px] p-5"
-                    style={{ background: site.panel, color: site.ink }}
-                  >
-                    <span className="text-[15px] font-semibold">{site.kind}</span>
-                    <span className="font-display text-[26px] font-extrabold leading-none">{site.name}</span>
+                  <Link href={`/websites/${site.slug}`} className="site-tile">
+                    {/* The sample's own colour shows until its picture has loaded. */}
+                    <span className="site-shot" style={{ background: site.panel }}>
+                      <picture>
+                        <source media="(max-width: 519px)" srcSet={`/websites/shots/${site.slug}-thumb-tall.webp`} width={360} height={560} />
+                        <img src={`/websites/shots/${site.slug}-thumb.webp`} alt="" width={800} height={500} loading="lazy" decoding="async" draggable={false} />
+                      </picture>
+                    </span>
+                    <span className="site-kind">{site.kind}</span>
+                    <span className="site-name font-display">{site.name}</span>
                   </Link>
                 </li>
               ))}
