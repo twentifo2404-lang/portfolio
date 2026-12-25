@@ -1,0 +1,1013 @@
+/*
+ * O Kosong, a sample kopitiam website. Photography carries the page; the colours around it are the shop
+ * in shadow (a green so deep it is almost black) and its marble table tops in the sun.
+ * Every class starts with kp- so nothing collides with the portfolio's own styles.
+ */
+
+html:has(.kopi) {
+  background: #0a1610;
+}
+
+.kopi {
+  --ink: #0a1610;
+  --paper: #f1ecdf;
+  --mint: #b9d8c3;
+  --merah: #e2402e;
+  --pad: clamp(20px, 4.4vw, 72px);
+  --round: clamp(18px, 2.6vw, 36px);
+  --serif: var(--kp-display), "Times New Roman", serif;
+  --sans: var(--kp-sans), system-ui, sans-serif;
+  /* Film grain: light specks for the dark sheets, dark specks for the paper ones. */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .04  0 0 0 0 .09  0 0 0 0 .06  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+
+  h1, h2, h3, p, ul, ol, figure, address, table {
+    margin: 0;
+    padding: 0;
+  }
+  ul, ol {
+    list-style: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  address {
+    font-style: normal;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 4px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  .kp-skip {
+    position: absolute;
+    left: 12px;
+    top: -80px;
+    z-index: 30;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .kp-skip:focus {
+    top: 52px;
+  }
+
+  .kp-o {
+    width: 1em;
+    height: 1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+
+  /* A pill whose fill rises from below on hover. */
+  .kp-btn {
+    --fill: var(--paper);
+    --on-fill: var(--ink);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px currentColor;
+    font: 500 15.5px/1 var(--sans);
+    white-space: nowrap;
+    overflow: clip;
+    isolation: isolate;
+    transition: color 0.35s var(--sx-out), transform 0.16s var(--sx-out);
+  }
+  .kp-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--fill);
+    transform: translateY(102%);
+    transition: transform 0.5s var(--sx-expo);
+  }
+  .kp-btn:active {
+    transform: scale(0.97);
+  }
+  .kp-btn-fill {
+    color: var(--on-fill);
+    box-shadow: none;
+    background: var(--fill);
+  }
+  .kp-btn-fill::before {
+    background: var(--merah);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .kp-btn:hover {
+      color: var(--on-fill);
+    }
+    .kp-btn-fill:hover {
+      color: #fff;
+    }
+    .kp-btn:hover::before {
+      transform: none;
+    }
+  }
+
+  /* A photo in a frame. The frame opens upwards when it scrolls into view while the photo settles back
+     from a closer crop; inside, the photo drifts a little slower than the page. */
+  .kp-frame {
+    border-radius: 6px;
+    overflow: clip;
+  }
+  .kp-parallax {
+    --p: 0;
+    height: 118%;
+    transform: translateY(calc(var(--p) * -15.2%));
+    will-change: transform;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  @media (scripting: enabled) {
+    .kp-frame {
+      clip-path: inset(100% 0 0 0 round 6px);
+      transition: clip-path 1.5s var(--sx-expo);
+    }
+    .kp-frame img {
+      transform: scale(1.28);
+      transition: transform 2.2s var(--sx-expo);
+    }
+    .kp-frame[data-in] {
+      clip-path: inset(0 0 0 0 round 6px);
+    }
+    .kp-frame[data-in] img {
+      transform: none;
+    }
+  }
+
+  /* Sections after the first sit on the one before like sheets of paper, rounded at the top. */
+  .kp-layer {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(var(--round) * -1);
+    border-radius: var(--round) var(--round) 0 0;
+  }
+
+  .kp-title {
+    font: 400 clamp(64px, 13vw, 230px) / 0.86 var(--serif);
+    letter-spacing: -0.03em;
+    --sx-stagger: 34ms;
+  }
+  .kp-title .w {
+    padding-block: 0.16em 0.3em;
+    margin-block: -0.16em -0.3em;
+  }
+
+  /* ───────── hero ───────── */
+
+  .kp-top {
+    --p: 0;
+    position: relative;
+    height: calc(200svh - var(--sx-strip));
+  }
+  .kp-hero {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100svh - var(--sx-strip));
+    min-height: 460px;
+    padding: 0 var(--pad);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .kp-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: clip;
+    animation: kp-curtain 1.6s var(--sx-expo) both;
+  }
+  .kp-hero-zoom {
+    position: absolute;
+    inset: 0;
+    animation: kp-zoom 2.8s var(--sx-expo) both;
+
+    picture {
+      display: contents;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 50%;
+      transform: scale(calc(1 + var(--p) * 0.14));
+      will-change: transform;
+    }
+  }
+  /* Shade at the top for the bar and at the bottom for the name. */
+  .kp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(to bottom, rgb(10 22 16 / 0.62), transparent 24%),
+      linear-gradient(to top, rgb(10 22 16 / 0.94), rgb(10 22 16 / 0.55) 34%, transparent 62%);
+  }
+  /* The photo dims as the page slides over it. */
+  .kp-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    opacity: calc(var(--p) * 0.75);
+  }
+
+  .kp-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    padding: 20px 0;
+    font-size: 15.5px;
+    font-weight: 500;
+    animation: kp-fade 1s ease 0.9s both;
+
+    ul {
+      display: flex;
+      gap: clamp(18px, 2.4vw, 36px);
+      margin-right: auto;
+      padding-left: clamp(8px, 2vw, 28px);
+    }
+    ul a {
+      position: relative;
+      display: block;
+      padding: 8px 0;
+    }
+    ul a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 4px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: 100% 50%;
+      transition: transform 0.45s var(--sx-expo);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      ul a:hover::after {
+        transform: none;
+        transform-origin: 0 50%;
+      }
+    }
+  }
+  .kp-brand {
+    display: flex;
+    font-size: 34px;
+
+    .kp-o {
+      transition: transform 1s var(--sx-spring);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .kp-brand:hover .kp-o {
+      transform: rotate(180deg);
+    }
+  }
+  .kp-open-now {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+  }
+  .kp-open-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(241 236 223 / 0.5);
+  }
+  .kp-open-now[data-open="false"] .kp-open-dot {
+    background: var(--merah);
+  }
+  .kp-open-now[data-open="true"] .kp-open-dot {
+    background: #3ddc84;
+  }
+  .kp-open-now[data-open="true"] .kp-open-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: kp-ping 2.4s var(--sx-out) infinite;
+  }
+
+  .kp-hero-foot {
+    /* The name's line box is tighter than its letters, so leave room below for the tail of the g. */
+    padding-bottom: clamp(30px, 5.4vw, 104px);
+    transform: translateY(calc(var(--p) * -14vh));
+    opacity: calc(1 - var(--p) * 1.7);
+    will-change: transform, opacity;
+  }
+  .kp-hero-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px clamp(24px, 3vw, 48px);
+    animation: kp-fade 1.1s ease 1.05s both;
+
+    p {
+      flex: 0 1 37ch;
+      min-width: min(100%, 260px);
+      font-size: clamp(16px, 1.45vw, 20px);
+      line-height: 1.42;
+      text-wrap: pretty;
+    }
+  }
+  .kp-wordmark {
+    margin: clamp(6px, 1vw, 14px) 0 0 -0.045em;
+    font: 400 clamp(72px, 19.6vw, 430px) / 0.84 var(--serif);
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+
+    /* The mask the letters rise through, with room for the tail of the g. */
+    .w {
+      overflow: clip;
+      padding-block: 0.14em 0.32em;
+      margin-block: -0.14em -0.32em;
+    }
+    .c {
+      animation: kp-rise 1.3s var(--sx-expo) calc(var(--i) * 55ms + 420ms) both;
+    }
+  }
+
+  /* ───────── the sheet that slides over the hero ───────── */
+
+  .kp-sheet {
+    position: relative;
+    z-index: 2;
+    margin-top: -100svh;
+    border-radius: var(--round) var(--round) 0 0;
+    background: var(--grain), var(--ink);
+  }
+
+  .kp-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    padding: clamp(84px, 13vw, 210px) var(--pad) calc(clamp(84px, 12vw, 190px) + var(--round));
+  }
+  .kp-statement {
+    --p: 0;
+    /* How far through the paragraph the light has travelled, from the paragraph's own scroll progress. */
+    --q: clamp(0, calc((var(--p) - 0.14) / 0.56), 1);
+    grid-column: 1 / span 7;
+    font: 400 clamp(27px, 4vw, 62px) / 1.15 var(--serif);
+    letter-spacing: -0.012em;
+  }
+  /* Each word comes up from dim to full as the light reaches it. */
+  .kp-lit .wi {
+    opacity: clamp(0.16, calc((var(--q) * (var(--n) + 7) - var(--i)) / 7), 1);
+  }
+  .kp-intro-side {
+    grid-column: 9 / span 4;
+    margin-top: clamp(60px, 15vw, 260px);
+
+    figcaption {
+      max-width: 34ch;
+      margin-top: 16px;
+      color: rgb(241 236 223 / 0.66);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+  }
+  .kp-tarik {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* ───────── menu ───────── */
+
+  .kp-menu {
+    padding: clamp(72px, 10vw, 160px) var(--pad) calc(clamp(72px, 10vw, 160px) + var(--round));
+    background: var(--grain-dark), var(--paper);
+    color: var(--ink);
+
+    a:focus-visible {
+      outline-color: var(--ink);
+    }
+  }
+  .kp-menu-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+
+    p {
+      flex: 0 1 340px;
+      padding-bottom: 0.9em;
+      color: rgb(10 22 16 / 0.74);
+      font-size: 16.5px;
+      text-wrap: pretty;
+    }
+  }
+  .kp-point {
+    display: none;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .kp-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px clamp(40px, 8vw, 140px);
+    margin-top: clamp(40px, 6vw, 96px);
+  }
+  .kp-menu-col {
+    h3 {
+      padding-bottom: 14px;
+      font: 400 clamp(22px, 2vw, 28px) / 1 var(--serif);
+    }
+    h3 span {
+      padding-left: 4px;
+      color: rgb(10 22 16 / 0.6);
+      font: 500 14px/1 var(--sans);
+    }
+    li {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: clamp(15px, 1.5vw, 21px) 0;
+      transition: opacity 0.25s ease;
+    }
+    /* The rule above each row. It draws itself from the left when the list scrolls into view. */
+    li::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: rgb(10 22 16 / 0.22);
+      transform-origin: 0 50%;
+    }
+  }
+  .kp-menu-thumb {
+    display: none;
+    align-self: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+  .kp-menu-name {
+    flex: 1;
+    min-width: 0;
+    font: 400 clamp(26px, 2.9vw, 44px) / 1 var(--serif);
+    letter-spacing: -0.015em;
+    transition: transform 0.5s var(--sx-expo);
+
+    small {
+      display: block;
+      margin-top: 8px;
+      color: rgb(10 22 16 / 0.66);
+      font: 400 14.5px/1.35 var(--sans);
+      letter-spacing: 0;
+    }
+  }
+  .kp-menu-price {
+    font: 400 clamp(20px, 1.9vw, 27px) / 1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (scripting: enabled) {
+    .kp-menu-col li::before {
+      transform: scaleX(0);
+      transition: transform 1.2s var(--sx-expo) calc(var(--r) * 60ms);
+    }
+    .kp-menu-col li > * {
+      opacity: 0;
+      transition: opacity 0.8s ease calc(var(--r) * 60ms + 150ms), transform 0.5s var(--sx-expo);
+    }
+    .kp-menu-col[data-in] li::before {
+      transform: none;
+    }
+    .kp-menu-col[data-in] li > * {
+      opacity: 1;
+    }
+  }
+
+  /* The photo that follows the pointer over the menu. */
+  .kp-peek {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 40;
+    display: none;
+    width: clamp(190px, 23vw, 330px);
+    aspect-ratio: 4 / 5;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .kp-peek-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    clip-path: inset(50% round 6px);
+    transition: clip-path 0.3s var(--sx-out);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      scale: 1.2;
+      transition: opacity 0.25s ease, scale 0.25s ease;
+    }
+    img[data-on] {
+      opacity: 1;
+      scale: 1;
+      transition: opacity 0.25s ease, scale 1.1s var(--sx-expo);
+    }
+  }
+  .kp-peek[data-open] .kp-peek-frame {
+    clip-path: inset(0 round 6px);
+    transition: clip-path 0.6s var(--sx-expo);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kp-peek {
+      display: block;
+    }
+    .kp-point {
+      display: inline;
+    }
+    .kp-menu-grid:has(li:hover) li:not(:hover) {
+      opacity: 0.3;
+    }
+    .kp-menu-col li:hover .kp-menu-name {
+      transform: translateX(clamp(10px, 1.2vw, 18px));
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .kp-menu-thumb {
+      display: block;
+    }
+  }
+
+  /* ───────── roast ───────── */
+
+  .kp-roast {
+    --p: 0;
+    position: relative;
+    z-index: 1;
+    height: 470vh;
+    margin-top: calc(var(--round) * -1);
+    border-radius: var(--round) var(--round) 0 0;
+    background: #050b08;
+    overflow: clip;
+  }
+  .kp-roast-pin {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100svh;
+    padding: clamp(26px, 5vh, 56px) var(--pad) calc(clamp(26px, 5vh, 52px) + var(--round));
+    overflow: clip;
+    isolation: isolate;
+  }
+  .kp-roast-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    /* A slow push in over the whole roast. */
+    transform: scale(calc(1.02 + var(--p) * 0.16));
+    will-change: transform;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    img:not(:first-child) {
+      opacity: 0;
+    }
+  }
+  .kp-roast-pin::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(5 11 8 / 0.84), rgb(5 11 8 / 0.5) 52%, rgb(5 11 8 / 0.16)),
+      linear-gradient(to top, rgb(5 11 8 / 0.86), transparent 46%),
+      linear-gradient(to bottom, rgb(5 11 8 / 0.5), transparent 26%);
+  }
+  .kp-roast-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 40px;
+
+    p {
+      flex: 0 1 330px;
+      padding-bottom: 0.5em;
+      color: rgb(241 236 223 / 0.78);
+      font-size: 16px;
+    }
+  }
+  .kp-roast-title {
+    font: 400 clamp(38px, 6.2vw, 108px) / 0.92 var(--serif);
+    letter-spacing: -0.025em;
+  }
+  .kp-roast-read {
+    align-self: center;
+  }
+  .kp-roast-temp {
+    display: flex;
+    align-items: flex-start;
+    font: 400 clamp(104px, 22vw, 370px) / 0.8 var(--serif);
+    letter-spacing: -0.04em;
+
+    > span:last-child {
+      padding: 0.1em 0 0 0.08em;
+      font-size: 0.3em;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+    /* The rolling digits sit in equal-width cells; this face's 1 is narrow, so pull its neighbours in. */
+    .sx-roll-cell[data-d="1"] {
+      margin-inline: -0.075em;
+    }
+  }
+  .kp-roast-time {
+    margin-top: clamp(12px, 1.6vw, 22px);
+    color: rgb(241 236 223 / 0.82);
+    font-size: clamp(16px, 1.4vw, 20px);
+  }
+  .kp-roast-stages {
+    display: grid;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      grid-area: 1 / 1;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 48px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    li[data-on] {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.5s ease 0.1s, transform 0.9s var(--sx-expo) 0.1s;
+    }
+    h3 {
+      font: 400 clamp(40px, 5.4vw, 92px) / 0.92 var(--serif);
+      letter-spacing: -0.025em;
+    }
+    h3 span {
+      display: block;
+      margin-top: 10px;
+      color: rgb(241 236 223 / 0.72);
+      font: 500 15px/1 var(--sans);
+      letter-spacing: 0;
+    }
+    p {
+      flex: 0 1 370px;
+      font-size: clamp(16px, 1.35vw, 19px);
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+  }
+  .kp-roast-scale {
+    margin-top: clamp(20px, 3.4vh, 40px);
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    li {
+      color: rgb(241 236 223 / 0.45);
+      transition: color 0.4s ease;
+    }
+    li[data-on] {
+      color: var(--paper);
+    }
+  }
+  .kp-roast-bar {
+    height: 1px;
+    background: rgb(241 236 223 / 0.28);
+  }
+  .kp-roast-fill {
+    display: block;
+    height: 3px;
+    margin-top: -1px;
+    background: var(--paper);
+    transform: scaleX(var(--p));
+    transform-origin: 0 50%;
+  }
+
+  /* ───────── visit ───────── */
+
+  .kp-visit {
+    padding: clamp(72px, 10vw, 160px) var(--pad) calc(clamp(64px, 9vw, 140px) + var(--round));
+    background: var(--grain-dark), var(--paper);
+    color: var(--ink);
+
+    a:focus-visible {
+      outline-color: var(--ink);
+    }
+    .kp-btn {
+      --fill: var(--ink);
+      --on-fill: var(--paper);
+    }
+  }
+  .kp-visit-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+
+    p {
+      flex: 0 1 400px;
+      padding-bottom: 0.9em;
+      color: rgb(10 22 16 / 0.76);
+      font-size: 16.5px;
+      text-wrap: pretty;
+    }
+  }
+  .kp-doors {
+    aspect-ratio: 16 / 8.4;
+    margin-top: clamp(36px, 5vw, 80px);
+  }
+  @media (scripting: enabled) {
+    /* This one opens from the middle, the way the shop's folding doors do. */
+    .kp-frame.kp-doors {
+      clip-path: inset(0 50% round 6px);
+      transition-duration: 1.7s;
+      transition-timing-function: var(--sx-in-out);
+    }
+    .kp-frame.kp-doors[data-in] {
+      clip-path: inset(0 0% round 6px);
+    }
+  }
+  .kp-visit-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 40px clamp(40px, 8vw, 140px);
+    margin-top: clamp(36px, 5vw, 80px);
+
+    address {
+      font: 400 clamp(28px, 3.2vw, 50px) / 1.06 var(--serif);
+      letter-spacing: -0.02em;
+    }
+  }
+  .kp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: clamp(22px, 2.6vw, 36px);
+  }
+  .kp-hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16.5px;
+
+    th,
+    td {
+      padding: 14px 0;
+      border-top: 1px solid rgb(10 22 16 / 0.22);
+      font-weight: 400;
+      text-align: left;
+    }
+    tr:last-child th,
+    tr:last-child td {
+      border-bottom: 1px solid rgb(10 22 16 / 0.22);
+    }
+    td {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    tr[data-shut] {
+      color: rgb(10 22 16 / 0.56);
+    }
+    tr[data-today] th,
+    tr[data-today] td {
+      font-weight: 700;
+    }
+    tr[data-today] th::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: var(--merah);
+      vertical-align: 0.08em;
+    }
+  }
+
+  /* ───────── footer ───────── */
+
+  .kp-foot {
+    padding: clamp(40px, 5vw, 72px) 0 104px;
+    background: var(--grain), var(--ink);
+    overflow: clip;
+  }
+  /* What gets shouted across the floor, drifting past in outline. */
+  .kp-calls {
+    --sx-marquee-time: 64s;
+    color: transparent;
+    font: 400 clamp(44px, 8vw, 132px) / 1.1 var(--serif);
+    letter-spacing: -0.02em;
+    -webkit-text-stroke: 1px rgb(241 236 223 / 0.5);
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42em;
+      padding-left: 0.42em;
+      white-space: nowrap;
+    }
+    .kp-o {
+      width: 0.36em;
+      height: 0.36em;
+      stroke: rgb(241 236 223 / 0.5);
+      stroke-width: 3;
+    }
+  }
+  .kp-foot-big {
+    margin: clamp(28px, 5vw, 80px) 0 0;
+    padding: 0 var(--pad);
+    font: 400 clamp(60px, 16.6vw, 360px) / 0.86 var(--serif);
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+    --sx-stagger: 36ms;
+
+    .w {
+      padding-block: 0.16em 0.3em;
+      margin-block: -0.16em -0.3em;
+    }
+  }
+  .kp-foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 40px;
+    margin-top: clamp(28px, 4vw, 60px);
+    padding: 22px var(--pad) 0;
+    border-top: 1px solid rgb(241 236 223 / 0.2);
+    color: rgb(241 236 223 / 0.72);
+    font-size: 15px;
+  }
+
+  /* ───────── narrower screens ───────── */
+
+  @media (max-width: 900px) {
+    .kp-statement,
+    .kp-intro-side {
+      grid-column: 1 / -1;
+    }
+    .kp-intro-side {
+      margin-top: clamp(48px, 10vw, 90px);
+    }
+    .kp-tarik {
+      aspect-ratio: 5 / 6;
+    }
+    .kp-menu-grid,
+    .kp-visit-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kp-doors {
+      aspect-ratio: 4 / 3;
+    }
+    .kp-roast-head p {
+      display: none;
+    }
+    .kp-roast-pin::before {
+      background:
+        linear-gradient(rgb(5 11 8 / 0.5), rgb(5 11 8 / 0.5)),
+        linear-gradient(to top, rgb(5 11 8 / 0.82), transparent 55%);
+    }
+    .kp-roast-stages p {
+      flex-basis: 100%;
+    }
+    .kp-hero-zoom img {
+      object-position: 50% 50%;
+    }
+  }
+  @media (max-width: 640px) {
+    font-size: 16px;
+
+    .kp-bar ul {
+      display: none;
+    }
+    .kp-roast-scale ul {
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kp-hero-media,
+    .kp-hero-zoom,
+    .kp-bar,
+    .kp-hero-line,
+    .kp-wordmark .c,
+    .kp-open-dot::after {
+      animation: none !important;
+    }
+    .kp-hero-zoom img,
+    .kp-hero-foot,
+    .kp-roast-media {
+      transform: none;
+    }
+    .kp-parallax {
+      height: 100%;
+      transform: none;
+    }
+    .kp-frame,
+    .kp-frame.kp-doors {
+      clip-path: none;
+    }
+    .kp-frame img {
+      transform: none;
+      transition: none;
+    }
+    .kp-menu-col li::before,
+    .kp-menu-col li > * {
+      transform: none;
+      transition-duration: 0.01s;
+      transition-delay: 0s;
+    }
+    .kp-btn::before {
+      transition-duration: 0.01s;
+    }
+  }
+}
+
+@keyframes kp-curtain {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes kp-zoom {
+  from {
+    transform: scale(1.3);
+  }
+}
+@keyframes kp-rise {
+  from {
+    transform: translateY(118%);
+  }
+}
+@keyframes kp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes kp-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}

@@ -16,6 +16,7 @@ import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SocialIcon } from "@/components/SocialIcon";
 import { Films } from "@/components/Films";
 import { LiveDemos, Spotlight } from "@/components/ShowcaseLive";
+import { sampleSites, websitesTeaser } from "@/content/websites";
 
 /**
  * The home page: one scrolling page that shows the work, the experience and what's on offer.
@@ -46,6 +47,7 @@ export function Showcase() {
             <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-7 gap-y-1">
               <a className="py-3 hover:text-[#ffc53d]" href="#work">Work</a>
               <a className="py-3 hover:text-[#ffc53d]" href="#live">Live demos</a>
+              <a className="py-3 hover:text-[#ffc53d]" href="#websites">Websites</a>
               <a className="py-3 hover:text-[#ffc53d]" href="#films">AI films</a>
               <a className="py-3 hover:text-[#ffc53d]" href="#experience">Experience</a>
               <a className="rounded-full bg-white px-5 py-3 text-[#080b16] hover:bg-[#ffc53d]" href="#contact">
@@ -217,6 +219,30 @@ export function Showcase() {
               <LiveDemos demos={demos} />
             </section>
           )}
+
+          <section id="websites" aria-labelledby="websites-title" className="pt-20">
+            <h2 id="websites-title" className="showcase-h2 font-display">
+              {websitesTeaser.title}
+            </h2>
+            <p className="mt-4 max-w-[640px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[#dfe3f5]">{websitesTeaser.intro}</p>
+            <ul className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-4">
+              {sampleSites.map((site) => (
+                <li key={site.slug}>
+                  <Link
+                    href={`/websites/${site.slug}`}
+                    className="site-tile flex min-h-[150px] flex-col justify-between rounded-[20px] p-5"
+                    style={{ background: site.panel, color: site.ink }}
+                  >
+                    <span className="text-[15px] font-semibold">{site.kind}</span>
+                    <span className="font-display text-[26px] font-extrabold leading-none">{site.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link className="mt-7 inline-block rounded-full bg-[#3d5bff] px-7 py-4 text-lg font-semibold text-white hover:bg-[#5a74ff]" href="/websites">
+              {websitesTeaser.cta}
+            </Link>
+          </section>
 
           <section id="films" aria-labelledby="films-title" className="pt-20">
             <h2 id="films-title" className="showcase-h2 font-display">
