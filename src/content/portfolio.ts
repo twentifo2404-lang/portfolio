@@ -670,7 +670,7 @@ export type Film = {
   source: { youtube: string } | { file: string };
 };
 
-/** The AI content section on the home page. Views were counted on 23 December 2026. */
+/** The AI content section on the home page. Views were counted on 23 December 2026; the total and the two biggest videos on 26 December. */
 export const films: {
   title: string;
   intro: string;
@@ -679,8 +679,10 @@ export const films: {
 } = {
   title: "AI films people actually watch",
   intro:
-    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos and posts passed 79,000 views across six platforms in December 2026 alone.",
+    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos have passed 160,000 views on TikTok and YouTube alone.",
   items: [
+    { title: "She didn't know who was driving", account: "Zahab", views: "86k views", preview: "driver", source: { youtube: "nn76VCbvoCw" } },
+    { title: "The nasi lemak stall mistake", account: "Zahab", views: "28k views", preview: "nasi-lemak", source: { youtube: "9mm6neECmwY" } },
     { title: "Going home on RM1,230", account: "Zahab", views: "6.9k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
     { title: "Where did the bonus go?", account: "Zahab", views: "4.9k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
     { title: "Last day at work", account: "Zahab", views: "4.1k views", preview: "last-day", source: { youtube: "t99AVLUslpg" } },
