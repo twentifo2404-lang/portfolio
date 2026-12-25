@@ -29,7 +29,8 @@ export function personJsonLd() {
       image: `${siteUrl}${profile.photo}`,
       email: `mailto:${email}`,
       address: { "@type": "PostalAddress", addressCountry: "MY" },
-      sameAs: socials.filter((s) => s.href.startsWith("http")).map((s) => s.href),
+      // Profiles only: a link that opens a chat is not one.
+      sameAs: socials.filter((s) => s.href.startsWith("http") && s.label !== "WhatsApp").map((s) => s.href),
       alumniOf: education.map((e) => ({ "@type": "EducationalOrganization", name: e.org })),
       knowsAbout: stack,
       knowsLanguage: profile.languages.map((l) => l.replace(/\s*\(.*\)/, "")),

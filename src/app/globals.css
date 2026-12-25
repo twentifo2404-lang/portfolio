@@ -1181,6 +1181,66 @@ button.mb-item:hover,
 }
 .showcase #contact a:focus-visible { outline-color: #080b16; }
 
+/* WhatsApp is the main way to reach me, so its button is the one in WhatsApp's own green. On yellow it is the dark one, with the mark in green. */
+.wa-btn,
+.wa-dark,
+.wa-plain {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.wa-btn,
+.wa-dark {
+  transition: background-color 0.15s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Each is named twice, because the pages they sit on set one colour for every link and these keep their own. */
+.wa-btn.wa-btn { background: #25d366; color: #06250f; }
+.wa-dark.wa-dark { background: #080b16; color: white; }
+.wa-mark { flex: none; width: 1.25em; height: 1.25em; }
+.wa-dark .wa-mark { color: #25d366; }
+.wa-btn:active,
+.wa-dark:active { transform: scale(0.97); }
+/* The address, as a button. Beside a WhatsApp button it is the quieter of the two. */
+.contact-mail { overflow-wrap: anywhere; background: #080b16; color: white; transition: background-color 0.15s ease, color 0.15s ease; }
+.contact-mail-quiet { background: none; color: #080b16; box-shadow: inset 0 0 0 2px #080b16; }
+@media (hover: hover) and (pointer: fine) {
+  .wa-btn.wa-btn:hover { background: #5ee08e; }
+  .wa-dark.wa-dark:hover { background: #1b2140; }
+  .contact-mail:hover { background: #2340e8; }
+  .contact-mail-quiet:hover { background: #080b16; color: white; }
+}
+
+/* The answer to a click on an email link. On a device with no mail app that click does nothing, so the address is copied and this says so. */
+.contact-note {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 24px));
+  z-index: 1000;
+  width: max-content;
+  max-width: min(480px, calc(100vw - 32px));
+  margin: 0;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: white;
+  color: #080b16;
+  font: 500 15.5px/1.4 var(--font-geist-sans), system-ui, sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 0 0 1px rgb(8 11 22 / 0.1), 0 18px 50px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}
+.contact-note[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s;
+}
+.contact-note strong { font-weight: 700; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
 /* A blue glow that follows the pointer, over a faint grid that fades out downwards. */
 .spot {
   position: relative;
@@ -1394,5 +1454,7 @@ button.mb-item:hover,
   .lead-shot { transform: none; transition: none; }
   .work-card, .film { transition: none; }
   .site-shot, .site-shot img { transition: none; }
+  .contact-note, .contact-note[data-open] { transform: translate(-50%, 0); transition: opacity 0.2s ease, visibility 0s; }
+  .wa-btn:active, .wa-dark:active { transform: none; }
   .site-tile:hover .site-shot, .site-tile:hover .site-shot img, .site-tile:active .site-shot { transform: none; }
 }
