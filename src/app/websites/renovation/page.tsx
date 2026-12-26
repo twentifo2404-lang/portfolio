@@ -166,12 +166,20 @@ export default function RenovationPage() {
             <h2 id="sp-how-title" className="sp-h2">
               How a job runs
             </h2>
-            <h3>One price</h3>
-            <p>A fixed quote after one site visit, itemised trade by trade. If we missed something on the survey, that is our cost and not yours.</p>
-            <h3>One person</h3>
-            <p>Farid runs your job from survey to handover. He is on site every morning, and he is the only one you ever need to message.</p>
-            <h3>One photograph a day</h3>
-            <p>Every working day by 6 pm you are sent a photograph and two lines: what was done, and what comes next.</p>
+            <ul>
+              <li>
+                <h3>One price</h3>
+                <p>A fixed quote after one site visit, itemised trade by trade. If we missed something on the survey, that is our cost and not yours.</p>
+              </li>
+              <li>
+                <h3>One person</h3>
+                <p>Farid runs your job from survey to handover. He is on site every morning, and he is the only one you ever need to message.</p>
+              </li>
+              <li>
+                <h3>One photograph a day</h3>
+                <p>Every working day by 6 pm you are sent a photograph and two lines: what was done, and what comes next.</p>
+              </li>
+            </ul>
           </div>
           <div className="sp-log">
             <h3>Six of the forty photographs sent to the owner of the Seksyen 17 kitchen</h3>

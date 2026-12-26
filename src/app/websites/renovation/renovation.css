@@ -1,6 +1,6 @@
 /*
  * Siap, a renovation contractor. The schedule is the page: time runs left to right in the opening photograph, in the
- * chart under it and in the finished jobs further down, always to a scale.
+ * chart under it, in the finished jobs further down and over the site diary, always to a scale.
  * Everything here is nested under .siap, because route stylesheets stay loaded after you leave the page.
  */
 
@@ -1117,14 +1117,18 @@ html:has(.siap) {
       line-height: 1.4;
     }
   }
+  /* Three rules, each a row under a line: the name of the rule in ink, what it means in grey. */
   .sp-rules {
     padding: 34px var(--pad) 0;
 
-    h2 {
-      margin-bottom: 30px;
+    ul {
+      margin-top: 26px;
+    }
+    li {
+      padding: 15px 0 17px;
+      border-top: 1px solid var(--line);
     }
     h3 {
-      margin-top: 22px;
       font-size: 20px;
       font-weight: 700;
       line-height: 1.25;
@@ -1133,11 +1137,14 @@ html:has(.siap) {
     p {
       max-width: 34em;
       margin-top: 4px;
+      color: var(--soft);
+      font-size: 16px;
+      line-height: 1.45;
       text-wrap: pretty;
     }
   }
   .sp-log {
-    padding: 44px var(--pad) clamp(56px, 8vw, 112px);
+    padding: 34px var(--pad) clamp(56px, 8vw, 112px);
 
     > h3 {
       max-width: 26em;
@@ -1148,23 +1155,122 @@ html:has(.siap) {
       text-wrap: balance;
     }
   }
-  .sp-diary {
+
+  /* The eight weeks to scale, with a mark for each working day: a photograph went out on every one. The dark marks are the six shown. */
+  .sp-days {
+    position: relative;
     margin-top: 16px;
+    padding-top: 26px;
+    /* The flag's line is carried along the row by a box as wide as the row, which would otherwise reach past the page's edge. */
+    overflow-x: clip;
+  }
+  .sp-days-row {
+    display: grid;
+    column-gap: 1px;
+
+    span {
+      grid-row: 1;
+      height: 9px;
+      background: rgb(35 38 43 / 0.13);
+      transition: background-color 0.25s ease;
+    }
+    span[data-shown] {
+      background: var(--ink);
+    }
+    span[data-on] {
+      background: var(--blue);
+    }
+  }
+  /* The flag on the day of the open photograph, as on the chart at the top of the page. */
+  .sp-days-now {
+    position: absolute;
+    inset: 0;
+    transform: translateX(calc((var(--day) - 0.5) / var(--days) * 100%));
+    transition: transform 0.5s var(--sx-out);
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -1px;
+      width: 2px;
+      background: var(--blue);
+    }
+  }
+  .sp-days-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 4px 6px;
+    background: var(--blue);
+    color: white;
+    font: 500 12px/1 var(--mono);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    /* It hangs to the right of its line early in the job and to the left of it late on, so it never leaves the row. */
+    transform: translateX(calc((var(--day) - 0.5) / var(--days) * -100%));
+    transition: transform 0.5s var(--sx-out);
+  }
+
+  /* The six photographs. On a phone they are a row to swipe through, each with what was written under it. */
+  .sp-diary {
+    --gap: 12px;
+    display: flex;
+    gap: var(--gap);
+    /* Room above and below for the ring round a photograph that has the keyboard. */
+    margin: 6px calc(-1 * var(--pad)) 0;
+    padding: 6px var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
 
     li {
-      display: grid;
-      grid-template-columns: 38% minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
-      column-gap: 16px;
-      padding: 14px 0;
-      border-top: 1px solid var(--line);
+      flex: 0 0 min(78%, 320px);
+      scroll-snap-align: start;
+    }
+    button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    /* A hairline round each photograph: three of them look out of a window as bright as the page, and would have no edge. */
+    button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 0 1px rgb(35 38 43 / 0.1);
+      pointer-events: none;
+      transition: opacity 0.35s ease calc(var(--i) * 0.07s + 0.4s), background-color 0.4s ease;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
     }
     img {
-      grid-row: 1 / 3;
       width: 100%;
       height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+    }
+  }
+  .sp-diary-note {
+    margin-top: 11px;
+  }
+  /* Only the photograph in front has its words under it, so the next one shows as a picture and not as half a sentence. */
+  @media (scripting: enabled) {
+    .sp-diary-note {
+      transition: opacity 0.25s ease;
+    }
+    .sp-diary li:not([data-on]) > .sp-diary-note {
+      opacity: 0;
     }
   }
   .sp-diary-when {
@@ -1180,9 +1286,23 @@ html:has(.siap) {
   }
   .sp-diary-text {
     margin-top: 3px;
+    color: var(--soft);
     font-size: 15.5px;
     line-height: 1.42;
     text-wrap: pretty;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* The photographs open one after another, left to right, as they come into view. A sliver stays open, so that the browser fetches them in time. */
+    .sp-diary img {
+      clip-path: inset(0);
+      transition: clip-path 0.7s var(--sx-in-out) calc(var(--i) * 0.07s);
+    }
+    .sp-diary-set:not([data-in]) img {
+      clip-path: inset(0 99.6% 0 0);
+    }
+    .sp-diary-set:not([data-in]) button::after {
+      opacity: 0;
+    }
   }
 
   /* ───────── the guarantees ───────── */
@@ -1316,9 +1436,132 @@ html:has(.siap) {
     .sp-jobs-frame {
       height: 340px;
     }
-    .sp-diary li {
-      grid-template-columns: 220px minmax(0, 1fr);
-      column-gap: 24px;
+    /* The portrait stands beside the rules, about as tall as the three of them. */
+    .sp-how {
+      display: grid;
+      grid-template-columns: clamp(220px, 44%, 400px) minmax(0, 1fr);
+      column-gap: clamp(24px, 4.6vw, 48px);
+      padding: clamp(48px, 9vw, 80px) var(--pad) 0;
+    }
+    .sp-farid {
+      align-self: start;
+
+      img {
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        object-position: 72% 50%;
+      }
+      figcaption {
+        padding-inline: 0;
+      }
+    }
+    .sp-rules {
+      align-self: center;
+      padding: 0;
+
+      ul {
+        margin-top: 22px;
+      }
+      p {
+        font-size: 15.5px;
+      }
+    }
+    .sp-log {
+      grid-column: 1 / -1;
+      padding-inline: 0;
+    }
+    .sp-days-row {
+      column-gap: 2px;
+    }
+    /* Side by side, as the five are at the top of the page: one open at its full width, the rest as strips of themselves. */
+    .sp-diary {
+      --gap: 5px;
+      container-type: inline-size;
+      position: relative;
+      margin: 10px 0 0;
+      /* Under the strip: the date and the two lines of the open photograph. */
+      padding: 0 0 92px;
+      overflow: visible;
+      scroll-snap-type: none;
+
+      li {
+        --h: clamp(230px, 46cqw, 320px);
+        /* An open photograph, and each of the five strips that share what is left of the row. */
+        --ow: calc(var(--h) * 4 / 3);
+        --sw: calc((100cqw - 5 * var(--gap) - var(--ow)) / 5);
+        flex: 1 1 0;
+        min-width: 0;
+        transition: flex-grow 0.5s var(--sx-out), flex-basis 0.5s var(--sx-out);
+      }
+      li[data-on] {
+        flex: 0 0 var(--ow);
+      }
+      button {
+        height: var(--h);
+      }
+      /* The strips stand back a little, and the open photograph is the bright one. */
+      li:not([data-on]) button::after {
+        background: rgb(35 38 43 / 0.14);
+      }
+      img {
+        height: 100%;
+        aspect-ratio: auto;
+        object-position: var(--at) 50%;
+      }
+    }
+    /* Its words stand under an open photograph, at the place it comes to rest. The other five keep theirs for screen readers. */
+    .sp-diary-note {
+      position: absolute;
+      top: calc(var(--h) + 14px);
+      left: calc(var(--i) * (var(--sw) + var(--gap)));
+      width: var(--ow);
+      margin: 0;
+    }
+    .sp-diary li:not([data-on]) > .sp-diary-note {
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    /* Without scripts nothing can be opened, so all six are laid out whole, three to a row, with their words. */
+    @media (scripting: none) {
+      .sp-days-now {
+        display: none;
+      }
+      .sp-days-row span[data-on] {
+        background: var(--ink);
+      }
+      .sp-diary {
+        flex-wrap: wrap;
+        gap: 28px 12px;
+        padding-bottom: 0;
+
+        li,
+        li[data-on] {
+          flex: 0 0 calc((100% - 24px) / 3);
+        }
+        button {
+          height: auto;
+        }
+        li button::after {
+          background: none;
+        }
+        img {
+          height: auto;
+          aspect-ratio: 4 / 3;
+          object-position: 50% 50%;
+        }
+        li:is([data-on], :not([data-on])) > .sp-diary-note {
+          position: static;
+          width: auto;
+          height: auto;
+          margin-top: 11px;
+          overflow: visible;
+          clip-path: none;
+          white-space: normal;
+        }
+      }
     }
     .sp-price {
       padding-bottom: 20px;
@@ -1652,39 +1895,42 @@ html:has(.siap) {
       }
     }
 
+    /* The whole photograph again, the height of the window, with the rules beside it. */
     .sp-how {
-      display: grid;
       grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      column-gap: 0;
+      padding: 0;
     }
-    .sp-farid img {
-      height: 100%;
-      min-height: 560px;
-      max-height: max(560px, 86svh);
-      object-fit: cover;
-      object-position: 58% 40%;
-    }
-    .sp-rules {
-      align-self: center;
-      padding: 48px var(--pad) 48px clamp(36px, 4.4vw, 84px);
-    }
-    .sp-log {
-      grid-column: 1 / -1;
-      padding-top: clamp(48px, 6vw, 88px);
-    }
-    .sp-diary {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 36px 18px;
+    .sp-farid {
+      align-self: stretch;
 
-      li {
-        display: block;
-        padding: 0;
-        border: 0;
+      img {
+        height: 100%;
+        min-height: 560px;
+        max-height: max(560px, 86svh);
+        aspect-ratio: auto;
+        object-position: 58% 40%;
+      }
+      figcaption {
+        padding-inline: var(--pad);
       }
     }
-    .sp-diary-when {
-      justify-content: space-between;
-      margin-top: 11px;
+    .sp-rules {
+      padding: 48px var(--pad) 48px clamp(36px, 4.4vw, 84px);
+
+      ul {
+        margin-top: 30px;
+      }
+      p {
+        font-size: 16px;
+      }
+    }
+    .sp-log {
+      padding: clamp(48px, 6vw, 88px) var(--pad) clamp(56px, 8vw, 112px);
+    }
+    .sp-diary {
+      --gap: 8px;
+      padding-bottom: 88px;
     }
 
     .sp-promise {
@@ -1710,15 +1956,15 @@ html:has(.siap) {
       gap: 60px;
     }
   }
-  @media (min-width: 1200px) {
-    .sp-diary {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-  }
 
   /* ───────── less motion ───────── */
 
   @media (prefers-reduced-motion: reduce) {
+    .sp-diary li,
+    .sp-days-now,
+    .sp-days-tag {
+      transition: none;
+    }
     .sp-layer,
     .sp-cut {
       /* Each photograph takes over whole, halfway between its day and the last one's. */
