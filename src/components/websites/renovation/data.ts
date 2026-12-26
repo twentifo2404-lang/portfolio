@@ -203,14 +203,17 @@ export const ledger = [
 
 /* ───────── the site diary of the kitchen job ───────── */
 
-/** One entry a working day goes to the owner. These six are from the kitchen on the sheet. Day 1 is the Monday it began. */
+/**
+ * One entry a working day goes to the owner. These six are from the kitchen on the sheet. Day 1 is the Monday it began.
+ * `at` is how far across the photograph its subject stands: the part to keep where only a strip of it is shown.
+ */
 export const diary = [
-  { day: 4, photo: "log-sacks", alt: "Four tied white rubble sacks standing against a bare brick wall", text: "Hacking finished a day early. The last sacks go on Friday morning's lorry." },
-  { day: 12, photo: "log-conduit", alt: "Orange and white conduits running down a grey rendered wall to four steel socket boxes", text: "Conduits in on the long wall. Four double sockets at worktop height, as drawn." },
-  { day: 16, photo: "log-pipes", alt: "New green water pipes and a white waste pipe coming up a rendered wall under a window", text: "New pipes held 10 bar overnight with no drop. The wall can be closed tomorrow." },
-  { day: 30, photo: "log-tiling", alt: "A tiler's gloved hands lowering a large grey floor tile onto combed adhesive, a spirit level lying behind", text: "Floor tiles going down, 2 mm joints, checked with the long level. Grout tomorrow." },
-  { day: 33, photo: "log-carcass", alt: "Bare plywood cabinet carcasses in a row under a window, the new pipes standing inside one of them", text: "Carcasses fixed. The window run sat 3 mm low at one end, so it is packed out level." },
-  { day: 53, photo: "log-tap", alt: "A black mixer tap over a steel sink in a white worktop, a small plant beside it and oak doors below", text: "Tap, sink and hob tested. Deep clean done. Handover tomorrow at 10 am." },
+  { day: 4, photo: "log-sacks", at: "34%", alt: "Four tied white rubble sacks standing against a bare brick wall", text: "Hacking finished a day early. The last sacks go on Friday morning's lorry." },
+  { day: 12, photo: "log-conduit", at: "54%", alt: "Orange and white conduits running down a grey rendered wall to four steel socket boxes", text: "Conduits in on the long wall. Four double sockets at worktop height, as drawn." },
+  { day: 16, photo: "log-pipes", at: "55%", alt: "New green water pipes and a white waste pipe coming up a rendered wall under a window", text: "New pipes held 10 bar overnight with no drop. The wall can be closed tomorrow." },
+  { day: 30, photo: "log-tiling", at: "72%", alt: "A tiler's gloved hands lowering a large grey floor tile onto combed adhesive, a spirit level lying behind", text: "Floor tiles going down, 2 mm joints, checked with the long level. Grout tomorrow." },
+  { day: 33, photo: "log-carcass", at: "62%", alt: "Bare plywood cabinet carcasses in a row under a window, the new pipes standing inside one of them", text: "Carcasses fixed. The window run sat 3 mm low at one end, so it is packed out level." },
+  { day: 53, photo: "log-tap", at: "66%", alt: "A black mixer tap over a steel sink in a white worktop, a small plant beside it and oak doors below", text: "Tap, sink and hob tested. Deep clean done. Handover tomorrow at 10 am." },
 ];
 
 export const money = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
