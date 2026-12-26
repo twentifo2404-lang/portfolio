@@ -18,6 +18,7 @@ import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SocialIcon } from "@/components/SocialIcon";
 import { Films } from "@/components/Films";
 import { LiveDemos, Spotlight } from "@/components/ShowcaseLive";
+import { SiteBar } from "@/components/SiteBar";
 import { sampleSites, websitesTeaser } from "@/content/websites";
 
 /**
@@ -38,6 +39,14 @@ export function Showcase() {
   const hello = "Hi, I saw your portfolio.";
   const hasWhatsApp = whatsappLink(hello) !== null;
   const [firstEnding, ...otherEndings] = showcase.headlineEndings;
+  // The same sections in the row of links on a wide window and in the menu on a narrow one.
+  const sections = [
+    { href: "#work", label: "Work" },
+    ...(demos.length > 0 ? [{ href: "#live", label: "Live demos" }] : []),
+    { href: "#websites", label: "Websites" },
+    { href: "#films", label: "AI films" },
+    { href: "#experience", label: "Experience" },
+  ];
 
   return (
     <div className="showcase">
@@ -45,25 +54,29 @@ export function Showcase() {
         Skip to my work
       </a>
 
+      {/* A narrow window gets the bar and its menu; a wide one gets the row of links below. Only one of the two is ever shown. */}
+      <SiteBar name={profile.name} sections={sections} hello={hello} />
+
       <Spotlight>
-        <div className="mx-auto max-w-[1240px] px-5 pt-5 sm:px-8">
-          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[17px] font-semibold">
+        <div className="mx-auto max-w-[1240px] px-5 pt-[60px] sm:px-8 min-[960px]:pt-5">
+          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[17px] font-semibold max-[960px]:hidden">
             <span className="font-display text-[22px] font-extrabold">{profile.name}</span>
             <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-7 gap-y-1">
-              <a className="py-3 hover:text-[#ffc53d]" href="#work">Work</a>
-              <a className="py-3 hover:text-[#ffc53d]" href="#live">Live demos</a>
-              <a className="py-3 hover:text-[#ffc53d]" href="#websites">Websites</a>
-              <a className="py-3 hover:text-[#ffc53d]" href="#films">AI films</a>
-              <a className="py-3 hover:text-[#ffc53d]" href="#experience">Experience</a>
+              {sections.map((section) => (
+                <a key={section.href} className="py-3 hover:text-[#ffc53d]" href={section.href}>
+                  {section.label}
+                </a>
+              ))}
               <a className="rounded-full bg-white px-5 py-3 text-[#080b16] hover:bg-[#ffc53d]" href="#contact">
                 Get in touch
               </a>
             </nav>
           </header>
 
-          <section className="pb-14 pt-12 sm:pt-20">
-            <h1 className="font-display text-[clamp(34px,7.6vw,104px)] font-extrabold leading-[0.98] tracking-[-0.035em]">
-              {showcase.headlineStart}
+          <section className="pb-12 pt-8 sm:pb-14 sm:pt-12 min-[960px]:pt-20">
+            <h1 className="hero-h1 font-display font-extrabold leading-[0.98] tracking-[-0.035em]">
+              {/* Where the opening words need two lines, the lines come out even instead of leaving one word behind. */}
+              <span className="block text-balance">{showcase.headlineStart}</span>
               <span className="sr-only"> {firstEnding}</span>
               <span aria-hidden="true" className="roll text-[#ffc53d]">
                 <span className="roll-track">
@@ -74,14 +87,16 @@ export function Showcase() {
               </span>
             </h1>
 
-            <div className="mt-10 flex flex-wrap items-end justify-between gap-x-14 gap-y-10">
+            {/* Stacked on a phone. From a tablet up the portrait stands beside the words, never alone under them. */}
+            <div className={`mt-7 flex flex-wrap items-end justify-between gap-x-14 gap-y-10 sm:mt-10${profile.photo ? " md:grid md:grid-cols-[minmax(0,1fr)_240px]" : ""}`}>
               <div className="min-w-0 flex-[999_1_480px]">
                 <p className="max-w-[600px] text-[clamp(19px,1.9vw,23px)] leading-normal text-[#dfe3f5]">{showcase.intro}</p>
-                <div className="mt-8 flex flex-wrap gap-3.5 text-lg font-semibold">
-                  <a className="rounded-full bg-[#3d5bff] px-7 py-4 text-white hover:bg-[#5a74ff]" href="#work">
+                {/* On a phone the two buttons share the row evenly; with more room each is as wide as its words. */}
+                <div className="mt-8 grid grid-cols-2 gap-3 text-center text-lg font-semibold whitespace-nowrap min-[480px]:flex min-[480px]:flex-wrap min-[480px]:gap-3.5">
+                  <a className="press rounded-full bg-[#3d5bff] px-3 py-4 text-white hover:bg-[#5a74ff] min-[480px]:px-7" href="#work">
                     See my work
                   </a>
-                  <EmailLink className="rounded-full px-7 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16]">Email me</EmailLink>
+                  <EmailLink className="press rounded-full px-3 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16] min-[480px]:px-7">Email me</EmailLink>
                 </div>
                 <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 text-[17px] leading-tight">
                   {showcase.credentials.map((c) => (
@@ -96,14 +111,15 @@ export function Showcase() {
                 </ul>
               </div>
               {profile.photo && (
-                <div className="mx-auto w-full max-w-[300px] flex-[1_1_240px] sm:mr-0">
+                // On a phone the portrait runs the width of the column, like every card under it.
+                <div className="mx-auto w-full flex-[1_1_240px] min-[480px]:max-w-[300px] md:mr-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={profile.photo}
                     alt={profile.name}
                     width={640}
                     height={640}
-                    className="aspect-[4/5] w-full rounded-3xl object-cover shadow-[0_30px_80px_rgb(61_91_255/0.45)]"
+                    className="aspect-square w-full rounded-3xl object-cover shadow-[0_30px_80px_rgb(61_91_255/0.45)] min-[480px]:aspect-[4/5]"
                   />
                 </div>
               )}
@@ -135,7 +151,7 @@ export function Showcase() {
             </h2>
 
             {lead && (
-              <article className="lead mt-7 flex flex-wrap items-center gap-x-12 gap-y-9 rounded-[28px] bg-[#2340e8] p-6 sm:p-10">
+              <article className="lead mt-7 flex flex-wrap items-center gap-x-12 gap-y-7 rounded-[28px] bg-[#2340e8] p-5 sm:gap-y-9 sm:p-10">
                 <div className="min-w-0 flex-[999_1_420px]">
                   <p className="text-[17px] font-semibold">
                     {lead.category}, {lead.year}. {lead.role}
@@ -153,15 +169,15 @@ export function Showcase() {
                       {lead.facts.map((fact) => (
                         <div key={fact.label} className="flex flex-col-reverse justify-end border-t-2 border-white py-3">
                           <dt>{fact.label}</dt>
-                          <dd className="text-2xl font-bold text-[#ffc53d]">{fact.value}</dd>
+                          <dd className="text-2xl font-bold whitespace-nowrap text-[#ffc53d]">{fact.value}</dd>
                         </div>
                       ))}
                     </dl>
                   )}
                   <p className="mt-4 text-base">{lead.stack.join(", ")}</p>
-                  <ProjectLink project={lead} className="mt-5 inline-block rounded-full bg-white px-6 py-3.5 text-lg font-semibold text-[#080b16] hover:bg-[#ffc53d]" lead />
+                  <ProjectLink project={lead} className="press mt-5 inline-block rounded-full bg-white px-6 py-3.5 text-lg font-semibold text-[#080b16] hover:bg-[#ffc53d]" lead />
                 </div>
-                <div className="lead-shot min-w-0 flex-[1_1_420px] overflow-hidden rounded-2xl">
+                <div className="lead-shot min-w-0 flex-[1_1_420px] overflow-hidden rounded-2xl max-sm:order-first">
                   <Cover project={lead} />
                 </div>
               </article>
@@ -169,7 +185,7 @@ export function Showcase() {
 
             <div className="mt-7 grid gap-7 md:grid-cols-2">
               {cards.map((p) => (
-                <article key={p.slug} className="work-card flex flex-col gap-3.5 rounded-3xl p-6">
+                <article key={p.slug} className="work-card flex flex-col gap-3.5 rounded-3xl p-5 sm:p-6">
                   {p.screenshots && p.screenshots.length > 1 ? (
                     <ScreenshotGallery name={p.name} shots={p.screenshots} />
                   ) : (
@@ -196,7 +212,7 @@ export function Showcase() {
                     <li key={p.slug} className="border-t-2 border-white/30 pb-5 pt-3.5">
                       <strong className="block text-xl text-white">
                         {p.url ? (
-                          <a className="underline-offset-4 hover:text-[#ffc53d] hover:underline" href={p.url}>
+                          <a className="-my-2.5 inline-block py-2.5 underline-offset-4 hover:text-[#ffc53d] hover:underline" href={p.url}>
                             {p.name}
                           </a>
                         ) : (
@@ -246,7 +262,7 @@ export function Showcase() {
                 </li>
               ))}
             </ul>
-            <Link className="mt-7 inline-block rounded-full bg-[#3d5bff] px-7 py-4 text-lg font-semibold text-white hover:bg-[#5a74ff]" href="/websites">
+            <Link className="press mt-7 inline-block rounded-full bg-[#3d5bff] px-7 py-4 text-lg font-semibold text-white hover:bg-[#5a74ff]" href="/websites">
               {websitesTeaser.cta}
             </Link>
           </section>
@@ -303,7 +319,7 @@ export function Showcase() {
               <div className="mt-8 flex flex-wrap items-center justify-between gap-x-12 gap-y-7 sm:mt-10">
                 <p className="max-w-[460px] flex-[1_1_300px] text-[clamp(18px,1.7vw,21px)] font-medium leading-normal">{showcase.contactNote}</p>
                 {/* WhatsApp first and solid, where there is a number for it; then the address is the quieter of the two. */}
-                <div className="flex max-w-full flex-wrap items-center gap-3 text-[clamp(15px,2.1vw,26px)] font-semibold leading-tight">
+                <div className="contact-ways flex max-w-full flex-wrap items-center gap-3 text-[clamp(17px,2.1vw,26px)] font-semibold leading-tight">
                   <WhatsAppLink message={hello} className="wa-dark rounded-full px-[1.3em] py-[0.85em]">
                     WhatsApp me
                   </WhatsAppLink>
@@ -412,8 +428,9 @@ function TimelineRow({ item, first }: { item: TimelineItem; first: boolean }) {
   const summary = item.points?.[0] ?? item.detail;
   return (
     <li className={`flex flex-wrap gap-x-8 gap-y-1 border-white/30 py-[18px] ${first ? "border-t-2" : "border-t"}`}>
-      <p className="flex-[0_0_170px] text-[17px] font-semibold text-[#ffc53d]">{item.period}</p>
-      <h3 className="font-display flex flex-[1_1_260px] items-start gap-3 text-2xl font-bold leading-tight">
+      {/* On a phone the dates get the row to themselves, so they stay on one line. */}
+      <p className="flex-[0_0_170px] text-[17px] font-semibold text-[#ffc53d] max-[480px]:flex-[0_0_100%]">{item.period}</p>
+      <h3 className="font-display flex flex-[1_1_260px] items-start gap-3 text-2xl font-bold leading-tight max-sm:flex-row-reverse max-sm:justify-between">
         {/* Rows without a logo keep the same gap, so every title starts on the same line. */}
         {item.logo ? <Logo src={item.logo} className="size-9" /> : <span aria-hidden="true" className="size-9 shrink-0 max-sm:hidden" />}
         <span>

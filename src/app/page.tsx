@@ -7,7 +7,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f5f8",
+  // The page's own colour, so a phone's browser bar reads as part of it.
+  themeColor: "#080b16",
 };
 
 export default function Home() {

@@ -258,8 +258,8 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Solana", "Jupiter API", "Privy", "Supabase", "Telegram Mini App"],
     category: "Web3",
     url: "https://zahab.tech",
-    summary:
-      "Most gold accounts in Malaysia keep 3 to 8% of your money between buy and sell. Zahab charges 0.5% each way, shows prices in ringgit per gram and never holds your money or your gold.",
+    // The fee, the custody and the amount swapped are the three facts under this line, so it only says what the app is.
+    summary: "Buy gold on Solana, priced in ringgit per gram.",
     cover: { src: "/apps/shots/zahab-home.webp", alt: "Zahab home page: The cheapest way to invest in gold, with a ringgit-to-grams calculator" },
     facts: [
       { value: "RM15,000", label: "swapped so far" },
