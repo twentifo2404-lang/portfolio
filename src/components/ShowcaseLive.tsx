@@ -29,6 +29,10 @@ export type Demo = {
   /** False for a site that refuses to load inside another page: it shows its screenshot and opens in its own page. */
   runsHere: boolean;
   cover?: { src: string; alt: string };
+  /** Said in place of the line about why it opens in its own page. A sample uses it to say what is made up. */
+  note?: string;
+  /** The words on the button that opens it, where its address is too long to be one. */
+  cta?: string;
 };
 
 /** A browser window on the page that runs the real apps. Nothing loads until the visitor asks for it. */
@@ -102,13 +106,13 @@ export function LiveDemos({ demos }: { demos: Demo[] }) {
               ) : (
                 <>
                   <p className="mx-auto mt-2 max-w-[440px] text-base text-[#dfe3f5]">
-                    For its users&apos; safety, this one doesn&apos;t run inside other sites. It opens in its own page.
+                    {demo.note ?? "For its users' safety, this one doesn't run inside other sites. It opens in its own page."}
                   </p>
                   <a
                     href={demo.url}
                     className="press mt-6 inline-block rounded-full bg-[#ffc53d] px-7 py-3.5 text-lg font-semibold text-[#080b16] hover:bg-white"
                   >
-                    Open {new URL(demo.url).hostname}
+                    {demo.cta ?? `Open ${new URL(demo.url).hostname}`}
                   </a>
                 </>
               )}

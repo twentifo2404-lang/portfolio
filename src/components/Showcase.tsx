@@ -36,8 +36,10 @@ export function Showcase() {
   const cards = showcase.cards.flatMap((slug) => projects.find((p) => p.slug === slug) ?? []);
   const shown = new Set([showcase.lead, ...showcase.cards]);
   const more = projects.filter((p) => !shown.has(p.slug));
-  const demos = showcase.demos.flatMap((slug) => {
-    const p = projects.find((project) => project.slug === slug);
+  const demos = showcase.demos.flatMap((entry) => {
+    // A sample is not a project: it brings its own words, and always opens in its own page.
+    if (typeof entry !== "string") return { ...entry, runsHere: false };
+    const p = projects.find((project) => project.slug === entry);
     return p?.url ? { slug: p.slug, name: p.name, tagline: p.tagline, url: p.url, runsHere: Boolean(p.embeddable), cover: p.cover } : [];
   });
   // Email and WhatsApp have buttons of their own above the grid, which is six tiles so that none is left on its own.
@@ -223,7 +225,7 @@ export function Showcase() {
                 Don&apos;t take my word for it
               </h2>
               <p className="mb-6 mt-4 max-w-[620px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[#dfe3f5]">
-                These are the real apps. Pick one and try it for yourself.
+                {showcase.demosIntro}
               </p>
               <LiveDemos demos={demos} />
             </section>
