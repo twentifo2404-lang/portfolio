@@ -690,7 +690,7 @@ export type Film = {
   source: { youtube: string } | { file: string };
 };
 
-/** The AI content section on the home page. Views were counted on 23 December 2026; the total and the two biggest videos on 26 December. */
+/** The AI content section on the home page. Views were counted on 27 December 2026. */
 export const films: {
   title: string;
   intro: string;
@@ -699,13 +699,13 @@ export const films: {
 } = {
   title: "AI films people actually watch",
   intro:
-    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos have passed 160,000 views on TikTok and YouTube alone.",
+    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos have passed 300,000 views on TikTok and YouTube alone.",
   items: [
-    { title: "She didn't know who was driving", account: "Zahab", views: "86k views", preview: "driver", source: { youtube: "nn76VCbvoCw" } },
-    { title: "The nasi lemak stall mistake", account: "Zahab", views: "28k views", preview: "nasi-lemak", source: { youtube: "9mm6neECmwY" } },
-    { title: "Going home on RM1,230", account: "Zahab", views: "6.9k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
-    { title: "Where did the bonus go?", account: "Zahab", views: "4.9k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
-    { title: "Last day at work", account: "Zahab", views: "4.1k views", preview: "last-day", source: { youtube: "t99AVLUslpg" } },
+    { title: "She didn't know who was driving", account: "Zahab", views: "118k views", preview: "driver", source: { youtube: "nn76VCbvoCw" } },
+    { title: "The nasi lemak stall mistake", account: "Zahab", views: "30k views", preview: "nasi-lemak", source: { youtube: "9mm6neECmwY" } },
+    { title: "Going home on RM1,230", account: "Zahab", views: "7.5k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
+    { title: "Where did the bonus go?", account: "Zahab", views: "5.2k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
+    { title: "Last day at work", account: "Zahab", views: "4.3k views", preview: "last-day", source: { youtube: "t99AVLUslpg" } },
     { title: "Why gold shops scratch your gold", account: "Zahab", views: "2.8k views", preview: "gold-scratch", source: { youtube: "s9Ab439v3SU" } },
     { title: "Sambal paste ad", account: "Layar Cinta", preview: "sambal", source: { file: "/films/sambal-full.mp4" } },
     { title: "Crispy anchovy ad", account: "Layar Cinta", preview: "anchovy", source: { file: "/films/anchovy-full.mp4" } },
