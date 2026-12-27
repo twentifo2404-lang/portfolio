@@ -19,7 +19,8 @@ import { SocialIcon } from "@/components/SocialIcon";
 import { Films } from "@/components/Films";
 import { LiveDemos, Spotlight } from "@/components/ShowcaseLive";
 import { SiteBar } from "@/components/SiteBar";
-import { sampleSites, websitesTeaser } from "@/content/websites";
+import { SiteWall } from "@/components/SiteWall";
+import { websitesTeaser } from "@/content/websites";
 
 /**
  * The home page: one scrolling page that shows the work, the experience and what's on offer.
@@ -244,24 +245,8 @@ export function Showcase() {
               {websitesTeaser.title}
             </h2>
             <p className="mt-4 max-w-[640px] text-[clamp(18px,1.7vw,21px)] leading-normal text-[#dfe3f5]">{websitesTeaser.intro}</p>
-            {/* Nine sites, three rows of three at every width: each tile is that site's own first screen. A phone gets the phone's screen. */}
-            <ul className="site-wall mt-7">
-              {sampleSites.map((site) => (
-                <li key={site.slug}>
-                  <Link href={`/websites/${site.slug}`} className="site-tile">
-                    {/* The sample's own colour shows until its picture has loaded. */}
-                    <span className="site-shot" style={{ background: site.panel }}>
-                      <picture>
-                        <source media="(max-width: 519px)" srcSet={`/websites/shots/${site.slug}-thumb-tall.webp`} width={360} height={560} />
-                        <img src={`/websites/shots/${site.slug}-thumb.webp`} alt="" width={800} height={500} loading="lazy" decoding="async" draggable={false} />
-                      </picture>
-                    </span>
-                    <span className="site-kind">{site.kind}</span>
-                    <span className="site-name font-display">{site.name}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {/* Nine sites, three rows of three at every width: each tile is that site's own first screen, and plays the site under a mouse. A phone gets the phone's screen. */}
+            <SiteWall />
             <Link className="press mt-7 inline-block rounded-full bg-[#3d5bff] px-7 py-4 text-lg font-semibold text-white hover:bg-[#5a74ff]" href="/websites">
               {websitesTeaser.cta}
             </Link>

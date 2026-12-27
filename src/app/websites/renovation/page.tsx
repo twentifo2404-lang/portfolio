@@ -6,6 +6,7 @@ import { finished, IMG, ledger } from "@/components/websites/renovation/data";
 import { Diary } from "@/components/websites/renovation/Diary";
 import { Estimator } from "@/components/websites/renovation/Estimator";
 import { Job } from "@/components/websites/renovation/Job";
+import { Rules } from "@/components/websites/renovation/Rules";
 import { StartSpan } from "@/components/websites/renovation/StartSpan";
 import { Reveal } from "@/components/websites/motion";
 import { Photo } from "@/components/websites/parts";
@@ -153,37 +154,9 @@ export default function RenovationPage() {
         </section>
 
         <section id="how" className="sp-how" aria-labelledby="sp-how-title">
-          <figure className="sp-farid">
-            <Photo
-              src={`${IMG}/supervisor.webp`}
-              alt="Farid, the site supervisor, in a navy polo shirt with a closed tablet at his side, standing in a half-finished kitchen"
-              width={1470}
-              height={980}
-            />
-            <figcaption>Farid Ismail, site supervisor. Fourteen years on site, the last six with Siap.</figcaption>
-          </figure>
-          <div className="sp-rules">
-            <h2 id="sp-how-title" className="sp-h2">
-              How a job runs
-            </h2>
-            <ul>
-              <li>
-                <h3>One price</h3>
-                <p>A fixed quote after one site visit, itemised trade by trade. If we missed something on the survey, that is our cost and not yours.</p>
-              </li>
-              <li>
-                <h3>One person</h3>
-                <p>Farid runs your job from survey to handover. He is on site every morning, and he is the only one you ever need to message.</p>
-              </li>
-              <li>
-                <h3>One photograph a day</h3>
-                <p>Every working day by 6 pm you are sent a photograph and two lines: what was done, and what comes next.</p>
-              </li>
-            </ul>
-          </div>
+          <Rules />
           <div className="sp-log">
-            <h3>Six of the forty photographs sent to the owner of the Seksyen 17 kitchen</h3>
-            <Diary />
+            <Diary title="Six of the forty photographs sent to the owner of the Seksyen 17 kitchen" />
           </div>
         </section>
 

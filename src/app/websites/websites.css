@@ -226,6 +226,170 @@ html:has(.sx-doc) body {
   }
 }
 
+/* The whole window, as far as a move between pages is concerned: a sample's screen elsewhere grows to this. Nothing is drawn. */
+.sx-arrive {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/*
+ * It holds a sharp picture of the sample's first screen, for the move to or from a screen of it elsewhere: as a phone
+ * shows it on a phone, the wide one otherwise. Drawn only during that move, and only in the one that is taking part in
+ * it: see `remember` in SampleChip.
+ */
+.sx-arrive img {
+  display: none;
+  position: absolute;
+  inset: var(--sx-strip) 0 0;
+  width: 100%;
+  height: calc(100% - var(--sx-strip));
+  object-fit: cover;
+  object-position: top;
+}
+:root:active-view-transition-type(sample-open, sample-close) .sx-arrive[data-live] img {
+  display: block;
+}
+/* The strip across the top of a sample is not in that picture, so its place is kept above it, in its colour: the picture then lies exactly where the page does. */
+:root:active-view-transition-type(sample-open, sample-close) .sx-arrive[data-live] {
+  background: linear-gradient(#080b16, #080b16) top / 100% var(--sx-strip) no-repeat;
+}
+
+/* ───────── the next sample, under every sample ───────── */
+
+/* In the colours of the sample it leads to, and in the portfolio's own type: like the strip at the top, it is the portfolio speaking. */
+.sx-next {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: 30px clamp(24px, 5vw, 84px);
+  padding: clamp(40px, 7vw, 104px) clamp(16px, 4.4vw, 72px);
+  border-top: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+  background: var(--panel);
+  color: var(--ink);
+  font: 500 17px/1.4 var(--font-geist-sans), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+.sx-next p {
+  margin: 0;
+}
+.sx-next h2 {
+  margin: 6px 0 0;
+  font: 800 clamp(46px, 7vw, 108px) / 0.95 var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.sx-next-label {
+  font-size: 15.5px;
+  font-weight: 600;
+  opacity: 0.82;
+}
+.sx-next-where {
+  margin-top: 14px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  opacity: 0.88;
+  text-wrap: pretty;
+}
+.sx-next .sx-next-do {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: clamp(22px, 3vw, 38px);
+}
+.sx-next-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 16.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.2s ease, transform 0.3s var(--sx-out);
+}
+.sx-next-open:active {
+  transform: scale(0.97);
+  transition-duration: 0.2s, 0.08s;
+}
+.sx-next-all {
+  padding: 6px 0;
+  color: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.sx-next :is(.sx-next-open, .sx-next-all):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* The next sample's screen, playing its reel. */
+.sx-next-shot {
+  display: block;
+  border-radius: 14px;
+  background: #14161f;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.5);
+  overflow: clip;
+  transition: transform 0.7s var(--sx-expo);
+}
+.sx-next-bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+}
+.sx-next-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.28);
+}
+.sx-next-screen {
+  position: relative;
+  display: block;
+}
+.sx-next-screen img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+.sx-next-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sx-next-open:hover {
+    filter: brightness(1.1);
+  }
+  .sx-next-shot:hover {
+    transform: scale(1.015) rotate(0.4deg);
+  }
+}
+@media (max-width: 760px) {
+  .sx-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sx-next-shot {
+    order: -1;
+  }
+}
+/* While the next sample is in view the floating way back steps aside: the same link is beside it. */
+html[data-sx-next] .sx-chip {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
 .sx-toast {
   position: fixed;
   left: 50%;
@@ -256,6 +420,10 @@ html:has(.sx-doc) body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sx-next-open,
+  .sx-next-shot {
+    transition: none;
+  }
   .sx-marquee-track {
     animation-play-state: paused;
   }

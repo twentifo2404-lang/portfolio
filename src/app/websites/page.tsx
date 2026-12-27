@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Anybody, Bodoni_Moda, Fraunces, Geologica, Gloock, Lexend_Giga, Schibsted_Grotesk, Sofia_Sans_Extra_Condensed, Unbounded } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Card } from "@/components/websites/index/Card";
 import { Stack } from "@/components/websites/index/Stack";
 import { Reveal } from "@/components/websites/motion";
-import { Photo, Split } from "@/components/websites/parts";
+import { Split } from "@/components/websites/parts";
 import { EmailLink, WhatsAppLink } from "@/components/Contact";
 import { profile, socials, whatsappLink } from "@/content/portfolio";
 import { sampleSites } from "@/content/websites";
@@ -125,38 +126,11 @@ export default function WebsitesPage() {
               <li
                 key={site.slug}
                 className="wb-panel"
+                id={`sample-${site.slug}`}
                 data-site={site.slug}
                 style={{ "--i": i, "--panel": site.panel, "--ink": site.ink, "--accent": site.accent, "--accent-ink": site.accentInk } as CSSProperties}
               >
-                <article className="wb-card">
-                  <div className="wb-card-text">
-                    <p className="wb-kind">{site.kind}</p>
-                    <h2 style={{ fontFamily: `var(--wb-${site.slug}), var(--font-display), sans-serif` }}>{site.name}</h2>
-                    <p className="wb-where">{site.where}</p>
-                    <p className="wb-line">{site.line}</p>
-                    <ul className="wb-tries" aria-label="Things to try">
-                      {site.tries.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                    <Link className="wb-btn wb-btn-accent" href={`/websites/${site.slug}`}>
-                      Open {site.name}
-                    </Link>
-                  </div>
-                  <Link className="wb-shots" href={`/websites/${site.slug}`} tabIndex={-1} aria-hidden="true">
-                    <span className="wb-browser">
-                      <span className="wb-browser-bar">
-                        <i />
-                        <i />
-                        <i />
-                      </span>
-                      <Photo src={`/websites/shots/${site.slug}-desktop.webp`} alt="" width={1440} height={900} eager={i === 0} />
-                    </span>
-                    <span className="wb-phone">
-                      <Photo src={`/websites/shots/${site.slug}-mobile.webp`} alt="" width={780} height={1560} eager={i === 0} />
-                    </span>
-                  </Link>
-                </article>
+                <Card site={site} first={i === 0} />
               </li>
             ))}
           </Stack>

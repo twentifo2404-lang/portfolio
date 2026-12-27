@@ -358,6 +358,64 @@ html:has(.wb) {
       box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 45%, transparent);
       font-size: 14.5px;
       font-weight: 600;
+      transition: box-shadow 0.25s ease;
+    }
+    /* Where the sample has a film, a thing to try is a button: it plays that part on the screen beside it, and fills as the part goes by. */
+    li:has(button) {
+      padding: 0;
+    }
+    button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 7px 13px 7px 11px;
+      border: 0;
+      border-radius: inherit;
+      background: linear-gradient(color-mix(in oklab, var(--ink) 15%, transparent) 0 0) 0 0 / 0% 100% no-repeat;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &::before {
+        content: "";
+        flex: none;
+        border: solid transparent;
+        border-width: 4.5px 0 4.5px 7px;
+        border-left-color: currentColor;
+        opacity: 0.8;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+    }
+    li[data-on] {
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+
+      button {
+        background-size: calc(var(--p) * 100%) 100%;
+      }
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wb-tries button:hover {
+      background-color: color-mix(in oklab, var(--ink) 9%, transparent);
+    }
+  }
+  /* Without scripts nothing plays, so they are words again. */
+  @media (scripting: none) {
+    .wb-tries button {
+      padding-left: 13px;
+      cursor: text;
+      pointer-events: none;
+      user-select: text;
+
+      &::before {
+        display: none;
+      }
     }
   }
 
@@ -382,6 +440,29 @@ html:has(.wb) {
       object-fit: cover;
       object-position: top;
     }
+  }
+  /* The sample's screen: a still, and over it the film of the sample being used, once that is playing. */
+  .wb-screen {
+    position: relative;
+    display: block;
+
+    video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+  }
+  .wb-card[data-playing] .wb-screen video {
+    opacity: 1;
+  }
+  /* A sample being opened shows its still at once: see Card. */
+  .wb-card:not([data-playing]) .wb-screen video {
+    transition-duration: 0s;
   }
   .wb-browser-bar {
     display: flex;
@@ -560,6 +641,18 @@ html:has(.wb) {
     }
     .wb-shots {
       order: -1;
+    }
+    /* The things to try come first under the screen they play on, where a thumb reaches both. */
+    .wb-card-text {
+      display: grid;
+      justify-items: start;
+    }
+    .wb-tries {
+      order: -1;
+      margin: 0 0 22px;
+    }
+    .wb-card .wb-btn-accent {
+      margin-top: clamp(20px, 2.6vw, 30px);
     }
     .wb-offer {
       grid-template-columns: minmax(0, 1fr);

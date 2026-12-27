@@ -651,6 +651,16 @@ html:has(.lentur) {
     padding-block: 0.12em 0.16em;
     margin-block: -0.12em -0.16em;
   }
+  /* Its letters stand taller than its lines, so a word has further to drop before all of it is behind the mask. */
+  @media (scripting: enabled) {
+    .ln-h2 :is(.wi, .c) {
+      transform: translateY(150%);
+    }
+    [data-in] .ln-h2 :is(.wi, .c),
+    .ln-h2[data-in] :is(.wi, .c) {
+      transform: none;
+    }
+  }
   .ln-lede {
     max-width: 31em;
     font-size: clamp(17px, 1.5vw, 21px);

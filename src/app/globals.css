@@ -1339,7 +1339,8 @@ html:has(.showcase :modal) { overflow: hidden; }
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
   transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s ease;
 }
-.site-shot img {
+.site-shot img,
+.site-shot video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1348,6 +1349,12 @@ html:has(.showcase :modal) { overflow: hidden; }
   object-position: 50% 0;
   transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
 }
+/* The sample's reel, over its still while a mouse or the keyboard is on the tile. */
+.site-shot video {
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site-tile[data-playing] .site-shot video { opacity: 1; }
 .site-kind {
   font-size: clamp(13px, 1.15vw, 15.5px);
   line-height: 1.3;
@@ -1367,7 +1374,7 @@ html:has(.showcase :modal) { overflow: hidden; }
     transform: translateY(-5px);
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.34), 0 20px 44px rgb(0 0 0 / 0.5);
   }
-  .site-tile:hover .site-shot img { transform: scale(1.045); }
+  .site-tile:hover .site-shot :is(img, video) { transform: scale(1.045); }
   .site-tile:hover .site-name { color: #ffc53d; }
 }
 /* On a phone the tiles are narrow, so each shows the top of the phone's own screen, which is tall. */
@@ -1672,6 +1679,60 @@ html:has(.showcase :modal) { overflow: hidden; }
 }
 .gallery-dialog::backdrop { background: rgb(4 6 14 / 0.85); }
 
+/* ───────── moving between the portfolio, the list of samples and a sample ───────── */
+
+/* A press during the move goes to the page itself, not to the picture of it. */
+::view-transition { pointer-events: none; }
+/*
+ * A sample's screen (on the list, under the sample before it, on the portfolio's own page) and the window the sample
+ * fills are one thing in two sizes. Opening a sample, the screen grows to the window over the page being left, and only
+ * then gives way to the sample itself. Going back, the picture of the sample starts as large as the window and settles
+ * into its screen on the list, with the list already there behind it.
+ *
+ * The screen is small, and grown to the window by itself its picture would be a blur. So the sample brings a sharp copy
+ * of the same picture (see .sx-arrive), and that copy lies over the small one for the move, in both directions. Where
+ * there is no sharp copy, the small picture underneath is what shows.
+ */
+::view-transition-group(.sample-grow) {
+  animation-duration: 0.46s;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  animation-fill-mode: both;
+}
+/* The picture fills its frame from the top whatever shape the frame is passing through, and the frame crops it. */
+::view-transition-old(.sample-grow),
+::view-transition-new(.sample-grow) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  overflow: clip;
+  mix-blend-mode: normal;
+  animation: none;
+  opacity: 1;
+}
+/* Going back, by a link or by the browser's own button: only the picture moves. The sharp copy is the one being left, and lies on top. */
+::view-transition-old(.sample-grow) { z-index: 1; }
+/* By the link, the copy has the place of the sample's top strip in it and the small picture has not, so it gives way to the small one as it lands. */
+:root:active-view-transition-type(sample-close)::view-transition-old(.sample-grow) { animation: 0.46s linear both vt-sharp-leaves; }
+@keyframes vt-sharp-leaves { 0%, 64% { opacity: 1; } 100% { opacity: 0; } }
+/*
+ * Opening: three things on one clock of 0.66s, the screen reaching the window at 0.46s. The sharp copy is the one
+ * arriving: it comes up over the small picture as that starts to grow, and both clear once the window is covered.
+ */
+:root:active-view-transition-type(sample-open)::view-transition-old(.sample-grow) { z-index: 0; animation: 0.66s linear both vt-screen-opens; }
+:root:active-view-transition-type(sample-open)::view-transition-new(.sample-grow) { animation: 0.66s linear both vt-sharp-opens; }
+::view-transition-old(.page-held) { animation: 0.66s linear both vt-held; }
+::view-transition-new(.page-arrive) { animation: 0.66s linear both vt-arrives; }
+/* The screen is solid until it has reached the window, then clears. */
+@keyframes vt-screen-opens { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes vt-sharp-opens { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; } }
+/* The page being left stays under it until it is covered. */
+@keyframes vt-held { 0%, 66% { opacity: 1; } 67%, 100% { opacity: 0; } }
+/* The sample is there, under the screen, from the moment the screen covers the window. */
+@keyframes vt-arrives { 0%, 66% { opacity: 0; } 67%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wp-parallax { transform: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
@@ -1681,12 +1742,12 @@ html:has(.showcase :modal) { overflow: hidden; }
   .ticker-track [aria-hidden="true"] { display: none; }
   .lead-shot { transform: none; transition: none; }
   .work-card, .film { transition: none; }
-  .site-shot, .site-shot img { transition: none; }
+  .site-shot, .site-shot img, .site-shot video { transition: none; }
   .contact-note, .contact-note[data-open] { transform: translate(-50%, 0); transition: opacity 0.2s ease, visibility 0s; }
   .wa-btn:active, .wa-dark:active, .press:active, .bar-cta:active, .bar-menu:active, .menu-mail:active { transform: none; }
   .film:active { scale: 1; }
   .bar-lines i { transition: none; }
   .menu-links li { transition: opacity 0.2s ease; transition-delay: 0s; }
   .menu-foot { transition: opacity 0.2s ease; }
-  .site-tile:hover .site-shot, .site-tile:hover .site-shot img, .site-tile:active .site-shot { transform: none; }
+  .site-tile:hover .site-shot, .site-tile:hover .site-shot :is(img, video), .site-tile:active .site-shot { transform: none; }
 }
