@@ -10,6 +10,9 @@ export function Spotlight({ children, className }: { children: ReactNode; classN
     const box = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+    // The same place as a number from -1 to 1 each way, for anything that leans toward the pointer.
+    e.currentTarget.style.setProperty("--px", ((e.clientX - box.left) / box.width * 2 - 1).toFixed(3));
+    e.currentTarget.style.setProperty("--py", ((e.clientY - box.top) / box.height * 2 - 1).toFixed(3));
   }
   return (
     <div className={`spot ${className ?? ""}`} onPointerMove={follow}>
@@ -68,27 +71,7 @@ export function LiveDemos({ demos }: { demos: Demo[] }) {
           </a>
         </div>
 
-        {!demo.runsHere ? (
-          <div className="relative grid min-h-[340px] place-items-center overflow-hidden px-6 py-12 text-center sm:h-[min(72svh,640px)]">
-            {demo.cover && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={demo.cover.src} alt={demo.cover.alt} loading="lazy" className="absolute inset-0 size-full object-cover object-top opacity-15 blur-[2px]" />
-            )}
-            <div className="relative">
-              <p className="font-display text-[clamp(30px,4.4vw,56px)] font-extrabold leading-none">{demo.name}</p>
-              <p className="mx-auto mt-3 max-w-[440px] text-lg text-white">{demo.tagline}</p>
-              <p className="mx-auto mt-2 max-w-[440px] text-base text-[#dfe3f5]">
-                For its users&apos; safety, this one doesn&apos;t run inside other sites. It opens in its own page.
-              </p>
-              <a
-                href={demo.url}
-                className="press mt-6 inline-block rounded-full bg-[#ffc53d] px-7 py-3.5 text-lg font-semibold text-[#080b16] hover:bg-white"
-              >
-                Open {new URL(demo.url).hostname}
-              </a>
-            </div>
-          </div>
-        ) : running ? (
+        {demo.runsHere && running ? (
           <iframe
             key={demo.slug}
             src={demo.url}
@@ -98,17 +81,37 @@ export function LiveDemos({ demos }: { demos: Demo[] }) {
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
           />
         ) : (
-          <div className="grid min-h-[340px] place-items-center px-6 py-12 text-center sm:h-[min(72svh,640px)]">
-            <div>
+          // Until it runs, the window shows the app's own first screen, in shade, behind its name and the button.
+          <div className="demo-stage relative grid min-h-[340px] place-items-center overflow-hidden px-6 py-12 text-center sm:h-[min(72svh,640px)]">
+            {demo.cover && (
+              // The name beside it says what it is, so the picture has no words of its own.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={demo.slug} src={demo.cover.src} alt="" loading="lazy" className="demo-poster" />
+            )}
+            <div className="relative">
               <p className="font-display text-[clamp(30px,4.4vw,56px)] font-extrabold leading-none">{demo.name}</p>
-              <p className="mx-auto mt-3 max-w-[440px] text-lg text-[#c9cfe6]">{demo.tagline}</p>
-              <button
-                type="button"
-                onClick={() => setRunning(true)}
-                className="press mt-6 min-h-12 rounded-full bg-[#3d5bff] px-7 py-3.5 text-lg font-semibold text-white hover:bg-[#5a74ff]"
-              >
-                Run it here
-              </button>
+              <p className="mx-auto mt-3 max-w-[440px] text-lg text-white">{demo.tagline}</p>
+              {demo.runsHere ? (
+                <button
+                  type="button"
+                  onClick={() => setRunning(true)}
+                  className="press mt-6 min-h-12 rounded-full bg-[#3d5bff] px-7 py-3.5 text-lg font-semibold text-white hover:bg-[#5a74ff]"
+                >
+                  Run it here
+                </button>
+              ) : (
+                <>
+                  <p className="mx-auto mt-2 max-w-[440px] text-base text-[#dfe3f5]">
+                    For its users&apos; safety, this one doesn&apos;t run inside other sites. It opens in its own page.
+                  </p>
+                  <a
+                    href={demo.url}
+                    className="press mt-6 inline-block rounded-full bg-[#ffc53d] px-7 py-3.5 text-lg font-semibold text-[#080b16] hover:bg-white"
+                  >
+                    Open {new URL(demo.url).hostname}
+                  </a>
+                </>
+              )}
             </div>
           </div>
         )}

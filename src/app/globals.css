@@ -1126,7 +1126,7 @@ html:has(.showcase :modal) { overflow: hidden; }
   color: white;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
-.showcase section[id] { scroll-margin-top: 8px; }
+.showcase :is(section, article)[id] { scroll-margin-top: 8px; }
 /* A browser too old for the rules above keeps the body locked, so there the home page scrolls inside its own box, as it used to. */
 @supports not selector(:has(*)) {
   .showcase { height: 100%; overflow: hidden auto; scroll-behavior: smooth; }
@@ -1156,10 +1156,80 @@ html:has(.showcase :modal) { overflow: hidden; }
     background: #080b16;
     box-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
   }
-  .showcase section[id] { scroll-margin-top: 68px; }
+  .showcase :is(section, article)[id] { scroll-margin-top: 68px; }
 }
 @media (640px <= width < 960px) {
   .bar, .menu-top { padding-inline: 32px 20px; }
+}
+
+/*
+ * The row of links on a wide window. It stays at the top like the bar does on a narrow one: clear over the opening,
+ * a strip once the page has moved under it. A pill marks the link of the section being read, and slides between links.
+ */
+.topnav { display: none; }
+@media (min-width: 960px) {
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: block;
+    height: 72px;
+    margin-bottom: -72px;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .topnav[data-scrolled] {
+    background: rgb(8 11 22 / 0.86);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .topnav-in {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 1240px;
+    height: 100%;
+    margin-inline: auto;
+    padding-inline: 32px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .topnav-name { margin-right: auto; font-size: 22px; font-weight: 800; }
+  .topnav-links { position: relative; display: flex; align-items: center; }
+  .topnav-links a {
+    position: relative;
+    padding: 10px 14px;
+    border-radius: 999px;
+    transition: color 0.15s ease;
+  }
+  .topnav-links a[aria-current] { color: #ffc53d; }
+  .topnav-mark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--mark-w, 0px);
+    height: 100%;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    opacity: 0;
+    translate: var(--mark-x, 0px) 0;
+    transition: translate 0.4s cubic-bezier(0.23, 1, 0.32, 1), width 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease;
+  }
+  .topnav-links[data-marked] .topnav-mark { opacity: 1; }
+  .topnav-cta {
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: white;
+    color: #080b16;
+    transition: background-color 0.15s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .topnav-cta[data-here] { background: #ffc53d; }
+  .topnav-cta:active { transform: scale(0.97); }
+  .showcase :is(section, article)[id] { scroll-margin-top: 84px; }
+}
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .topnav-links a:hover { color: #ffc53d; }
+  .topnav-cta:hover { background: #ffc53d; }
 }
 .bar-name {
   min-width: 0;
@@ -1480,21 +1550,290 @@ html:has(.showcase :modal) { overflow: hidden; }
   mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
 }
 
-/* The headline's last line rolls through a list of endings. The list ends on a copy of the first, so the loop is seamless. */
+/*
+ * The opening makes a few claims, one at a time. The headline's last line shows the claim that is up and rolls to the
+ * next; the deck beside it shows the proof. Roll and Deck in components/home/Claims.tsx keep the two in step.
+ */
 .roll {
   display: block;
   height: 1.14em;
   overflow: hidden;
   white-space: nowrap;
 }
-.roll-track { display: block; animation: roll 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+.roll-track { display: block; transition: translate 0.85s cubic-bezier(0.7, 0, 0.2, 1); }
+/* Put back at the top after rolling round onto the copy of the first claim: a jump nobody sees. */
+.roll-track[data-still] { transition: none; }
 .roll-track > span { display: block; height: 1.14em; line-height: 1.14em; }
-@keyframes roll {
-  0%, 19% { translate: 0 0; }
-  25%, 44% { translate: 0 -20%; }
-  50%, 69% { translate: 0 -40%; }
-  75%, 94% { translate: 0 -60%; }
-  100% { translate: 0 -80%; }
+
+/*
+ * On a wide screen the deck stands beside the words. On a narrow one it comes straight under the headline it proves,
+ * then the two buttons, then the rest of the words: the claim, its proof and what to do about it, on one screen.
+ */
+.hero-cols { display: grid; gap: 28px; }
+@media (width < 860px) {
+  .hero-words { display: contents; }
+  .hero-words > * { margin-top: 0; }
+  .hero-cols > .deck { order: -2; max-width: 600px; }
+  .hero-words > div { order: -1; }
+}
+@media (min-width: 860px) {
+  .hero-cols {
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 39vw, 480px);
+    align-items: center;
+    column-gap: clamp(36px, 5vw, 64px);
+  }
+}
+
+/*
+ * The deck. The card on top is the proof of the claim that is up; the two under it show at its top right corner, each
+ * turned a little more. --fan is how far each sits from the one in front of it.
+ */
+.deck {
+  --fan-x: 16px;
+  --fan-y: -12px;
+  --stay: 3.6s;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  min-width: 0;
+}
+.deck-stack {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  /* Room for the two cards behind. */
+  margin: 28px 36px 0 0;
+  /* The whole deck leans a little toward the pointer (--px and --py are set by Spotlight, and are 0 without a mouse). */
+  transform: perspective(1100px) rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -4deg));
+  transition: transform 0.6s var(--ease-out);
+}
+/* The light under the deck takes the colour of the card on top. */
+.deck-stack::before {
+  content: "";
+  position: absolute;
+  inset: 14% 2% -12%;
+  border-radius: 50%;
+  background: var(--glow);
+  opacity: 0.5;
+  filter: blur(54px);
+  transition: background-color 0.9s ease;
+  pointer-events: none;
+}
+.deck-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.5vw, 20px);
+  background: #111629;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+  transform-origin: 70% 100%;
+  transition: transform 0.7s var(--ease-out), opacity 0.4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* A card further back is in more shade. */
+.deck-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #080b16;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.deck-card[data-place="0"] { z-index: 4; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 24px 60px rgb(4 6 14 / 0.6); }
+.deck-card[data-place="1"] { z-index: 3; transform: translate(var(--fan-x), var(--fan-y)) rotate(2.2deg); }
+.deck-card[data-place="1"]::after { opacity: 0.34; }
+.deck-card[data-place="2"] { z-index: 2; transform: translate(calc(var(--fan-x) * 2), calc(var(--fan-y) * 2)) rotate(4.4deg); }
+.deck-card[data-place="2"]::after { opacity: 0.58; }
+/* Every card behind those waits in one place, out of sight. */
+.deck-card[data-place="3"] { z-index: 1; opacity: 0; transform: translate(calc(var(--fan-x) * 2.5), calc(var(--fan-y) * 2.5)) rotate(5.5deg); }
+/*
+ * The card that was on top comes away to the side. It is next seen at the back. Thrown by hand, it carries on from
+ * where it was let go, the way it was going (the --from and --to are set by Deck then).
+ */
+.deck-card[data-left] { animation: deck-toss 0.5s cubic-bezier(0.4, 0, 0.75, 0.3); }
+@keyframes deck-toss {
+  from { z-index: 6; opacity: 1; transform: translateX(var(--from-x, 0px)) rotate(var(--from-r, 0deg)); }
+  to { z-index: 6; opacity: 0; transform: translate(var(--to-x, -13%), 15%) rotate(var(--to-r, -7deg)) scale(0.97); }
+}
+/* A finger on a card can pull it sideways, and still scroll the page up and down. */
+.deck-card { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+@media (hover: hover) and (pointer: fine) {
+  .deck-card[data-place="0"]:hover { box-shadow: 0 0 0 2px #ffc53d, 0 24px 60px rgb(4 6 14 / 0.6); }
+}
+
+.deck-card :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/*
+ * The first card is the portrait on its own. The photograph is square and the card is wide, and filling the card with
+ * it would leave little but a face. So it stands in the middle, a little taller than the card (hair to lapels), and its
+ * grey studio backdrop is carried on to the card's edges: the card is that grey, and the photograph's sides fade into it.
+ */
+.deck-card:has(> .deck-photo) { background: linear-gradient(to right, #8c8e95, #898a90); }
+.deck-card .deck-photo {
+  top: -7%;
+  left: 50%;
+  width: auto;
+  height: 124%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+.deck-screen { object-position: 0 0; }
+/* Three films side by side fill a card almost exactly. */
+.deck-films {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  background: #080b16;
+}
+.deck-films video { position: relative; inset: auto; }
+.deck-agents {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: clamp(5px, 0.7vw, 9px);
+  padding: clamp(10px, 1.6vw, 20px);
+  background: #080b16;
+  color: #080b16;
+  font-size: clamp(10.5px, 1.05vw, 13.5px);
+  line-height: 1.15;
+  text-align: center;
+}
+.deck-agents > span {
+  padding: clamp(9px, 1.2vw, 15px) 2px;
+  border-radius: 10px;
+  animation: agent-pulse 2.8s ease-in-out infinite;
+}
+.deck-agents strong { display: block; font-size: 1.22em; }
+
+/* Under the deck: a step for every card, which fills while its card is up, then the card's name. */
+.deck-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 4px 36px 0 0;
+}
+.deck-step {
+  display: grid;
+  align-items: center;
+  height: 30px;
+  padding-inline: 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.deck-step:first-child { padding-left: 0; }
+.deck-step:last-child { padding-right: 0; }
+.deck-step i {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.24);
+  transition: background-color 0.2s ease, scale 0.2s ease;
+}
+.deck-step i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #ffc53d;
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+.deck-step:is([data-state="done"], [data-state="now"]) i::after { scale: 1 1; }
+/* The end of this fill is what brings the next card. Held, it waits where it is. */
+.deck[data-playing] .deck-step[data-state="now"] i::after { animation: deck-fill var(--stay) linear both; }
+/* (Named as exactly as the rule above, which would otherwise set it running again.) */
+.deck[data-held] .deck-step[data-state="now"] i::after { animation-play-state: paused; }
+@keyframes deck-fill {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .deck-step:hover i { scale: 1 1.9; background: rgb(255 255 255 / 0.5); }
+}
+.deck-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  margin-right: 28px;
+}
+.deck-caption { min-width: 0; line-height: 1.25; animation: deck-caption 0.5s var(--ease-out) backwards; }
+.deck-caption strong,
+.deck-caption span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deck-caption strong { font-size: clamp(19px, 1.75vw, 23px); font-weight: 800; letter-spacing: -0.012em; }
+.deck-caption span { font-size: 15.5px; color: #c9cfe6; }
+@keyframes deck-caption {
+  from { opacity: 0; translate: 0 7px; }
+}
+.deck-pause {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #c9cfe6;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.deck-pause:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .deck-pause:hover { color: white; background: rgb(255 255 255 / 0.12); }
+}
+/* On a phone the cards behind show above the top one instead of beside it, so the card runs the width of the column. */
+@media (width < 520px) {
+  .deck { --fan-x: 0px; --fan-y: -9px; }
+  .deck-stack { margin: 20px 0 0; }
+  .deck-card { transform-origin: 50% 0; }
+  .deck-card[data-place="1"] { transform: translateY(var(--fan-y)) scale(0.95); }
+  .deck-card[data-place="2"] { transform: translateY(calc(var(--fan-y) * 2)) scale(0.9); }
+  .deck-card[data-place="3"] { transform: translateY(calc(var(--fan-y) * 2.4)) scale(0.87); }
+  .deck-steps { margin-right: 0; }
+  .deck-foot { margin-right: -8px; }
+}
+
+/* The page's one entrance: the headline comes up, then the deck is dealt, then the words under it arrive. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lead,
+  .hero .roll { animation: hero-rise 0.9s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .hero .roll { animation-delay: 0.09s; }
+  .hero-words > *,
+  .deck[data-fresh] .deck-steps,
+  .deck[data-fresh] .deck-foot { animation: hero-arrive 0.7s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .hero-words > :nth-child(1) { animation-delay: 0.3s; }
+  .hero-words > :nth-child(2) { animation-delay: 0.38s; }
+  .hero-words > :nth-child(3) { animation-delay: 0.46s; }
+  .deck[data-fresh] :is(.deck-steps, .deck-foot) { animation-delay: 0.7s; }
+  .deck[data-fresh] .deck-card { animation: deck-deal 0.9s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .deck[data-fresh] .deck-card[data-place="2"] { animation-delay: 0.22s; }
+  .deck[data-fresh] .deck-card[data-place="1"] { animation-delay: 0.3s; }
+  .deck[data-fresh] .deck-card[data-place="0"] { animation-delay: 0.38s; }
+  .deck[data-fresh] .deck-stack::before { animation: hero-arrive 1.2s ease 0.5s backwards; }
+}
+@keyframes hero-rise {
+  from { clip-path: inset(0 0 100% 0); translate: 0 0.42em; }
+  to { clip-path: inset(-0.3em -0.2em -0.3em -0.2em); translate: 0 0; }
+}
+@keyframes hero-arrive {
+  from { opacity: 0; translate: 0 10px; }
+}
+@keyframes deck-deal {
+  from { opacity: 0; transform: translate(0, 52px) rotate(-5deg) scale(0.93); }
 }
 
 .ticker { overflow: hidden; }
@@ -1526,6 +1865,24 @@ html:has(.showcase :modal) { overflow: hidden; }
 @media (width < 640px) {
   .lead-shot { transform: none; box-shadow: 0 18px 44px rgb(4 8 40 / 0.5); }
 }
+/*
+ * Where the browser can tie an animation to the scroll, the scroll does the straightening, on a phone too: the
+ * screenshot comes up the window turned away, and faces you by the time the card is in the middle of it.
+ */
+@keyframes lead-turn {
+  from { transform: perspective(1400px) rotateY(-24deg) rotateX(10deg) translateY(40px) scale(0.93); }
+  to { transform: perspective(1400px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lead-shot {
+      transform: none;
+      animation: lead-turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 44%;
+    }
+  }
+}
 
 .work-card {
   background: #111629;
@@ -1537,6 +1894,80 @@ html:has(.showcase :modal) { overflow: hidden; }
     translate: 0 -6px;
     box-shadow: inset 0 0 0 2px #3d5bff, 0 24px 60px rgb(61 91 255 / 0.25);
   }
+}
+
+/* More work: each with its first screen, four across, or two on a narrow screen, so none is left alone in its row. */
+.more-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px clamp(12px, 1.8vw, 24px);
+}
+@media (min-width: 900px) {
+  .more-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.more-tile {
+  display: grid;
+  align-content: start;
+  border-radius: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.more-shot {
+  display: block;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.1vw, 14px);
+  background: #e4e8fb;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s ease;
+}
+.more-shot img { transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
+.more-name {
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  transition: color 0.2s ease;
+}
+.more-line {
+  margin-top: 4px;
+  font-size: clamp(14.5px, 1.2vw, 16.5px);
+  line-height: 1.35;
+  color: #c9cfe6;
+}
+a.more-tile:active .more-shot { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  a.more-tile:hover .more-shot {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.34), 0 20px 44px rgb(0 0 0 / 0.5);
+  }
+  a.more-tile:hover .more-shot img { transform: scale(1.045); }
+  a.more-tile:hover .more-name { color: #ffc53d; }
+}
+
+/* The live window before an app runs: the app's own first screen, in shade, behind its name and the button. */
+.demo-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  /* Out of focus and a little oversized, so its own words do not argue with the ones in front and no soft edge shows. */
+  filter: blur(5px);
+  scale: 1.04;
+  opacity: 0.6;
+  animation: demo-poster 0.5s ease backwards;
+}
+.demo-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 58% 62% at 50% 50%, rgb(8 11 22 / 0.93) 0%, rgb(8 11 22 / 0.72) 55%, rgb(8 11 22 / 0.4) 100%);
+  pointer-events: none;
+}
+.demo-stage > div { z-index: 1; }
+@keyframes demo-poster {
+  from { opacity: 0; scale: 1.08; }
 }
 
 /* The agent tiles light up one after another, like work passing down the line. */
@@ -1686,6 +2117,25 @@ html:has(.showcase :modal) { overflow: hidden; }
 }
 .gallery-dialog::backdrop { background: rgb(4 6 14 / 0.85); }
 
+/*
+ * The last card of the page arrives: where the browser can tie an animation to the scroll, it grows to its full size
+ * as it comes into the window. (The lead project's screenshot is the other thing that moves with the scroll: see
+ * .lead-shot. The walls of pictures do not: a grid that is out of line whenever the scroll stops looks like a mistake.)
+ */
+@keyframes contact-arrive {
+  from { scale: 0.92; }
+  to { scale: 1; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase #contact {
+      animation: contact-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
 /* ───────── moving between the portfolio, the list of samples and a sample ───────── */
 
 /* A press during the move goes to the page itself, not to the picture of it. */
@@ -1747,8 +2197,19 @@ html:has(.showcase :modal) { overflow: hidden; }
   html:has(.showcase) { scroll-behavior: auto; }
   .ticker-track { width: auto; flex-wrap: wrap; row-gap: 6px; padding-inline: 20px; }
   .ticker-track [aria-hidden="true"] { display: none; }
+  /* The claims change only when asked, and then one is simply in the other's place. */
+  .deck-step i::after { animation: none !important; }
+  .roll-track { transition: none; }
+  .deck-stack { transform: none; transition: none; }
+  .deck-card { transition: opacity 0.2s ease; }
+  .deck-card[data-left] { animation: none; }
+  .deck-caption { animation: none; }
+  .deck-agents > span { animation: none; }
   .lead-shot { transform: none; transition: none; }
   .work-card, .film { transition: none; }
+  .more-shot, .more-shot img { transition: none; }
+  a.more-tile:hover .more-shot, a.more-tile:hover .more-shot img, a.more-tile:active .more-shot { transform: none; }
+  .demo-poster { animation: none; }
   .site-shot, .site-shot img, .site-shot video { transition: none; }
   .contact-note, .contact-note[data-open] { transform: translate(-50%, 0); transition: opacity 0.2s ease, visibility 0s; }
   .wa-btn:active, .wa-dark:active, .press:active, .bar-cta:active, .bar-menu:active, .menu-mail:active { transform: none; }
