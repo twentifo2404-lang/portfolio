@@ -201,6 +201,36 @@ export const ledger = [
   { job: "Kitchen", place: "Seksyen 17", size: "100 sq ft", planned: 8, late: 0, band: "RM 36,000 to 40,000" },
 ];
 
+/* ───────── how a job runs ───────── */
+
+/**
+ * The three rules, each with a photograph of the one person who keeps them, taken in the same room from the same place:
+ * at the survey, with the job half built, and on the afternoon before handover.
+ */
+export const rules = [
+  {
+    id: "price",
+    name: "One price",
+    text: "A fixed quote after one site visit, itemised trade by trade. If we missed something on the survey, that is our cost and not yours.",
+    photo: "farid-survey",
+    alt: "Farid at the first site visit, writing on a clipboard in the old kitchen: cream wall tiles with a brown border, brown laminate cabinets, and a tape measure pulled out along the worktop",
+  },
+  {
+    id: "person",
+    name: "One person",
+    text: "Farid runs your job from survey to handover. He is on site every morning, and he is the only one you ever need to message.",
+    photo: "supervisor",
+    alt: "Farid, the site supervisor, in a navy polo shirt with a closed tablet at his side, standing in the same kitchen half built, its plywood cabinets not yet fitted with doors",
+  },
+  {
+    id: "photograph",
+    name: "One photograph a day",
+    text: "Every working day by 6 pm you are sent a photograph and two lines: what was done, and what comes next.",
+    photo: "farid-photo",
+    alt: "Farid in the same kitchen finished, holding up his phone to photograph it: oak cabinet doors, a white worktop and a black tap under the window",
+  },
+];
+
 /* ───────── the site diary of the kitchen job ───────── */
 
 /**

@@ -1105,19 +1105,63 @@ html:has(.siap) {
   .sp-how {
     background: var(--sheet);
   }
+  /* Three photographs of the one man in the one room, lying on one another. The one on top goes with the rule in front. */
   .sp-farid {
+    position: relative;
+    z-index: 3;
+  }
+  .sp-farid-stage {
+    position: relative;
+    display: grid;
+    grid-template: 100% / 100%;
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+    background: #dcd9d2;
+  }
+  .sp-farid-shot {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+
     img {
+      display: block;
       width: 100%;
-      height: auto;
-    }
-    figcaption {
-      padding: 10px var(--pad) 0;
-      color: var(--soft);
-      font-size: 14.5px;
-      line-height: 1.4;
+      height: 100%;
+      object-fit: cover;
     }
   }
-  /* Three rules, each a row under a line: the name of the rule in ink, what it means in grey. */
+  /* The edge of a photograph while it is drawn across the one before it. */
+  .sp-farid-cut {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -1px;
+      width: 2px;
+      background: var(--blue);
+    }
+  }
+  /* On a phone the photograph stays at the top of the screen while the three rules pass under it, and changes as each is read. */
+  @media (scripting: enabled) and (max-width: 559.98px) and (min-height: 480px) {
+    .sp-farid {
+      position: sticky;
+      top: 0;
+    }
+  }
+  .sp-farid-says {
+    padding: 10px var(--pad) 0;
+    color: var(--soft);
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  /* Three rules, each a row under a line: the name of the rule, and what it means in grey. */
   .sp-rules {
     padding: 34px var(--pad) 0;
 
@@ -1125,6 +1169,7 @@ html:has(.siap) {
       margin-top: 26px;
     }
     li {
+      position: relative;
       padding: 15px 0 17px;
       border-top: 1px solid var(--line);
     }
@@ -1133,6 +1178,21 @@ html:has(.siap) {
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -0.02em;
+    }
+    button {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
     }
     p {
       max-width: 34em;
@@ -1143,10 +1203,65 @@ html:has(.siap) {
       text-wrap: pretty;
     }
   }
+  /* The rule in front is in ink, under a line drawn in blue as today's is on the chart. The other two stand back. */
+  @media (scripting: enabled) {
+    .sp-rules {
+      h3,
+      p {
+        transition: color 0.35s ease;
+      }
+      li:not([data-on]) h3 {
+        color: var(--soft);
+      }
+      li[data-on] p {
+        color: var(--ink);
+      }
+      li::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        right: 0;
+        left: 0;
+        height: 2px;
+        background: var(--blue);
+        opacity: 0;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: opacity 0.25s ease, transform 0s 0.25s;
+      }
+      li[data-on]::before {
+        opacity: 1;
+        transform: scaleX(1);
+        transition: transform 0.55s var(--sx-out);
+      }
+    }
+  }
+  @media (scripting: enabled) and (hover: hover) and (pointer: fine) {
+    .sp-rules li:not([data-on]):hover h3 {
+      color: var(--ink);
+    }
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* The photograph opens from the left as it comes into view, as the diary's do. */
+    .sp-farid-stage {
+      clip-path: inset(0);
+      transition: clip-path 0.9s var(--sx-in-out);
+    }
+    .sp-farid:not([data-in]) .sp-farid-stage {
+      clip-path: inset(0 99.6% 0 0);
+    }
+  }
+
   .sp-log {
     padding: 34px var(--pad) clamp(56px, 8vw, 112px);
+  }
+  .sp-log-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
 
-    > h3 {
+    h3 {
       max-width: 26em;
       font-size: 17px;
       font-weight: 700;
@@ -1155,14 +1270,80 @@ html:has(.siap) {
       text-wrap: balance;
     }
   }
+  /* Runs the eight weeks through the six photographs, and stops them. */
+  .sp-run {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--sx-out);
 
-  /* The eight weeks to scale, with a mark for each working day: a photograph went out on every one. The dark marks are the six shown. */
+    &:active {
+      transform: scale(0.94);
+      transition-duration: 0.2s, 0.2s, 0.2s, 0.08s;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+    &[data-on] {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+    svg {
+      grid-area: 1 / 1;
+      width: 15px;
+      height: 15px;
+      overflow: visible;
+      fill: currentColor;
+    }
+    path {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      transition: opacity 0.16s ease, transform 0.22s var(--sx-out);
+    }
+    &:not([data-on]) .sp-run-wait,
+    &[data-on] .sp-run-go {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sp-run:not([data-on]):hover {
+      border-color: var(--ink);
+    }
+    .sp-run[data-on]:hover {
+      border-color: var(--blue-deep);
+      background: var(--blue-deep);
+    }
+  }
+  @media (scripting: none) {
+    .sp-run {
+      display: none;
+    }
+  }
+
+  /*
+   * The eight weeks to scale, with a mark for each working day: a photograph went out on every one. The dark marks are the
+   * six shown, and those behind the flag had been sent by its day. Pointing along the row opens the nearest of the six.
+   */
   .sp-days {
+    /* Where the flag stands: on the day of the open photograph, or between two days while a finger moves the row. */
+    --d: var(--live, var(--day));
     position: relative;
     margin-top: 16px;
-    padding-top: 26px;
+    padding: 26px 0 8px;
     /* The flag's line is carried along the row by a box as wide as the row, which would otherwise reach past the page's edge. */
     overflow-x: clip;
+    cursor: pointer;
   }
   .sp-days-row {
     display: grid;
@@ -1172,7 +1353,10 @@ html:has(.siap) {
       grid-row: 1;
       height: 9px;
       background: rgb(35 38 43 / 0.13);
-      transition: background-color 0.25s ease;
+      transition: background-color 0.22s ease;
+    }
+    span[data-sent] {
+      background: rgb(35 38 43 / 0.36);
     }
     span[data-shown] {
       background: var(--ink);
@@ -1181,12 +1365,40 @@ html:has(.siap) {
       background: var(--blue);
     }
   }
+  /* Under a mouse the marks stand up a little: the row can be pointed along. */
+  @media (hover: hover) and (pointer: fine) {
+    .sp-days-row span {
+      transform-origin: 50% 100%;
+      transition: background-color 0.22s ease, transform 0.25s var(--sx-out);
+    }
+    .sp-days:hover .sp-days-row span {
+      transform: scaleY(1.34);
+    }
+  }
+  /* Without scripts nothing can be chosen, so there is no flag and nothing behind it. */
+  @media (scripting: none) {
+    .sp-days {
+      cursor: auto;
+    }
+    .sp-days-now {
+      display: none;
+    }
+    .sp-days-row span:is([data-sent], [data-on]):not([data-shown]) {
+      background: rgb(35 38 43 / 0.13);
+    }
+    .sp-days-row span[data-on][data-shown] {
+      background: var(--ink);
+    }
+    .sp-days:hover .sp-days-row span {
+      transform: none;
+    }
+  }
   /* The flag on the day of the open photograph, as on the chart at the top of the page. */
   .sp-days-now {
     position: absolute;
-    inset: 0;
-    transform: translateX(calc((var(--day) - 0.5) / var(--days) * 100%));
-    transition: transform 0.5s var(--sx-out);
+    inset: 0 0 8px;
+    transform: translateX(calc((var(--d) - 0.5) / var(--days) * 100%));
+    transition: transform var(--go, 0.5s) var(--sx-out);
     pointer-events: none;
 
     &::before {
@@ -1203,6 +1415,8 @@ html:has(.siap) {
     position: absolute;
     top: 0;
     left: 0;
+    display: flex;
+    gap: 0.5ch;
     padding: 4px 6px;
     background: var(--blue);
     color: white;
@@ -1210,8 +1424,15 @@ html:has(.siap) {
     letter-spacing: -0.02em;
     white-space: nowrap;
     /* It hangs to the right of its line early in the job and to the left of it late on, so it never leaves the row. */
-    transform: translateX(calc((var(--day) - 0.5) / var(--days) * -100%));
-    transition: transform 0.5s var(--sx-out);
+    transform: translateX(calc((var(--d) - 0.5) / var(--days) * -100%));
+    transition: transform var(--go, 0.5s) var(--sx-out);
+  }
+  /* While the weeks run the flag keeps a steadier pace, and while a finger moves the row it keeps to the finger. */
+  .sp-days[data-run] :is(.sp-days-now, .sp-days-tag) {
+    transition-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  .sp-days[data-live] :is(.sp-days-now, .sp-days-tag) {
+    transition: none;
   }
 
   /* The six photographs. On a phone they are a row to swipe through, each with what was written under it. */
@@ -1220,7 +1441,7 @@ html:has(.siap) {
     display: flex;
     gap: var(--gap);
     /* Room above and below for the ring round a photograph that has the keyboard. */
-    margin: 6px calc(-1 * var(--pad)) 0;
+    margin: -2px calc(-1 * var(--pad)) 0;
     padding: 6px var(--pad);
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -1436,26 +1657,31 @@ html:has(.siap) {
     .sp-jobs-frame {
       height: 340px;
     }
-    /* The portrait stands beside the rules, about as tall as the three of them. */
+    /* The photograph stands beside the rules, about as tall as the three of them, with its caption under it. */
     .sp-how {
-      display: grid;
-      grid-template-columns: clamp(220px, 44%, 400px) minmax(0, 1fr);
-      column-gap: clamp(24px, 4.6vw, 48px);
       padding: clamp(48px, 9vw, 80px) var(--pad) 0;
     }
+    .sp-who {
+      display: grid;
+      grid-template: "shot rules" auto "says rules" 1fr / clamp(220px, 44%, 400px) minmax(0, 1fr);
+      column-gap: clamp(24px, 4.6vw, 48px);
+    }
     .sp-farid {
-      align-self: start;
-
-      img {
-        aspect-ratio: 2 / 3;
-        object-fit: cover;
-        object-position: 72% 50%;
-      }
-      figcaption {
-        padding-inline: 0;
-      }
+      grid-area: shot;
+    }
+    /* The same part of the room in all three, wide enough for him at the clipboard, standing, and with his phone held out. */
+    .sp-farid-stage {
+      aspect-ratio: 2 / 3;
+    }
+    .sp-farid-shot img {
+      object-position: 67% 50%;
+    }
+    .sp-farid-says {
+      grid-area: says;
+      padding-inline: 0;
     }
     .sp-rules {
+      grid-area: rules;
       align-self: center;
       padding: 0;
 
@@ -1467,8 +1693,11 @@ html:has(.siap) {
       }
     }
     .sp-log {
-      grid-column: 1 / -1;
       padding-inline: 0;
+    }
+    .sp-run {
+      width: 40px;
+      height: 40px;
     }
     .sp-days-row {
       column-gap: 2px;
@@ -1478,7 +1707,7 @@ html:has(.siap) {
       --gap: 5px;
       container-type: inline-size;
       position: relative;
-      margin: 10px 0 0;
+      margin: 2px 0 0;
       /* Under the strip: the date and the two lines of the open photograph. */
       padding: 0 0 92px;
       overflow: visible;
@@ -1495,6 +1724,10 @@ html:has(.siap) {
       }
       li[data-on] {
         flex: 0 0 var(--ow);
+      }
+      /* While the weeks run, each opens a little more slowly than it does for a hand. */
+      &[data-run] li {
+        transition-duration: 0.75s;
       }
       button {
         height: var(--h);
@@ -1526,12 +1759,6 @@ html:has(.siap) {
     }
     /* Without scripts nothing can be opened, so all six are laid out whole, three to a row, with their words. */
     @media (scripting: none) {
-      .sp-days-now {
-        display: none;
-      }
-      .sp-days-row span[data-on] {
-        background: var(--ink);
-      }
       .sp-diary {
         flex-wrap: wrap;
         gap: 28px 12px;
@@ -1895,25 +2122,23 @@ html:has(.siap) {
       }
     }
 
-    /* The whole photograph again, the height of the window, with the rules beside it. */
+    /* The whole photograph again, most of the height of the window, with the rules beside it. */
     .sp-how {
-      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
-      column-gap: 0;
       padding: 0;
     }
-    .sp-farid {
-      align-self: stretch;
-
-      img {
-        height: 100%;
-        min-height: 560px;
-        max-height: max(560px, 86svh);
-        aspect-ratio: auto;
-        object-position: 58% 40%;
-      }
-      figcaption {
-        padding-inline: var(--pad);
-      }
+    .sp-who {
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      column-gap: 0;
+    }
+    .sp-farid-stage {
+      height: clamp(560px, 74svh, 760px);
+      aspect-ratio: auto;
+    }
+    .sp-farid-shot img {
+      object-position: 58% 40%;
+    }
+    .sp-farid-says {
+      padding-inline: var(--pad);
     }
     .sp-rules {
       padding: 48px var(--pad) 48px clamp(36px, 4.4vw, 84px);
@@ -1962,7 +2187,12 @@ html:has(.siap) {
   @media (prefers-reduced-motion: reduce) {
     .sp-diary li,
     .sp-days-now,
-    .sp-days-tag {
+    .sp-days-tag,
+    .sp-days-row span,
+    .sp-rules li::before,
+    .sp-rules li[data-on]::before,
+    .sp-run,
+    .sp-run path {
       transition: none;
     }
     .sp-layer,
