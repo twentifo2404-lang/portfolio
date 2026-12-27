@@ -328,6 +328,7 @@ export const allProjects: Project[] = [
     stack: ["Python", "Claude Code", "Claude in Chrome"],
     category: "AI",
     url: "https://twentifo2404-lang.github.io/jobsearch-kit/",
+    cover: { src: "/apps/shots/jobsearch-kit-home.webp", alt: "Job Search Kit home page: Let Claude apply for jobs for you, with a setup video and an example log" },
     embeddable: true,
     repo: "https://github.com/twentifo2404-lang/jobsearch-kit",
     colors: ["#fda4af", "#be123c"],
@@ -435,6 +436,7 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Sanity", "Tailwind", "Motion"],
     category: "Product",
     url: "https://doktorpedia.vercel.app",
+    cover: { src: "/apps/shots/doktorpedia-home.webp", alt: "Doktorpedia home page in Malay, with a search box for illnesses and symptoms" },
     embeddable: true,
     colors: ["#a7f3d0", "#4d7c5f"],
     icon: "stethoscope",
@@ -452,6 +454,7 @@ export const allProjects: Project[] = [
     stack: ["Next.js", "Supabase", "PWA", "shadcn/ui"],
     category: "Product",
     url: "https://super-gig-ten.vercel.app",
+    cover: { src: "/apps/shots/super-gig-home.webp", alt: "Super Gig sign-up page in Malay" },
     embeddable: true,
     colors: ["#ddd6fe", "#7c3aed"],
     icon: "users",
@@ -631,11 +634,33 @@ export const allProjects: Project[] = [
 /** The projects the site shows. */
 export const projects = allProjects.filter((p) => !p.hidden);
 
+/** One thing the home page's headline claims, and the card beside it that proves it. */
+export type Claim = {
+  /** The headline's last line while this claim is up. Keep it no longer than the longest one here, or the headline's size on a phone has to change with it (see .hero-h1). */
+  ending: string;
+  /** What the card shows: your portrait, a project (its screenshot, or its agent team), a sample website's reel, or three film previews side by side. */
+  proof: { photo: true } | { project: string } | { site: string } | { films: [string, string, string] };
+  /** The two lines under the card: what it is, and one fact about it. */
+  name: string;
+  fact: string;
+  /** Where on the page the card leads. */
+  href: string;
+  /** The colour of the light under the card. */
+  glow: string;
+};
+
 /** The home page: what it opens with, which projects it leads with, and what you offer. */
 export const showcase = {
-  /** The headline is headlineStart followed by each of these in turn. The first is what shows without animation. */
+  /** The headline is headlineStart followed by each claim's ending in turn. The first claim is what shows before anything moves. */
   headlineStart: "I design, build and ship",
-  headlineEndings: ["products on my own.", "gold apps on Solana.", "AI agent teams.", "apps for Malaysians."],
+  claims: [
+    { ending: "products on my own.", proof: { photo: true }, name: profile.name, fact: "17 products built", href: "#work", glow: "#3d5bff" },
+    { ending: "gold apps on Solana.", proof: { project: "zahab" }, name: "Zahab", fact: "RM15,000 swapped so far", href: "#work-zahab", glow: "#d9a21b" },
+    { ending: "AI agent teams.", proof: { project: "openclaw-agents" }, name: "OpenClaw Agents", fact: "Eight agents, one approval tap", href: "#work-openclaw-agents", glow: "#8b5cf6" },
+    { ending: "apps for Malaysians.", proof: { project: "fyp-format-fixer" }, name: "I Love Assignment", fact: "Fixes a report's formatting", href: "#work-fyp-format-fixer", glow: "#3b82f6" },
+    { ending: "business websites.", proof: { site: "detailing" }, name: "Sample websites", fact: "Nine to open and play with", href: "#websites", glow: "#9db4ff" },
+    { ending: "films made with AI.", proof: { films: ["driver", "loan", "duit-dapur"] }, name: "AI films", fact: "Over 300,000 views", href: "#films", glow: "#ffc53d" },
+  ] satisfies Claim[] as Claim[],
   intro:
     "Mechanical engineer turned full-stack builder in Malaysia. I make Solana DeFi products, AI agent systems and apps for Malaysians, from the first sketch to the live launch.",
   /** Shown with their logos under the opening buttons. */

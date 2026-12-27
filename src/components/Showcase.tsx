@@ -10,10 +10,15 @@ import {
   showcase,
   socials,
   whatsappLink,
+  type Claim,
   type Project,
   type TimelineItem,
 } from "@/content/portfolio";
 import { EmailLink, WhatsAppLink } from "@/components/Contact";
+import { ClaimsStage, Deck, Roll, type Card } from "@/components/home/Claims";
+import { CountUp } from "@/components/home/CountUp";
+import { TopNav } from "@/components/home/TopNav";
+import { reelFile, wideShot } from "@/components/websites/reel";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SocialIcon } from "@/components/SocialIcon";
 import { Films } from "@/components/Films";
@@ -39,7 +44,7 @@ export function Showcase() {
   const contactLinks = socials.filter((s) => s.label !== "Email" && s.label !== "WhatsApp");
   const hello = "Hi, I saw your portfolio.";
   const hasWhatsApp = whatsappLink(hello) !== null;
-  const [firstEnding, ...otherEndings] = showcase.headlineEndings;
+  const proofCards: Card[] = showcase.claims.map((claim, i) => ({ href: claim.href, name: claim.name, fact: claim.fact, glow: claim.glow, media: <Proof claim={claim} first={i === 0} /> }));
   // The same sections in the row of links on a wide window and in the menu on a narrow one.
   const sections = [
     { href: "#work", label: "Work" },
@@ -57,75 +62,48 @@ export function Showcase() {
 
       {/* A narrow window gets the bar and its menu; a wide one gets the row of links below. Only one of the two is ever shown. */}
       <SiteBar name={profile.name} sections={sections} hello={hello} />
+      <TopNav name={profile.name} sections={sections} />
 
       <Spotlight>
-        <div className="mx-auto max-w-[1240px] px-5 pt-[60px] sm:px-8 min-[960px]:pt-5">
-          <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[17px] font-semibold max-[960px]:hidden">
-            <span className="font-display text-[22px] font-extrabold">{profile.name}</span>
-            <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-7 gap-y-1">
-              {sections.map((section) => (
-                <a key={section.href} className="py-3 hover:text-[#ffc53d]" href={section.href}>
-                  {section.label}
-                </a>
-              ))}
-              <a className="rounded-full bg-white px-5 py-3 text-[#080b16] hover:bg-[#ffc53d]" href="#contact">
-                Get in touch
-              </a>
-            </nav>
-          </header>
+        {/* Both bars lie over the top of this section, so the glow runs under them. The padding is their height. */}
+        <div className="mx-auto max-w-[1240px] px-5 pt-[60px] sm:px-8 min-[960px]:pt-[72px]">
+          {/* The headline's last line and the deck of cards move together: each claim comes up with its proof. */}
+          <ClaimsStage count={showcase.claims.length}>
+            <section className="hero pb-12 pt-8 sm:pb-14 sm:pt-12 min-[960px]:pt-20">
+              <h1 className="hero-h1 font-display font-extrabold leading-[0.98] tracking-[-0.035em]">
+                {/* Where the opening words need two lines, the lines come out even instead of leaving one word behind. */}
+                <span className="hero-lead block text-balance">{showcase.headlineStart}</span>
+                <span className="sr-only"> {showcase.claims[0].ending}</span>
+                <Roll endings={showcase.claims.map((claim) => claim.ending)} />
+              </h1>
 
-          <section className="pb-12 pt-8 sm:pb-14 sm:pt-12 min-[960px]:pt-20">
-            <h1 className="hero-h1 font-display font-extrabold leading-[0.98] tracking-[-0.035em]">
-              {/* Where the opening words need two lines, the lines come out even instead of leaving one word behind. */}
-              <span className="block text-balance">{showcase.headlineStart}</span>
-              <span className="sr-only"> {firstEnding}</span>
-              <span aria-hidden="true" className="roll text-[#ffc53d]">
-                <span className="roll-track">
-                  {[firstEnding, ...otherEndings, firstEnding].map((ending, i) => (
-                    <span key={i}>{ending}</span>
-                  ))}
-                </span>
-              </span>
-            </h1>
-
-            {/* Stacked on a phone. From a tablet up the portrait stands beside the words, never alone under them. */}
-            <div className={`mt-7 flex flex-wrap items-end justify-between gap-x-14 gap-y-10 sm:mt-10${profile.photo ? " md:grid md:grid-cols-[minmax(0,1fr)_240px]" : ""}`}>
-              <div className="min-w-0 flex-[999_1_480px]">
-                <p className="max-w-[600px] text-[clamp(19px,1.9vw,23px)] leading-normal text-[#dfe3f5]">{showcase.intro}</p>
-                {/* On a phone the two buttons share the row evenly; with more room each is as wide as its words. */}
-                <div className="mt-8 grid grid-cols-2 gap-3 text-center text-lg font-semibold whitespace-nowrap min-[480px]:flex min-[480px]:flex-wrap min-[480px]:gap-3.5">
-                  <a className="press rounded-full bg-[#3d5bff] px-3 py-4 text-white hover:bg-[#5a74ff] min-[480px]:px-7" href="#work">
-                    See my work
-                  </a>
-                  <EmailLink className="press rounded-full px-3 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16] min-[480px]:px-7">Email me</EmailLink>
+              {/* On a narrow screen the deck comes straight under the headline it proves. On a wide one it stands beside the words. */}
+              <div className="hero-cols mt-7 sm:mt-10">
+                <div className="hero-words min-w-0">
+                  <p className="max-w-[600px] text-[clamp(19px,1.9vw,23px)] leading-normal text-[#dfe3f5]">{showcase.intro}</p>
+                  {/* On a phone the two buttons share the row evenly; with more room each is as wide as its words. */}
+                  <div className="mt-8 grid grid-cols-2 gap-3 text-center text-lg font-semibold whitespace-nowrap min-[480px]:flex min-[480px]:flex-wrap min-[480px]:gap-3.5">
+                    <a className="press rounded-full bg-[#3d5bff] px-3 py-4 text-white hover:bg-[#5a74ff] min-[480px]:px-7" href="#work">
+                      See my work
+                    </a>
+                    <EmailLink className="press rounded-full px-3 py-4 shadow-[inset_0_0_0_2px_white] hover:bg-white hover:text-[#080b16] min-[480px]:px-7">Email me</EmailLink>
+                  </div>
+                  <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 text-[17px] leading-tight">
+                    {showcase.credentials.map((c) => (
+                      <li key={c.org} className="flex items-center gap-3">
+                        <Logo src={c.logo} className="size-10" />
+                        <span>
+                          <strong className="block font-semibold">{c.org}</strong>
+                          <span className="text-[#c9cfe6]">{c.role}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-9 flex flex-wrap gap-x-9 gap-y-4 text-[17px] leading-tight">
-                  {showcase.credentials.map((c) => (
-                    <li key={c.org} className="flex items-center gap-3">
-                      <Logo src={c.logo} className="size-10" />
-                      <span>
-                        <strong className="block font-semibold">{c.org}</strong>
-                        <span className="text-[#c9cfe6]">{c.role}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <Deck cards={proofCards} />
               </div>
-              {profile.photo && (
-                // On a phone the portrait runs the width of the column, like every card under it.
-                <div className="mx-auto w-full flex-[1_1_240px] min-[480px]:max-w-[300px] md:mr-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={profile.photo}
-                    alt={profile.name}
-                    width={640}
-                    height={640}
-                    className="aspect-square w-full rounded-3xl object-cover shadow-[0_30px_80px_rgb(61_91_255/0.45)] min-[480px]:aspect-[4/5]"
-                  />
-                </div>
-              )}
-            </div>
-          </section>
+            </section>
+          </ClaimsStage>
         </div>
 
         <div className="ticker border-y border-white/15 py-4">
@@ -152,7 +130,7 @@ export function Showcase() {
             </h2>
 
             {lead && (
-              <article className="lead mt-7 flex flex-wrap items-center gap-x-12 gap-y-7 rounded-[28px] bg-[#2340e8] p-5 sm:gap-y-9 sm:p-10">
+              <article id={`work-${lead.slug}`} className="lead mt-7 flex flex-wrap items-center gap-x-12 gap-y-7 rounded-[28px] bg-[#2340e8] p-5 sm:gap-y-9 sm:p-10">
                 <div className="min-w-0 flex-[999_1_420px]">
                   <p className="text-[17px] font-semibold">
                     {lead.category}, {lead.year}. {lead.role}
@@ -170,7 +148,9 @@ export function Showcase() {
                       {lead.facts.map((fact) => (
                         <div key={fact.label} className="flex flex-col-reverse justify-end border-t-2 border-white py-3">
                           <dt>{fact.label}</dt>
-                          <dd className="text-2xl font-bold whitespace-nowrap text-[#ffc53d]">{fact.value}</dd>
+                          <dd className="text-2xl font-bold whitespace-nowrap text-[#ffc53d]">
+                            <CountUp value={fact.value} />
+                          </dd>
                         </div>
                       ))}
                     </dl>
@@ -186,7 +166,7 @@ export function Showcase() {
 
             <div className="mt-7 grid gap-7 md:grid-cols-2">
               {cards.map((p) => (
-                <article key={p.slug} className="work-card flex flex-col gap-3.5 rounded-3xl p-5 sm:p-6">
+                <article key={p.slug} id={`work-${p.slug}`} className="work-card flex flex-col gap-3.5 rounded-3xl p-5 sm:p-6">
                   {p.screenshots && p.screenshots.length > 1 ? (
                     <ScreenshotGallery name={p.name} shots={p.screenshots} />
                   ) : (
@@ -208,21 +188,30 @@ export function Showcase() {
             {more.length > 0 && (
               <>
                 <h3 className="font-display mt-12 text-[30px] font-bold">More I have built</h3>
-                <ul className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-x-8 text-[17px] leading-snug text-[#dfe3f5]">
-                  {more.map((p) => (
-                    <li key={p.slug} className="border-t-2 border-white/30 pb-5 pt-3.5">
-                      <strong className="block text-xl text-white">
+                {/* Each with its first screen, or its logo where the app is not online. Two across on a narrow screen, so none is left alone in its row. */}
+                <ul className="more-wall mt-4">
+                  {more.map((p) => {
+                    const tile = (
+                      <>
+                        <span className="more-shot">
+                          <Cover project={p} />
+                        </span>
+                        <strong className="more-name font-display">{p.name}</strong>
+                        <span className="more-line">{p.tagline}</span>
+                      </>
+                    );
+                    return (
+                      <li key={p.slug}>
                         {p.url ? (
-                          <a className="-my-2.5 inline-block py-2.5 underline-offset-4 hover:text-[#ffc53d] hover:underline" href={p.url}>
-                            {p.name}
+                          <a className="more-tile" href={p.url}>
+                            {tile}
                           </a>
                         ) : (
-                          p.name
+                          <div className="more-tile">{tile}</div>
                         )}
-                      </strong>
-                      {p.tagline}
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               </>
             )}
@@ -338,6 +327,47 @@ export function Showcase() {
         </footer>
       </div>
     </div>
+  );
+}
+
+/**
+ * What a card of the opening deck shows. Its link names it, so none of this is read out. A film waits with its address
+ * in data-src, and shows its still until the deck starts it (see Deck in home/Claims.tsx).
+ */
+function Proof({ claim, first }: { claim: Claim; first: boolean }) {
+  const { proof } = claim;
+  if ("photo" in proof) {
+    // The portrait on its own, filling the card.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={profile.photo} alt="" width={640} height={640} fetchPriority={first ? "high" : undefined} draggable={false} className="deck-photo" />;
+  }
+  if ("project" in proof) {
+    const project = projects.find((p) => p.slug === proof.project);
+    if (project?.cover) {
+      // eslint-disable-next-line @next/next/no-img-element
+      return <img src={project.cover.src} alt="" width={1280} height={800} decoding="async" draggable={false} className="deck-screen" />;
+    }
+    const agents = project?.pipeline?.stages.flatMap((stage) => stage.agents ?? []) ?? [];
+    return (
+      <span className="deck-agents" aria-hidden="true">
+        {agents.map((agent, i) => (
+          <span key={agent.name} style={{ background: agent.color, animationDelay: `${i * 0.35}s` }}>
+            <strong>{agent.name}</strong>
+            {agent.role.replace(/^The /, "")}
+          </span>
+        ))}
+      </span>
+    );
+  }
+  if ("site" in proof) {
+    return <video poster={wideShot(proof.site)} data-src={reelFile(proof.site, true)} muted loop playsInline preload="none" tabIndex={-1} disablePictureInPicture disableRemotePlayback aria-hidden="true" />;
+  }
+  return (
+    <span className="deck-films" aria-hidden="true">
+      {proof.films.map((name) => (
+        <video key={name} poster={`/films/${name}.webp`} data-src={`/films/${name}.mp4`} muted loop playsInline preload="none" tabIndex={-1} disablePictureInPicture disableRemotePlayback />
+      ))}
+    </span>
   );
 }
 
