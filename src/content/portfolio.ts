@@ -634,6 +634,36 @@ export const allProjects: Project[] = [
 /** The projects the site shows. */
 export const projects = allProjects.filter((p) => !p.hidden);
 
+/**
+ * Something to try in the "Don't take my word for it" window that is not one of the projects above:
+ * a sample, not a product, so it stays out of the work lists and the count of products built.
+ */
+export type Sample = {
+  slug: string;
+  name: string;
+  tagline: string;
+  url: string;
+  cover: { src: string; alt: string };
+  /** One sentence saying what is made up, shown under the tagline. */
+  note: string;
+  /** The words on its button. */
+  cta: string;
+};
+
+/**
+ * The court booking system with a made-up hall, hosted as its own site. It forbids being shown inside
+ * another page, and its bookings live in the visitor's browser, so it opens in its own page.
+ */
+export const courtBookingDemo: Sample = {
+  slug: "court-booking-demo",
+  name: "Court booking demo",
+  tagline: "Book a court, then confirm it as the hall's staff",
+  url: "https://court-booking-demo.noraimanaliff-portfolio.workers.dev",
+  cover: { src: "/apps/shots/court-booking-demo-home.webp", alt: "Court booking demo home page in Malay, under a yellow bar saying the hall and bookings are made up" },
+  note: "A sample: the hall and its bookings are made up, and the AI receipt check is simulated.",
+  cta: "Open the demo",
+};
+
 /** One thing the home page's headline claims, and the card beside it that proves it. */
 export type Claim = {
   /** The headline's last line while this claim is up. Keep it no longer than the longest one here, or the headline's size on a phone has to change with it (see .hero-h1). */
@@ -673,9 +703,10 @@ export const showcase = {
   cards: ["fyp-format-fixer", "jomkahwin", "portfolio-tracker", "openclaw-agents"],
   /**
    * Project slugs for the "Don't take my word for it" window, in tab order. A project marked `embeddable`
-   * runs inside the page; any other shows its screenshot and a button to open it.
+   * runs inside the page; any other shows its screenshot and a button to open it. A sample goes in whole.
    */
-  demos: ["fyp-format-fixer", "jobsearch-kit", "doktorpedia", "super-gig", "zahab"],
+  demos: ["fyp-format-fixer", "zahab", "jobsearch-kit", "doktorpedia", "super-gig", courtBookingDemo] as (string | Sample)[],
+  demosIntro: "These are the real apps, and one sample. Pick one and try it for yourself.",
   capabilities: [
     {
       title: "Ship a whole product",
