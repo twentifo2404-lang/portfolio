@@ -1546,7 +1546,7 @@ html:has(.showcase :modal) { overflow: hidden; }
   82% { scale: 1.08; filter: brightness(1.12); }
 }
 
-/* AI films: a strip that runs wider than the page column. On small screens it swipes. */
+/* AI films. On small screens, a strip wider than the page column that swipes. On wide screens, rows of five in the column. */
 .film-strip {
   display: flex;
   gap: 14px;
@@ -1561,8 +1561,15 @@ html:has(.showcase :modal) { overflow: hidden; }
 .film-strip::-webkit-scrollbar { display: none; }
 .film-strip li { flex: 0 0 min(62vw, 250px); scroll-snap-align: start; }
 @media (min-width: 1080px) {
-  .film-strip { justify-content: center; padding-inline: 32px; overflow: visible; }
-  .film-strip li { flex: 0 1 250px; }
+  .film-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: auto;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
 }
 .film {
   position: relative;
