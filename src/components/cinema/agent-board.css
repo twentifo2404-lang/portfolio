@@ -1,0 +1,49 @@
+/*
+ * The agent team as a picture: eight agents in two rows over the five steps their work goes through. It is drawn, not
+ * photographed, because the team has no screen of its own. Sized by its own width (cqw), so it scales like a picture.
+ */
+.agent-board {
+  container-type: inline-size;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  background: var(--ab-bg, #14101f);
+  color: var(--ab-ink, #f3f0ff);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+.agent-board-in {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 5cqw 5.5cqw 4.4cqw;
+}
+.agent-board-head { font-size: 2.5cqw; font-weight: 600; letter-spacing: -0.01em; opacity: 0.72; }
+.agent-board ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.4cqw 2.4cqw;
+  align-content: center;
+}
+.agent-board li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.6cqw; min-width: 0; }
+.agent-board i {
+  display: grid;
+  place-items: center;
+  width: 7.4cqw;
+  height: 7.4cqw;
+  border-radius: 50%;
+  color: #17131f;
+}
+.agent-board i svg { width: 3.6cqw; height: 3.6cqw; }
+.agent-board b { display: block; font-size: 2.9cqw; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.agent-board small { display: block; font-size: 1.95cqw; line-height: 1.25; opacity: 0.66; }
+.agent-board ol {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding-top: 2.6cqw;
+  border-top: 0.16cqw solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 2.15cqw;
+  font-weight: 600;
+}
+.agent-board ol li { display: flex; gap: 1.6cqw; }
+.agent-board ol li + li::before { content: ""; width: 3cqw; height: 0.16cqw; align-self: center; background: color-mix(in srgb, currentColor 40%, transparent); }
+.agent-board ol li[data-human] { color: var(--ab-human, #ffd76a); }

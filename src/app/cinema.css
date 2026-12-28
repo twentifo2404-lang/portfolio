@@ -1,0 +1,1035 @@
+/*
+ * The home page. A dark room, a ring of screens that the headline and the scroll both turn, and words set like a
+ * film's titles. Everything is under .cn-page, or carries a cn- name.
+ */
+
+/* The site's other pages lock the body for the desktop they draw. This one scrolls the document like any website. */
+html:has(.cn-page) {
+  height: auto;
+  overscroll-behavior: auto;
+  scroll-behavior: smooth;
+}
+html:has(.cn-page) body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.cn-page) { scroll-behavior: auto; }
+}
+
+/* The light under the front screen takes that screen's colour, and changes smoothly from one to the next. */
+@property --cn-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8a6a1c;
+}
+/* Where the ring is turned to, in screens, and how far short of that it still is while it arrives. Not inherited, so only the ring is restyled as they change. */
+@property --cn-pos {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --cn-in {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* The lean of the room towards the mouse. */
+@property --cn-px {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --cn-py {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.cn-page {
+  --cn-bg: #080706;
+  --cn-ink: #f5f1e8;
+  --cn-soft: #bdb6a8;
+  --cn-mute: #8b8578;
+  --cn-line: rgb(245 241 232 / 0.16);
+  --cn-bar: 68px;
+  --cn-pad: clamp(20px, 5vw, 72px);
+  /* A strong ease-out for what arrives, and a longer one for what settles. */
+  --cn-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --cn-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  min-height: 100svh;
+  padding-bottom: 40px;
+  background: var(--cn-bg);
+  color: var(--cn-ink);
+  font: 400 17px/1.5 var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* Kept as weak as a bare tag, so any class of the page's own can size or hide a picture. */
+:where(.cn-page) img,
+:where(.cn-page) video {
+  display: block;
+  max-width: 100%;
+}
+/* Words for screen readers only. */
+.cn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cn-page ::selection { background: var(--cn-ink); color: var(--cn-bg); }
+.cn-page :focus-visible { outline: 2px solid var(--cn-ink); outline-offset: 3px; border-radius: 4px; }
+.cn-page h1,
+.cn-page h2 {
+  font-family: var(--cn-serif), "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* ───────── the bar across the top ───────── */
+
+.cn-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--cn-bar);
+  padding-inline: var(--cn-pad);
+  background: linear-gradient(to bottom, rgb(8 7 6 / 0.96) 45%, rgb(8 7 6 / 0));
+  font-size: 15px;
+  font-weight: 500;
+}
+.cn-name { margin-right: auto; font-family: var(--cn-serif), serif; font-size: 23px; letter-spacing: -0.01em; white-space: nowrap; }
+.cn-top > nav { display: flex; gap: 26px; color: var(--cn-soft); }
+.cn-top > nav a { position: relative; padding-block: 6px; transition: color 0.2s ease; }
+/* The part being read: its link in full ink, with a short line under it. */
+.cn-top > nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--cn-ink);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--cn-out);
+}
+.cn-top > nav a[aria-current] { color: var(--cn-ink); }
+.cn-top > nav a[aria-current]::after { transform: none; }
+.cn-top-cta,
+.cn-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.16s var(--cn-out), background-color 0.15s ease;
+}
+.cn-top-cta { background: var(--cn-ink); color: var(--cn-bg); }
+.cn-menu-btn { display: none; min-height: 44px; box-shadow: inset 0 0 0 1px rgb(245 241 232 / 0.34); cursor: pointer; }
+.cn-top-cta:active,
+.cn-menu-btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .cn-top > nav a:hover { color: var(--cn-ink); }
+  .cn-top-cta:hover { background: #fff; }
+  .cn-menu-btn:hover { background: rgb(245 241 232 / 0.1); }
+}
+@media (width < 1040px) {
+  .cn-top { gap: 10px; }
+  .cn-top > nav { display: none; }
+  .cn-menu-btn { display: inline-flex; }
+  .cn-top-cta { min-height: 44px; }
+}
+@media (width < 480px) {
+  .cn-top { gap: 8px; }
+  .cn-name { font-size: 21px; }
+  .cn-top-cta,
+  .cn-menu-btn { padding-inline: 13px; font-size: 14.5px; }
+}
+@media (width < 356px) {
+  /* The menu holds the ways to get in touch, so the narrowest bar keeps to two things. */
+  .cn-top-cta { display: none; }
+}
+
+/* ───────── buttons and links ───────── */
+
+.cn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--cn-ink);
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.16s var(--cn-out);
+}
+.cn-btn-solid { background: var(--cn-ink); color: var(--cn-bg); }
+.cn-btn:active { transform: scale(0.97); }
+.cn-btn-solid .wa-mark { color: #128c4b; }
+.cn-text-link { border-bottom: 1px solid var(--cn-mute); padding-bottom: 2px; font-weight: 500; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-btn:not(.cn-btn-solid):hover { background: var(--cn-ink); color: var(--cn-bg); }
+  .cn-btn-solid:hover { background: #fff; }
+  .cn-text-link { transition: border-color 0.15s ease; }
+  .cn-text-link:hover { border-color: var(--cn-ink); }
+}
+.cn-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+/* A round button with one mark in it: the arrows either side of a film, and the cross that closes what is open. */
+.cn-round,
+.cn-x {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(20 18 15 / 0.72);
+  box-shadow: inset 0 0 0 1px rgb(245 241 232 / 0.22);
+  color: var(--cn-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.16s var(--cn-out);
+}
+.cn-round:active,
+.cn-x:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .cn-round:hover,
+  .cn-x:hover { background: var(--cn-ink); color: var(--cn-bg); }
+}
+
+/* ───────── the opening: title over the ring, pinned while the ring turns ───────── */
+
+.cn-stage {
+  /* Room under the front screen for its marks, name, line, numbers and buttons. */
+  --cap: 280px;
+  /* The front screen: as wide as the window allows, and no taller than leaves that room under it. */
+  --wide: 46vw;
+  --w: max(180px, min(var(--wide), 760px, (100svh - var(--cn-bar) - var(--cap) - 3svh) * 1.6));
+  --h: calc(var(--w) * 0.625);
+  /* The ring is worked out from that: how far each screen is turned from the next, and the radius that leaves a small gap between neighbours. */
+  --step: calc(360deg / var(--count));
+  --r: calc(var(--w) * 1.07 / (2 * sin(180deg / var(--count))));
+  /* Once the ring is up, the screen and what is said under it sit in the middle of the room between the bar and the foot. */
+  --top: calc(var(--cn-bar) + (100svh - var(--cn-bar) - var(--h) - var(--cap)) / 2);
+  --mid: calc(var(--top) + var(--h) / 2);
+  /* Until then it waits, small, with its top edge just clear of the title's last line; a little lower where the window is tall, but never far from the title. --title-end is measured by Stage. */
+  --small: 0.56;
+  --wait: max(var(--title-end, 60svh) + 2.6svh, min(100svh - var(--small) * var(--h) - 4.5svh, var(--title-end, 60svh) + 8svh));
+  --drop: calc(var(--wait) + var(--small) * var(--h) / 2 - var(--mid));
+  --t: 0;
+
+  position: relative;
+  height: calc(100svh + var(--stops) * 56svh);
+  transition: --cn-glow 0.8s ease;
+}
+/* "See the work" lands here: the scroll position at which the ring has come up. Keep in step with OPEN in Stage.tsx. */
+.cn-reel-mark { position: absolute; top: calc((100% - 100svh) * 0.16 + 3px); }
+.cn-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  /* Up and down is the page's; a finger drawn sideways turns the ring. */
+  touch-action: pan-y;
+}
+
+.cn-title {
+  position: absolute;
+  inset: var(--cn-bar) 0 auto;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  padding: min(4.6svh, 50px) var(--cn-pad) 0;
+  text-align: center;
+  /* Gone by the time the ring has risen a third of the way, so the two never sit over each other for long. */
+  opacity: calc(1 - var(--t) * 2.8);
+  transform: translateY(calc(var(--t) * -12svh));
+}
+.cn-stage[data-deep] .cn-title { visibility: hidden; }
+.cn-h1 {
+  font-size: clamp(2.2rem, min(7.6vw, 11.6svh), 6.75rem);
+  line-height: 0.98;
+}
+.cn-h1 > span { display: block; color: var(--cn-soft); text-wrap: balance; }
+/* The endings share one place, so the title keeps its height while they change. */
+.cn-h1 em { display: grid; justify-items: center; }
+.cn-h1 em span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(9px);
+  transform: translateY(0.2em);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+.cn-h1 em span[data-was] { transform: translateY(-0.2em); }
+.cn-h1 em span[data-on] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: opacity 0.65s ease 0.14s, filter 0.65s ease 0.14s, transform 0.9s var(--cn-expo) 0.14s;
+}
+
+/* One mark for each thing the headline claims. The one that is up fills while it stays. */
+.cn-marks { display: flex; justify-content: center; gap: 5px; margin-top: min(1.4svh, 12px); }
+.cn-marks button,
+.cn-tick {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+.cn-marks button::before,
+.cn-tick::before,
+.cn-marks i {
+  content: "";
+  position: absolute;
+  inset: 14px 0;
+  border-radius: 2px;
+  background: var(--cn-ink);
+}
+.cn-marks button::before,
+.cn-tick::before { opacity: 0.26; transition: opacity 0.25s ease; }
+.cn-marks i { transform: scaleX(0); transform-origin: left; }
+.cn-marks button[aria-pressed="true"] i { transform: none; }
+/* The one that is up is brighter and a little thicker, so it is not told apart by brightness alone. */
+.cn-marks button[aria-pressed="true"]::before,
+.cn-marks button[aria-pressed="true"] i,
+.cn-tick[aria-pressed="true"]::before { inset-block: 13px; }
+.cn-tick[aria-pressed="true"]::before { opacity: 1; }
+.cn-stage[data-auto] .cn-marks button[aria-pressed="true"] i { animation: cn-fill 3.6s linear both; }
+.cn-stage:is([data-hold], [data-moved], [data-away]) .cn-marks i,
+html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-marks button:hover::before,
+  .cn-tick:hover::before { opacity: 0.7; }
+}
+
+.cn-intro {
+  max-width: 50ch;
+  margin-top: min(1.4svh, 12px);
+  color: var(--cn-soft);
+  font-size: clamp(15.5px, 1.25vw, 18px);
+  text-wrap: pretty;
+}
+.cn-title .cn-actions { margin-top: min(2.8svh, 26px); }
+.cn-creds { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: min(2.6svh, 24px); color: var(--cn-soft); font-size: 14.5px; }
+.cn-creds li { display: flex; align-items: center; gap: 9px; }
+.cn-creds img { width: 26px; height: 26px; }
+.cn-creds b { color: var(--cn-ink); font-weight: 600; }
+
+/* The pool of light on the floor, under the front screen. */
+.cn-floor {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--mid) + var(--w) * 0.2);
+  z-index: 0;
+  width: calc(var(--w) * 2.5);
+  height: calc(var(--w) * 0.62);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--cn-glow) 50%, transparent), transparent);
+  filter: blur(28px);
+  opacity: 0.5;
+  transform: translate(-50%, calc((1 - var(--t)) * var(--drop))) scale(calc(var(--small) + (1 - var(--small)) * var(--t)));
+  pointer-events: none;
+}
+
+.cn-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: calc(var(--w) * 3.2);
+  perspective-origin: 50% var(--mid);
+  /* The screens at the sides fall away into the dark. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  pointer-events: none;
+}
+.cn-lift {
+  position: absolute;
+  left: 50%;
+  top: var(--mid);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  --s: calc(var(--small) + (1 - var(--small)) * var(--t));
+  transform: translateY(calc((1 - var(--t)) * var(--drop))) scale3d(var(--s), var(--s), var(--s)) rotateX(var(--cn-py, 0deg)) rotateY(var(--cn-px, 0deg));
+}
+.cn-drum {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateY(calc((var(--cn-pos, 0) + var(--cn-in, 0)) * var(--step) * -1));
+}
+.cn-screen {
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--h) / -2);
+  width: var(--w);
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--w) * 0.016);
+  background: #15130f;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
+  backface-visibility: hidden;
+  /* A glossy floor: each screen is mirrored under itself, fading out, and fainter once words sit over it. Where a browser cannot, the pool of light is enough. */
+  -webkit-box-reflect: below calc(var(--w) * 0.018) linear-gradient(transparent 64%, rgb(0 0 0 / calc(0.26 - var(--t) * 0.18)));
+  transition: box-shadow 0.5s ease;
+}
+.cn-screen:is([data-stop], [data-leads]) { pointer-events: auto; cursor: pointer; }
+.cn-screen[data-open] { cursor: zoom-in; }
+.cn-screen[data-front] { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 0 calc(var(--w) * 0.2) color-mix(in srgb, var(--glow) 42%, transparent); }
+.cn-screen img,
+.cn-screen video,
+.cn-screen > .agent-board {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: top;
+}
+.cn-screen > .agent-board { --ab-bg: #171226; --ab-ink: #f3f0ff; overflow: hidden; }
+/* A film on a screen lies over its still, and shows only once it is really playing. */
+.cn-screen video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease; }
+.cn-screen video[data-on] { opacity: 1; }
+/* Three films side by side on one screen. */
+.cn-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2%; height: 100%; border-radius: inherit; overflow: hidden; background: #000; }
+.cn-trio span { position: relative; min-height: 0; }
+.cn-trio img,
+.cn-trio video { border-radius: 0; object-position: center; }
+/* The further round the ring a screen is, the darker. --away is written by Stage as the ring turns. */
+.cn-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cn-bg);
+  opacity: min(0.72, calc(var(--away, 1) * 0.34));
+  pointer-events: none;
+}
+
+/* One mark for each project, right under the screen, like the chapters along a film's timeline, with a step back and a step on at its ends. */
+.cn-ticks {
+  position: absolute;
+  inset: calc(var(--top) + var(--h) + 6px) 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  opacity: clamp(0, calc((var(--t) - 0.72) * 3.6), 1);
+}
+.cn-step {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--cn-soft);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.16s var(--cn-out);
+}
+.cn-step:active { transform: scale(0.92); }
+.cn-step:disabled { color: rgb(245 241 232 / 0.22); cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-step:not(:disabled):hover { background: rgb(245 241 232 / 0.1); color: var(--cn-ink); }
+}
+
+.cn-caps {
+  position: absolute;
+  inset: calc(var(--top) + var(--h) + 54px) 0 auto;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding-inline: var(--cn-pad);
+  text-align: center;
+  opacity: clamp(0, calc((var(--t) - 0.72) * 3.6), 1);
+}
+.cn-cap {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 9px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+  visibility: hidden;
+}
+.cn-cap[data-on] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity 0.35s ease 0.1s, transform 0.55s var(--cn-out) 0.1s, visibility 0s;
+}
+.cn-cap-name { font-size: clamp(2rem, min(4vw, 6.4svh), 3.5rem); line-height: 1; }
+.cn-cap-line { max-width: 44ch; color: var(--cn-soft); font-size: clamp(15.5px, 1.3vw, 18.5px); text-wrap: balance; }
+.cn-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; margin-top: 2px; }
+.cn-facts dt { font-family: var(--cn-serif), serif; font-size: 25px; line-height: 1.1; }
+.cn-facts dd { color: var(--cn-mute); font-size: 13.5px; }
+.cn-cap-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; margin-top: 7px; }
+.cn-cap-acts .cn-btn { min-height: 44px; padding-inline: 20px; font-size: 15px; }
+.cn-cap-acts .cn-text-link { font-size: 15px; }
+/* While a closer look is open, the words under the ring step aside, so that nothing reads through the dark behind it. */
+.cn-stage:has(.cn-feat[open]) :is(.cn-caps, .cn-ticks) { opacity: 0; pointer-events: none; }
+
+@media (width < 900px) {
+  .cn-stage {
+    --cap: 310px;
+    --wide: 80vw;
+    --small: 0.8;
+    height: calc(100svh + var(--stops) * 48svh);
+  }
+  .cn-title { padding-top: min(3svh, 28px); }
+  .cn-btn { min-height: 48px; padding-inline: 20px; }
+  .cn-facts { gap: 6px 18px; }
+  .cn-facts dt { font-size: 21px; }
+  .cn-facts dd { max-width: 11ch; font-size: 12.5px; line-height: 1.3; }
+  .cn-marks button,
+  .cn-tick { width: 24px; }
+}
+@media (width < 380px) {
+  /* Narrow enough that the two opening buttons would not sit side by side, or the marks and their steps in one row. */
+  .cn-title .cn-btn { padding-inline: 15px; }
+  .cn-tick { width: 18px; }
+}
+/* A short window keeps the name and the buttons, and lets the numbers go to the closer look. */
+@media (height < 620px) {
+  .cn-stage { --cap: 200px; }
+  .cn-cap .cn-facts { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Lights up, once: the ring rolls in and lands on the first project while its screens come on one after another, outwards from that one. */
+  .cn-drum { animation: cn-arrive 2.6s var(--cn-expo) both; }
+  .cn-screen { animation: cn-on 0.75s ease-out both; animation-delay: calc(0.15s + var(--o) * 0.13s); }
+  .cn-floor { animation: cn-dawn 1.8s ease 0.6s both; }
+  .cn-h1 > span,
+  .cn-h1 em,
+  .cn-marks,
+  .cn-intro,
+  .cn-title .cn-actions,
+  .cn-creds { animation: cn-rise 1s var(--cn-expo) both; }
+  .cn-h1 em { animation-delay: 0.07s; }
+  .cn-marks { animation-delay: 0.14s; }
+  .cn-intro { animation-delay: 0.19s; }
+  .cn-title .cn-actions { animation-delay: 0.26s; }
+  .cn-creds { animation-delay: 0.33s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-h1 em span,
+  .cn-h1 em span[data-was],
+  .cn-h1 em span[data-on] { filter: none; transform: none; transition: opacity 0.2s ease; }
+}
+@keyframes cn-arrive {
+  from { --cn-in: -2.6; }
+}
+@keyframes cn-on {
+  0% { opacity: 0; }
+  24% { opacity: 0.9; }
+  36% { opacity: 0.5; }
+  56%, 100% { opacity: 1; }
+}
+@keyframes cn-fill {
+  from { transform: scaleX(0); }
+}
+@keyframes cn-rise {
+  from { opacity: 0; translate: 0 22px; }
+}
+@keyframes cn-dawn {
+  from { opacity: 0; }
+}
+
+/* ───────── sections under the opening ───────── */
+
+.cn-sec {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: clamp(84px, 15svh, 170px) var(--cn-pad) 0;
+  scroll-margin-top: 0;
+}
+.cn-head { display: grid; justify-items: center; gap: 16px; margin-bottom: clamp(32px, 6svh, 64px); text-align: center; }
+.cn-head h2 { max-width: 16ch; font-size: clamp(2.4rem, 5.4vw, 4.9rem); line-height: 1; text-wrap: balance; }
+.cn-head p { max-width: 54ch; color: var(--cn-soft); text-wrap: pretty; }
+.cn-after { display: flex; justify-content: center; margin-top: 36px; }
+
+/* The real apps: one large screen for the chosen one, where it runs if it allows it, and the apps to choose from. */
+.cn-live { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.cn-live-screen {
+  position: relative;
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #15130f;
+  box-shadow: 0 0 0 1px var(--cn-line), 0 50px 140px -40px rgb(0 0 0 / 0.9), 0 0 160px -40px rgb(245 241 232 / 0.14);
+}
+/* The app's own first screen, as it is. */
+.cn-live-screen > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.cn-live-screen > img[data-on] { opacity: 1; }
+.cn-live-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+/* Its name, what it is and the button, across the foot of the screen like a film's titles, on a shade that leaves the picture above it clear. */
+.cn-live-card {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px 28px;
+  padding: clamp(84px, 16%, 150px) clamp(18px, 3.4vw, 40px) clamp(18px, 2.6vw, 30px);
+  background: linear-gradient(to top, rgb(8 7 6 / 0.96), rgb(8 7 6 / 0.88) 46%, rgb(8 7 6 / 0));
+}
+.cn-live-card > p { grid-column: 1; }
+.cn-live-name { font-family: var(--cn-serif), "Times New Roman", serif; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
+.cn-live-line { max-width: 46ch; font-size: clamp(16px, 1.4vw, 19px); text-wrap: pretty; }
+.cn-live-note { max-width: 56ch; color: var(--cn-soft); font-size: 14.5px; line-height: 1.45; text-wrap: pretty; }
+.cn-live-card .cn-btn { grid-column: 2; grid-row: 1 / span 3; align-self: end; white-space: nowrap; }
+.cn-live-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; width: min(100%, 960px); margin-top: 14px; color: var(--cn-mute); font-size: 14.5px; }
+.cn-live-bar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-live-bar > span:last-child { flex: none; display: flex; gap: 22px; color: var(--cn-ink); }
+.cn-live .cn-thumbs { margin-top: 24px; }
+@media (width < 760px) {
+  /* A narrow screen is too short for the words at that shape: taller, with the button under the words, and taller again while an app runs. */
+  .cn-live-screen { aspect-ratio: auto; height: clamp(340px, 96vw, 440px); }
+  .cn-live[data-running] .cn-live-screen { height: min(72svh, 640px); }
+  .cn-live-card { grid-template-columns: minmax(0, 1fr); padding-top: 96px; }
+  .cn-live-card .cn-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+}
+
+/* The sample websites: one large screen, and the nine to choose from. */
+.cn-select { display: grid; justify-items: center; }
+.cn-big {
+  position: relative;
+  display: block;
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #15130f;
+  box-shadow: 0 0 0 1px var(--cn-line), 0 50px 140px -40px rgb(0 0 0 / 0.9), 0 0 160px -40px rgb(245 241 232 / 0.14);
+}
+.cn-big img,
+.cn-big video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.cn-big img[data-on],
+.cn-big video[data-on] { opacity: 1; }
+.cn-now { display: grid; justify-items: center; gap: 2px; margin-top: 26px; text-align: center; }
+.cn-now-kind { color: var(--cn-mute); font-size: 14.5px; font-weight: 500; }
+.cn-now-name { font-family: var(--cn-serif), serif; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; }
+.cn-now-where { color: var(--cn-soft); }
+.cn-thumbs {
+  --played: 0;
+  display: flex;
+  gap: 10px;
+  width: min(100%, 960px);
+  margin-top: 28px;
+}
+.cn-thumbs li { flex: 1 1 0; min-width: 0; }
+.cn-thumbs button {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  color: var(--cn-mute);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.cn-thumbs img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
+  object-fit: cover;
+  opacity: 0.5;
+  box-shadow: 0 0 0 1px var(--cn-line);
+  transition: opacity 0.25s ease;
+}
+.cn-thumbs span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-thumbs button[aria-pressed="true"] { color: var(--cn-ink); }
+.cn-thumbs button[aria-pressed="true"] img { opacity: 1; box-shadow: 0 0 0 1.5px var(--cn-ink); }
+/* How far through its reel the chosen sample is. */
+.cn-thumbs button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cn-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.cn-thumbs button[aria-pressed="true"]::after { transform: scaleX(var(--played)); }
+@media (hover: hover) and (pointer: fine) {
+  .cn-thumbs button:hover img { opacity: 1; }
+}
+@media (width < 760px) {
+  .cn-thumbs {
+    width: auto;
+    max-width: none;
+    margin-inline: calc(var(--cn-pad) * -1);
+    padding: 2px var(--cn-pad) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--cn-pad);
+    scrollbar-width: none;
+    justify-self: stretch;
+  }
+  .cn-thumbs li { flex: 0 0 104px; scroll-snap-align: center; }
+}
+
+/* The films: one strip that runs off the side of the screen. Pressing one plays it. */
+.cn-strip {
+  display: flex;
+  gap: 16px;
+  margin-inline: calc(var(--cn-pad) * -1);
+  padding: 4px var(--cn-pad) 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--cn-pad);
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--cn-pad), #000 calc(100% - var(--cn-pad)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--cn-pad), #000 calc(100% - var(--cn-pad)), transparent);
+}
+.cn-strip[data-pulled] { cursor: grabbing; scroll-snap-type: none; }
+.cn-strip > li { flex: 0 0 clamp(168px, 17vw, 228px); scroll-snap-align: start; }
+/* Positioned, so that the words kept for screen readers stay inside the strip and do not widen the page. */
+.cn-strip button { position: relative; display: grid; gap: 3px; width: 100%; text-align: left; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.cn-strip[data-pulled] button { cursor: grabbing; }
+.cn-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  margin-bottom: 9px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #15130f;
+  box-shadow: 0 0 0 1px var(--cn-line);
+}
+.cn-frame video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--cn-out); }
+.cn-play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: rgb(8 7 6 / 0.62);
+  box-shadow: inset 0 0 0 1px rgb(245 241 232 / 0.3);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.cn-strip strong { font-family: var(--cn-serif), serif; font-size: 21px; font-weight: 400; line-height: 1.12; text-wrap: balance; }
+.cn-strip button > span:last-child { color: var(--cn-mute); font-size: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-strip button:hover video { transform: scale(1.04); }
+  .cn-strip button:hover .cn-play { background: var(--cn-ink); color: var(--cn-bg); }
+}
+/* Who the films were made for, and where each of them posts. */
+.cn-accounts { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px clamp(32px, 7vw, 96px); margin-top: clamp(26px, 4svh, 44px); }
+.cn-accounts > li { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.cn-accounts p { display: grid; }
+.cn-accounts b { font-family: var(--cn-serif), serif; font-size: 25px; font-weight: 400; line-height: 1.15; }
+.cn-accounts p span { color: var(--cn-mute); font-size: 14.5px; }
+.cn-accounts ul,
+.cn-socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; color: var(--cn-soft); }
+.cn-accounts a,
+.cn-socials a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; transition: color 0.15s ease, background-color 0.15s ease; }
+.cn-accounts svg,
+.cn-socials svg { width: 21px; height: 21px; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-accounts a:hover,
+  .cn-socials a:hover { background: rgb(245 241 232 / 0.1); color: var(--cn-ink); }
+}
+
+/* What I can do, and under it the roles: both set as closing credits, the part on the left and what or who on the right. */
+.cn-offer,
+.cn-roll { display: grid; max-width: 1080px; margin-inline: auto; }
+.cn-offer > div,
+.cn-roll > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px clamp(18px, 3vw, 40px); align-items: baseline; }
+.cn-offer { gap: clamp(22px, 3.6svh, 36px); }
+.cn-offer dt { font-family: var(--cn-serif), serif; font-size: clamp(1.7rem, 3.1vw, 2.6rem); line-height: 1.05; text-align: right; text-wrap: balance; }
+.cn-offer dd { display: grid; gap: 5px; max-width: 42ch; color: var(--cn-soft); text-wrap: pretty; }
+.cn-offer dd span { color: var(--cn-mute); font-size: 14px; }
+
+.cn-figures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  padding-bottom: clamp(48px, 9svh, 96px);
+  border-bottom: 1px solid var(--cn-line);
+  text-align: center;
+}
+.cn-figures li { display: grid; gap: 6px; }
+.cn-figures b { font-family: var(--cn-serif), serif; font-size: clamp(2.6rem, 5.4vw, 4.75rem); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.cn-figures span { color: var(--cn-mute); font-size: 15px; text-wrap: balance; }
+.cn-roll { gap: 22px; padding-top: clamp(48px, 9svh, 96px); }
+.cn-roll dt { color: var(--cn-soft); font-size: clamp(14px, 1.3vw, 17px); text-align: right; text-wrap: balance; }
+.cn-roll dd { display: grid; gap: 1px; }
+.cn-roll dd b { font-family: var(--cn-serif), serif; font-size: clamp(1.45rem, 2.4vw, 2.05rem); font-weight: 400; line-height: 1.1; }
+.cn-roll dd span { color: var(--cn-mute); font-size: 13.5px; }
+@media (width < 760px) {
+  .cn-figures { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
+  /* Too narrow for two columns of sentences: each part over what it covers, in the middle. */
+  .cn-offer > div { grid-template-columns: 1fr; justify-items: center; gap: 8px; text-align: center; }
+  .cn-offer dt { text-align: center; }
+}
+
+/* The last word. */
+.cn-contact { display: grid; justify-items: center; gap: 22px; padding-bottom: 40px; text-align: center; }
+.cn-contact h2 { max-width: 11ch; font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.94; text-wrap: balance; }
+.cn-contact > p { max-width: 44ch; color: var(--cn-soft); text-wrap: pretty; }
+.cn-contact .cn-actions { margin-top: 8px; }
+.cn-socials { margin-top: 10px; }
+@media (width < 480px) {
+  .cn-contact .cn-actions { flex-direction: column; align-self: stretch; }
+}
+/* What else was built and is not on the ring, said once under the roles. */
+.cn-also { max-width: 60ch; margin: clamp(36px, 6svh, 60px) auto 0; color: var(--cn-mute); font-size: 15px; text-align: center; text-wrap: balance; }
+/* The foot of the page: who and where, and the way to the site's other face. */
+.cn-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  max-width: 1320px;
+  margin: clamp(56px, 10svh, 110px) auto 0;
+  padding: 18px var(--cn-pad) 0;
+  border-top: 1px solid var(--cn-line);
+  color: var(--cn-mute);
+  font-size: 15px;
+}
+.cn-foot a { padding-block: 10px; border-bottom: 0; color: var(--cn-soft); font-weight: 500; text-decoration: underline; text-decoration-color: var(--cn-mute); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .cn-foot a { transition: color 0.15s ease; }
+  .cn-foot a:hover { color: var(--cn-ink); }
+}
+
+/* ───────── what opens over the page: a closer look, the screening room, the menu ───────── */
+
+/* While one is open the page behind keeps its place. */
+html:has(.cn-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.cn-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: transparent;
+  color: var(--cn-ink);
+  font: 400 17px/1.5 var(--font-geist-sans), system-ui, sans-serif;
+  /* It arrives at once, because its screen is already on its way; it leaves by fading, faster than it came. Keep in step with FADE in Feature.tsx. */
+  opacity: 0;
+  transition: opacity 0.18s ease-out, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+}
+.cn-dialog[open] { opacity: 1; transition: none; }
+/* The lights go down behind it. */
+.cn-dialog::backdrop {
+  background: rgb(5 4 4 / 0);
+  transition: background-color 0.18s ease-out, overlay 0.18s allow-discrete, display 0.18s allow-discrete;
+}
+.cn-dialog[open]::backdrop { background: rgb(5 4 4 / 0.97); transition-duration: 0.45s; }
+@starting-style {
+  .cn-dialog[open]::backdrop { background: rgb(5 4 4 / 0); }
+}
+.cn-dialog :focus-visible { outline: 2px solid var(--cn-ink); outline-offset: 3px; border-radius: 4px; }
+.cn-dialog h2 { font-family: var(--cn-serif), "Times New Roman", serif; font-weight: 400; letter-spacing: -0.015em; }
+.cn-x { position: fixed; top: 12px; right: max(12px, calc(var(--cn-pad) - 14px)); z-index: 5; }
+
+/* A closer look at one project: its screen, and beside it what it is. */
+.cn-feat-in {
+  --cn-pad: clamp(20px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(290px, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 60px);
+  max-width: 1560px;
+  min-height: 100%;
+  margin-inline: auto;
+  padding: 76px var(--cn-pad) 36px;
+}
+.cn-feat-view { min-width: 0; }
+.cn-feat-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #15130f;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 0 170px -30px color-mix(in srgb, var(--glow) 55%, transparent);
+  view-transition-name: cn-feat-screen;
+}
+.cn-feat-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.cn-feat-screen img[data-on] { opacity: 1; }
+.cn-feat-screen > .agent-board { --ab-bg: #171226; --ab-ink: #f3f0ff; height: 100%; }
+.cn-feat-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.cn-feat-cap { min-height: 1.5em; margin-top: 14px; color: var(--cn-soft); font-size: 15.5px; }
+.cn-feat-thumbs { display: flex; gap: 8px; margin-top: 10px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
+.cn-feat-thumbs li { flex: 0 0 clamp(72px, 9vw, 108px); }
+.cn-feat-thumbs button { display: block; width: 100%; cursor: pointer; }
+.cn-feat-thumbs img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 5px;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.5;
+  box-shadow: 0 0 0 1px var(--cn-line);
+  transition: opacity 0.25s ease;
+}
+.cn-feat-thumbs button[aria-pressed="true"] img { opacity: 1; box-shadow: 0 0 0 1.5px var(--cn-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .cn-feat-thumbs button:hover img { opacity: 1; }
+}
+.cn-feat-live { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: 14px; color: var(--cn-soft); font-size: 15.5px; }
+.cn-feat-live b { color: var(--cn-ink); font-weight: 600; }
+.cn-feat-live > span:last-child { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--cn-ink); }
+
+.cn-feat-body { display: grid; justify-items: start; gap: 14px; min-width: 0; }
+.cn-feat-body h2 { font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: 0.98; }
+.cn-feat-line { max-width: 34ch; color: var(--cn-soft); font-size: clamp(16.5px, 1.4vw, 19px); text-wrap: pretty; }
+.cn-feat-body .cn-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 14px 22px; width: 100%; margin-top: 4px; }
+.cn-feat-body .cn-facts dd { max-width: none; font-size: 13.5px; line-height: 1.35; }
+.cn-feat-credits { display: grid; gap: 9px; width: 100%; margin-top: 4px; padding-top: 18px; border-top: 1px solid var(--cn-line); }
+.cn-feat-credits > div { display: grid; grid-template-columns: 6.2em 1fr; gap: 16px; align-items: baseline; }
+.cn-feat-credits dt { color: var(--cn-mute); font-size: 14px; text-align: right; }
+.cn-feat-credits dd { color: var(--cn-soft); font-size: 15.5px; text-wrap: pretty; }
+.cn-feat-note { color: var(--cn-mute); font-size: 14.5px; }
+.cn-feat-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
+
+/* While the real app runs it has the room to itself: the whole width, and all the height but one line under it. */
+.cn-feat[data-running] .cn-feat-in { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.cn-feat[data-running] .cn-feat-screen { aspect-ratio: auto; height: max(340px, 100dvh - 172px); }
+.cn-feat[data-running] .cn-feat-body { display: none; }
+@media (width < 940px) {
+  .cn-feat-in { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; padding-top: 70px; }
+  .cn-feat-body h2 { font-size: clamp(2.4rem, 9vw, 3.4rem); }
+  .cn-feat-line { max-width: 44ch; }
+}
+
+/* The screening room: one tall screen in the dark, and the films either side of it one press away. */
+.cn-show-in {
+  --cn-pad: clamp(20px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 18px clamp(14px, 3vw, 40px);
+  min-height: 100%;
+  padding: 68px var(--cn-pad) 24px;
+}
+.cn-show-screen {
+  grid-column: 2;
+  position: relative;
+  width: min(100vw - 2 * var(--cn-pad), (100dvh - 214px) * 9 / 16, 486px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 0 180px -40px rgb(245 241 232 / 0.34);
+}
+.cn-show-screen iframe,
+.cn-show-screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+/* The film's first frame lies over its player until the player has arrived, then clears. */
+.cn-show-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity 0.5s ease; }
+.cn-show-still[data-gone] { opacity: 0; }
+.cn-show .cn-round[data-way="back"] { grid-column: 1; grid-row: 1; justify-self: end; }
+.cn-show .cn-round[data-way="on"] { grid-column: 3; grid-row: 1; justify-self: start; }
+.cn-show-name { grid-column: 1 / -1; display: grid; gap: 2px; text-align: center; }
+.cn-show-name strong { font-family: var(--cn-serif), serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+.cn-show-name span { color: var(--cn-mute); font-size: 15px; }
+@media (width < 640px) {
+  /* No room beside the screen: the arrows go under it, either side of the film's name. */
+  .cn-show-in { grid-template-columns: auto 1fr auto; gap: 14px 10px; padding-inline: 16px; }
+  .cn-show-screen { grid-column: 1 / -1; width: min(100vw - 32px, (100dvh - 226px) * 9 / 16); }
+  .cn-show .cn-round[data-way="back"],
+  .cn-show .cn-round[data-way="on"] { grid-row: 2; }
+  .cn-show-name { grid-column: 2; grid-row: 2; }
+}
+
+/* The menu on a narrow screen: the parts of the page, large, like a film's chapter list. */
+/* It takes the whole screen, so nothing of the page shows through behind it. */
+.cn-menu[open]::backdrop { background: rgb(8 7 6 / 0.99); }
+.cn-menu-in {
+  --cn-pad: clamp(20px, 5vw, 72px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(24px, 5svh, 44px);
+  min-height: 100%;
+  padding: 76px var(--cn-pad) 32px;
+  text-align: center;
+}
+.cn-menu nav { display: grid; justify-items: center; }
+.cn-menu nav a {
+  padding: 3px 14px;
+  color: var(--cn-soft);
+  font-family: var(--cn-serif), "Times New Roman", serif;
+  font-size: clamp(2.3rem, min(11.5vw, 7.6svh), 4rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+.cn-menu nav a[aria-current] { color: var(--cn-ink); font-style: italic; }
+.cn-menu-foot { display: grid; gap: 10px; width: min(100%, 320px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The words of a closer look come up after its screen has set off, one after another. */
+  .cn-dialog[open] :is(.cn-feat-body > *, .cn-feat-cap, .cn-feat-thumbs, .cn-show-name, .cn-show .cn-round, .cn-menu nav a, .cn-menu-foot) {
+    animation: cn-rise 0.7s var(--cn-expo) both;
+    animation-delay: calc(0.1s + var(--n, 0) * 0.045s);
+  }
+  .cn-dialog :is(.cn-feat-body, .cn-menu nav) > :nth-child(2) { --n: 1; }
+  .cn-dialog :is(.cn-feat-body, .cn-menu nav) > :nth-child(3) { --n: 2; }
+  .cn-dialog :is(.cn-feat-body, .cn-menu nav) > :nth-child(4) { --n: 3; }
+  .cn-dialog :is(.cn-feat-body, .cn-menu nav) > :nth-child(5) { --n: 4; }
+  .cn-dialog :is(.cn-feat-body, .cn-menu nav) > :nth-child(6) { --n: 5; }
+  .cn-dialog :is(.cn-feat-body, .cn-menu nav) > :nth-child(n + 7) { --n: 6; }
+  .cn-dialog :is(.cn-menu-foot, .cn-show-name) { --n: 7; }
+  .cn-menu[open] nav a,
+  .cn-menu[open] .cn-menu-foot { animation-delay: calc(0.04s + var(--n, 0) * 0.04s); }
+}
