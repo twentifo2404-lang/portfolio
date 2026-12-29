@@ -60,6 +60,11 @@ export function Cinema() {
   const ringSites = [...sites.filter((s) => !claimed.includes(s.slug)), ...sites.filter((s) => claimed.includes(s.slug))];
 
   // The ring: every project that can be shown, then the nine sample websites, then the films. Only the projects are stopped at.
+  //
+  // Every picture on it is fetched with the page, never left to load "when seen". A browser cannot reliably tell that
+  // a screen on a ring turned in space has come into view: Safari never fetched the ones on the far side, and they
+  // arrived at the front as empty black screens. The pictures that start away from the front only give way to
+  // everything else the page needs first.
   const screens: Screen[] = [
     ...shown.map((work, i) => ({
       key: work.slug,
@@ -68,7 +73,7 @@ export function Cinema() {
       work: features[i],
       media: work.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={work.image.src} alt="" width={1280} height={800} loading={i < 3 ? "eager" : "lazy"} decoding="async" draggable={false} />
+        <img src={work.image.src} alt="" width={1280} height={800} fetchPriority={i < 3 ? "auto" : "low"} decoding="async" draggable={false} />
       ) : (
         <AgentBoard />
       ),
@@ -81,7 +86,7 @@ export function Cinema() {
       media: (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/websites/shots/${site.slug}-thumb.webp`} alt="" width={800} height={500} loading={i > ringSites.length - 4 ? "eager" : "lazy"} decoding="async" draggable={false} />
+          <img src={`/websites/shots/${site.slug}-thumb.webp`} alt="" width={800} height={500} fetchPriority={i > ringSites.length - 4 ? "auto" : "low"} decoding="async" draggable={false} />
           {/* The claimed one plays its reel while the headline has it at the front. */}
           {claimed.includes(site.slug) && <video data-src={reelFile(site.slug, true)} muted loop playsInline preload="none" tabIndex={-1} disablePictureInPicture disableRemotePlayback />}
         </>
