@@ -19,13 +19,26 @@ html:has(.cn-page) body {
   html:has(.cn-page) { scroll-behavior: auto; }
 }
 
-/* The light under the front screen takes that screen's colour, and changes smoothly from one to the next. */
+/*
+ * What changes frame by frame is kept off the opening as a whole. A custom property that is inherited restyles
+ * everything under the element it changes on, and on the opening that was some 260 elements, every frame, while the
+ * ring rose or the light changed colour. So each of these is registered as not inherited, and set only on the
+ * element that reads it.
+ */
+
+/* The light under the front screen takes that screen's colour, and changes smoothly from one to the next. Set on the pool of light. */
 @property --cn-glow {
   syntax: "<color>";
-  inherits: true;
+  inherits: false;
   initial-value: #8a6a1c;
 }
-/* Where the ring is turned to, in screens, and how far short of that it still is while it arrives. Not inherited, so only the ring is restyled as they change. */
+/* How far the ring has come up, 0 to 1. Stage writes it on the title, the pool of light, the ring, its marks and its words. */
+@property --t {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* Where the ring is turned to, in screens, and how far short of that it still is while it arrives. */
 @property --cn-pos {
   syntax: "<number>";
   inherits: false;
@@ -226,11 +239,9 @@ html:has(.cn-page) body {
   --small: 0.56;
   --wait: max(var(--title-end, 60svh) + 2.6svh, min(100svh - var(--small) * var(--h) - 4.5svh, var(--title-end, 60svh) + 8svh));
   --drop: calc(var(--wait) + var(--small) * var(--h) / 2 - var(--mid));
-  --t: 0;
 
   position: relative;
   height: calc(100svh + var(--stops) * 56svh);
-  transition: --cn-glow 0.8s ease;
 }
 /* "See the work" lands here: the scroll position at which the ring has come up. Keep in step with OPEN in Stage.tsx. */
 .cn-reel-mark { position: absolute; top: calc((100% - 100svh) * 0.16 + 3px); }
@@ -254,6 +265,8 @@ html:has(.cn-page) body {
   /* Gone by the time the ring has risen a third of the way, so the two never sit over each other for long. */
   opacity: calc(1 - var(--t) * 2.8);
   transform: translateY(calc(var(--t) * -12svh));
+  /* On a layer of its own, so that fading and lifting it does not mean drawing its words again on every frame. */
+  will-change: opacity, transform;
 }
 .cn-stage[data-deep] .cn-title { visibility: hidden; }
 .cn-h1 {
@@ -327,19 +340,26 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
 .cn-creds img { width: 26px; height: 26px; }
 .cn-creds b { color: var(--cn-ink); font-weight: 600; }
 
-/* The pool of light on the floor, under the front screen. */
+/*
+ * The pool of light on the floor, under the front screen: two and a half screens wide. It is all blur, so it is made
+ * at a quarter of that size and scaled up four times, which leaves a small picture to repaint and to blur on each
+ * frame of a change of colour. will-change gives it a layer of its own, so that moving and growing it with the ring
+ * is not a repaint either.
+ */
 .cn-floor {
   position: absolute;
   left: 50%;
-  top: calc(var(--mid) + var(--w) * 0.2);
+  top: calc(var(--mid) + var(--w) * 0.4325);
   z-index: 0;
-  width: calc(var(--w) * 2.5);
-  height: calc(var(--w) * 0.62);
+  width: calc(var(--w) * 0.625);
+  height: calc(var(--w) * 0.155);
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--cn-glow) 50%, transparent), transparent);
-  filter: blur(28px);
+  filter: blur(7px);
   opacity: 0.5;
-  transform: translate(-50%, calc((1 - var(--t)) * var(--drop))) scale(calc(var(--small) + (1 - var(--small)) * var(--t)));
+  transform: translate(-50%, calc((1 - var(--t)) * var(--drop))) scale(calc((var(--small) + (1 - var(--small)) * var(--t)) * 4));
+  transition: --cn-glow 0.8s ease;
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -361,8 +381,10 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  --s: calc(var(--small) + (1 - var(--small)) * var(--t));
-  transform: translateY(calc((1 - var(--t)) * var(--drop))) scale3d(var(--s), var(--s), var(--s)) rotateX(var(--cn-py, 0deg)) rotateY(var(--cn-px, 0deg));
+  /* The ring's size is written out three times here, not kept in a property of its own: every screen on the ring would inherit that property, and be restyled on each frame of the rise. */
+  transform: translateY(calc((1 - var(--t)) * var(--drop)))
+    scale3d(calc(var(--small) + (1 - var(--small)) * var(--t)), calc(var(--small) + (1 - var(--small)) * var(--t)), calc(var(--small) + (1 - var(--small)) * var(--t)))
+    rotateX(var(--cn-py, 0deg)) rotateY(var(--cn-px, 0deg));
 }
 .cn-drum {
   position: absolute;
@@ -380,13 +402,33 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
   transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
   backface-visibility: hidden;
-  /* A glossy floor: each screen is mirrored under itself, fading out, and fainter once words sit over it. Where a browser cannot, the pool of light is enough. */
-  -webkit-box-reflect: below calc(var(--w) * 0.018) linear-gradient(transparent 64%, rgb(0 0 0 / calc(0.26 - var(--t) * 0.18)));
-  transition: box-shadow 0.5s ease;
+  /* A glossy floor: each screen is mirrored under itself, fading out, and fainter once words sit over it. Where a browser cannot, the pool of light is enough. --mirror is Stage's, on the ring: how far the ring has come up, in quarters, because each change redraws every mirror. */
+  -webkit-box-reflect: below calc(var(--w) * 0.018) linear-gradient(transparent 64%, rgb(0 0 0 / calc(0.26 - var(--mirror, 0) * 0.18)));
 }
 .cn-screen:is([data-stop], [data-leads]) { pointer-events: auto; cursor: pointer; }
 .cn-screen[data-open] { cursor: zoom-in; }
-.cn-screen[data-front] { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 0 calc(var(--w) * 0.2) color-mix(in srgb, var(--glow) 42%, transparent); }
+/*
+ * Two things tell the screen at the front from the others: it throws light, and the others are darker the further
+ * round the ring they are. Each is a layer over the screen that only ever fades: the light when a different screen
+ * comes to the front, the dark half a screen at a time as the ring turns. A fade is something the browser runs
+ * without drawing the screen again; working the dark out from the ring's exact position on every frame, as this used
+ * to, had it repaint all eighteen screens on every frame.
+ */
+.cn-screen::before,
+.cn-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* The light, and a brighter edge. */
+.cn-screen::before {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.11), 0 0 calc(var(--w) * 0.2) color-mix(in srgb, var(--glow) 42%, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.cn-screen[data-front]::before { opacity: 1; }
 .cn-screen img,
 .cn-screen video,
 .cn-screen > .agent-board {
@@ -405,16 +447,17 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
 .cn-trio span { position: relative; min-height: 0; }
 .cn-trio img,
 .cn-trio video { border-radius: 0; object-position: center; }
-/* The further round the ring a screen is, the darker. --away is written by Stage as the ring turns. */
+/* The dark. data-off is how far round from the front the screen is, the short way, to the nearest half screen; Stage sets it as the ring turns. Past two screens they are all as dark. */
 .cn-screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
   background: var(--cn-bg);
-  opacity: min(0.72, calc(var(--away, 1) * 0.34));
-  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.3s ease-out;
 }
+.cn-screen[data-off="0"]::after { opacity: 0; }
+.cn-screen[data-off="0.5"]::after { opacity: 0.17; }
+.cn-screen[data-off="1"]::after { opacity: 0.34; }
+.cn-screen[data-off="1.5"]::after { opacity: 0.51; }
+.cn-screen[data-off="2"]::after { opacity: 0.68; }
 
 /* One mark for each project, right under the screen, like the chapters along a film's timeline, with a step back and a step on at its ends. */
 .cn-ticks {
