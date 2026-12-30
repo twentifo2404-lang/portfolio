@@ -689,7 +689,7 @@ export const showcase = {
     { ending: "AI agent teams.", proof: { project: "openclaw-agents" }, name: "OpenClaw Agents", fact: "Eight agents, one approval tap", href: "#work-openclaw-agents", glow: "#8b5cf6" },
     { ending: "apps for Malaysians.", proof: { project: "fyp-format-fixer" }, name: "I Love Assignment", fact: "Fixes a report's formatting", href: "#work-fyp-format-fixer", glow: "#3b82f6" },
     { ending: "business websites.", proof: { site: "detailing" }, name: "Sample websites", fact: "Nine to open and play with", href: "#websites", glow: "#9db4ff" },
-    { ending: "films made with AI.", proof: { films: ["driver", "loan", "duit-dapur"] }, name: "AI films", fact: "Over 950,000 views", href: "#films", glow: "#ffc53d" },
+    { ending: "films made with AI.", proof: { films: ["driver", "loan", "duit-dapur"] }, name: "AI films", fact: "Over 1,000,000 views", href: "#films", glow: "#ffc53d" },
   ] satisfies Claim[] as Claim[],
   intro:
     "Mechanical engineer turned full-stack builder in Malaysia. I make Solana DeFi products, AI agent systems and apps for Malaysians, from the first sketch to the live launch.",
@@ -749,13 +749,16 @@ export type Film = {
 /** The AI content section on the home page. Views were counted on 30 December 2026. */
 export const films: {
   title: string;
+  /** Every film's views on every platform, both accounts together. Shown large as "Over ... views". */
+  total: string;
   intro: string;
   items: Film[];
   accounts: { name: string; about: string; links: { label: string; href: string }[] }[];
 } = {
   title: "AI films people actually watch",
+  total: "1,000,000",
   intro:
-    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos have passed 650,000 views, and Layar Cinta's drama series 310,000.",
+    "Script, voice, 3D animation and edit, all made with AI.",
   items: [
     { title: "She didn't know who was driving", account: "Zahab", views: "143k views", preview: "driver", source: { youtube: "nn76VCbvoCw" } },
     { title: "Mother-in-law wants your bangle", account: "Zahab", views: "129k views", preview: "gelang", source: { youtube: "EO634pNTPHc" } },

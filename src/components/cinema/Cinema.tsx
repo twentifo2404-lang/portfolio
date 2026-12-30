@@ -207,6 +207,9 @@ export function Cinema() {
         <section id="films" className="cn-sec" aria-labelledby="cn-films-title">
           <header className="cn-head">
             <h2 id="cn-films-title">{filmsTitle}</h2>
+            <p className="cn-tally">
+              Over <b>{films.total}</b> views
+            </p>
             <p>{filmsIntro}</p>
           </header>
           <Screening films={reel} />
