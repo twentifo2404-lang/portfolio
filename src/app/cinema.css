@@ -602,6 +602,9 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
 .cn-head { display: grid; justify-items: center; gap: 16px; margin-bottom: clamp(32px, 6svh, 64px); text-align: center; }
 .cn-head h2 { max-width: 16ch; font-size: clamp(2.4rem, 5.4vw, 4.9rem); line-height: 1; text-wrap: balance; }
 .cn-head p { max-width: 54ch; color: var(--cn-soft); text-wrap: pretty; }
+/* The films' views, all together: the number is what is read first, in the films' own yellow. */
+.cn-head .cn-tally { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 0.5em; color: var(--cn-ink); font-family: var(--cn-serif), "Times New Roman", serif; font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1; }
+.cn-tally b { color: #ffc53d; white-space: nowrap; font-size: clamp(min(4.2rem, 16.6vw), 11vw, 9.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.03em; }
 .cn-after { display: flex; justify-content: center; margin-top: 36px; }
 
 /* The real apps: one large screen for the chosen one, where it runs if it allows it, and the apps to choose from. */
