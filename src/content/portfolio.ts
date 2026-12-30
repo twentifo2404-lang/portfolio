@@ -689,7 +689,7 @@ export const showcase = {
     { ending: "AI agent teams.", proof: { project: "openclaw-agents" }, name: "OpenClaw Agents", fact: "Eight agents, one approval tap", href: "#work-openclaw-agents", glow: "#8b5cf6" },
     { ending: "apps for Malaysians.", proof: { project: "fyp-format-fixer" }, name: "I Love Assignment", fact: "Fixes a report's formatting", href: "#work-fyp-format-fixer", glow: "#3b82f6" },
     { ending: "business websites.", proof: { site: "detailing" }, name: "Sample websites", fact: "Nine to open and play with", href: "#websites", glow: "#9db4ff" },
-    { ending: "films made with AI.", proof: { films: ["driver", "loan", "duit-dapur"] }, name: "AI films", fact: "Over 800,000 views", href: "#films", glow: "#ffc53d" },
+    { ending: "films made with AI.", proof: { films: ["driver", "loan", "duit-dapur"] }, name: "AI films", fact: "Over 950,000 views", href: "#films", glow: "#ffc53d" },
   ] satisfies Claim[] as Claim[],
   intro:
     "Mechanical engineer turned full-stack builder in Malaysia. I make Solana DeFi products, AI agent systems and apps for Malaysians, from the first sketch to the live launch.",
@@ -755,14 +755,19 @@ export const films: {
 } = {
   title: "AI films people actually watch",
   intro:
-    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos have passed 650,000 views, and Layar Cinta's drama series 175,000 on Facebook.",
+    "Script, voice, 3D animation and edit, all made with AI. Zahab's videos have passed 650,000 views, and Layar Cinta's drama series 310,000.",
   items: [
     { title: "She didn't know who was driving", account: "Zahab", views: "143k views", preview: "driver", source: { youtube: "nn76VCbvoCw" } },
+    { title: "Mother-in-law wants your bangle", account: "Zahab", views: "129k views", preview: "gelang", source: { youtube: "EO634pNTPHc" } },
+    { title: "The mother-in-law who faked sick", account: "Layar Cinta", views: "99k views", preview: "mertua", source: { file: "/films/mertua-full.mp4" } },
     { title: "The RM3,000 lie", account: "Zahab", views: "89k views", preview: "loan", source: { youtube: "2mEsXSpg4QU" } },
     { title: "RM300 for the whole month", account: "Zahab", views: "83k views", preview: "duit-dapur", source: { youtube: "pOOmGPN-mck" } },
+    { title: "He laughed at RM15 of gold", account: "Zahab", views: "44k views", preview: "rm15", source: { youtube: "QXsRIuvls_Y" } },
     { title: "The nasi lemak stall mistake", account: "Zahab", views: "33k views", preview: "nasi-lemak", source: { youtube: "9mm6neECmwY" } },
-    { title: "Going home on RM1,230", account: "Zahab", views: "7.6k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
-    { title: "Where did the bonus go?", account: "Zahab", views: "5.2k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
+    { title: "Your bangle, on her wrist", account: "Zahab", views: "21k views", preview: "ipar", source: { youtube: "UkkromfHEiM" } },
+    { title: "Mum's two bangles", account: "Zahab", views: "15k views", preview: "dua-gelang", source: { file: "/films/dua-gelang-full.mp4" } },
+    { title: "Going home on RM1,230", account: "Zahab", views: "7.9k views", preview: "balik-kampung", source: { youtube: "LiucQzmB-J4" } },
+    { title: "Where did the bonus go?", account: "Zahab", views: "5.4k views", preview: "bonus", source: { youtube: "rbB9LydwKIg" } },
     { title: "Last day at work", account: "Zahab", views: "4.4k views", preview: "last-day", source: { youtube: "t99AVLUslpg" } },
     { title: "Why gold shops scratch your gold", account: "Zahab", views: "2.8k views", preview: "gold-scratch", source: { youtube: "s9Ab439v3SU" } },
     { title: "Sambal paste ad", account: "Layar Cinta", preview: "sambal", source: { file: "/films/sambal-full.mp4" } },
@@ -783,7 +788,7 @@ export const films: {
     },
     {
       name: "Layar Cinta",
-      about: "Lifelike product ads for the kitchen",
+      about: "Animated family drama and kitchen product ads",
       links: [
         { label: "TikTok", href: "https://www.tiktok.com/@layarcintaofficial" },
         { label: "Facebook", href: "https://www.facebook.com/layarcintaofficial" },
