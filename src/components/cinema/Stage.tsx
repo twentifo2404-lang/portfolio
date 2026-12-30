@@ -51,6 +51,10 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
   const springs = useRef<{ idle: ReturnType<typeof createSpring>; settle: ReturnType<typeof createSpring> } | null>(null);
   const rest = useRef(0);
   const grip = useRef<{ x: number; y: number } | null>(null);
+  /** The few elements that move as the ring comes up: the title, the pool of light, the ring, its marks and its words. */
+  const rising = useRef<HTMLElement[]>([]);
+  /** What was last written to the page, so that a frame in which nothing changed writes nothing. */
+  const shown = useRef({ t: "", mirror: "", pos: "", off: screens.map((_, i) => String(Math.min(3, i, screens.length - i))) });
 
   const [stop, setStop] = useState(0);
   const [deep, setDeep] = useState(false);
@@ -66,22 +70,36 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
   const front = deep ? stop : claim.screen;
   const glow = deep ? screens[stop].glow : (claim.glow ?? screens[claim.screen].glow);
 
+  /**
+   * Turns the ring. On each frame that is one number on one element, which the browser acts on without restyling or
+   * repainting anything else. The screens are darker the further round they are from the front, in steps of half a
+   * screen: a screen is told its step only when it changes, and the stylesheet fades it from one shade to the next.
+   */
   const draw = useCallback(() => {
     const el = drum.current;
     if (!el) return;
     const r = ring.current;
-    const pos = r.at + (Math.round(r.at) - r.at) * r.settle + r.idle * (1 - r.t);
-    el.style.setProperty("--cn-pos", pos.toFixed(4));
+    const at = r.at + (Math.round(r.at) - r.at) * r.settle + r.idle * (1 - r.t);
+    const pos = at.toFixed(4);
+    if (pos === shown.current.pos) return;
+    shown.current.pos = pos;
+    el.style.setProperty("--cn-pos", pos);
     cells.current.forEach((cell, i) => {
-      // How far round the ring this screen is from the front, the short way.
-      let away = Math.abs(i - pos) % total;
+      // How far round the ring this screen is from the front, the short way. Past two screens they are all as dark.
+      let away = Math.abs(i - at) % total;
       if (away > total / 2) away = total - away;
-      cell.style.setProperty("--away", away.toFixed(3));
+      const step = Math.round(away * 2) / 2;
+      const off = step > 2 ? "3" : String(step);
+      if (off !== shown.current.off[i]) {
+        shown.current.off[i] = off;
+        cell.dataset.off = off;
+      }
     });
   }, [total]);
 
   useEffect(() => {
     cells.current = Array.from(drum.current?.querySelectorAll<HTMLElement>(".cn-screen") ?? []);
+    rising.current = Array.from(root.current?.querySelectorAll<HTMLElement>(".cn-title, .cn-floor, .cn-lift, .cn-ticks, .cn-caps") ?? []);
     // Both run in thousandths of a screen, so that they come to rest without a visible last step.
     const idle = createSpring((v) => { ring.current.idle = v / 1000; draw(); }, { stiffness: 30, damping: 12 });
     const settle = createSpring((v) => { ring.current.settle = v / 1000; draw(); }, { stiffness: 120, damping: 22 });
@@ -173,7 +191,17 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
       const r = ring.current;
       r.t = Math.min(1, p / OPEN);
       r.at = Math.max(0, (p - OPEN) / (1 - OPEN)) * (featured - 1);
-      el.style.setProperty("--t", r.t.toFixed(4));
+      // --t goes on the elements that read it, and not on the opening, where everything under it would be restyled each frame.
+      const t = r.t.toFixed(4);
+      if (t !== shown.current.t) {
+        shown.current.t = t;
+        for (const part of rising.current) part.style.setProperty("--t", t);
+        const mirror = String(Math.round(r.t * 4) / 4);
+        if (mirror !== shown.current.mirror) {
+          shown.current.mirror = mirror;
+          drum.current?.style.setProperty("--mirror", mirror);
+        }
+      }
       el.toggleAttribute("data-moved", r.t > 0.02);
       // While the scroll moves, the ring follows it exactly. Once it rests, the ring settles onto the nearest screen.
       window.clearTimeout(rest.current);
@@ -246,7 +274,7 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
       aria-label="Selected work"
       data-deep={deep || undefined}
       data-auto={auto || undefined}
-      style={{ "--stops": featured, "--count": total, "--cn-glow": glow } as CSSProperties}
+      style={{ "--stops": featured, "--count": total } as CSSProperties}
     >
       <span id="reel" className="cn-reel-mark" aria-hidden="true" />
       <div
@@ -301,7 +329,7 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
           {lede}
         </div>
 
-        <div className="cn-floor" aria-hidden="true" />
+        <div className="cn-floor" aria-hidden="true" style={{ "--cn-glow": glow } as CSSProperties} />
         {/* The ring repeats what the words under it say, so it is kept from screen readers. */}
         <div className="cn-ring" aria-hidden="true">
           <div ref={lift} className="cn-lift">
@@ -313,10 +341,12 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
                     key={screen.key}
                     className="cn-screen"
                     data-front={i === front || undefined}
+                    // How far round from the front this screen starts, the short way: it says how dark it is. From then on draw() keeps it.
+                    data-off={Math.min(3, round)}
                     data-stop={screen.work ? "" : undefined}
                     data-leads={screen.leads}
                     data-open={(deep && i === stop) || undefined}
-                    style={{ "--i": i, "--o": round, "--away": round, "--glow": screen.glow } as CSSProperties}
+                    style={{ "--i": i, "--o": round, "--glow": screen.glow } as CSSProperties}
                     onClick={
                       screen.work
                         ? () => (ring.current.deep && i === ring.current.stop ? look(i) : go(i))
