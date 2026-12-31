@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Bodoni_Moda, Fraunces, Geologica, Gloock, Lexend_Giga, Schibsted_Grotesk, Sofia_Sans_Extra_Condensed, Unbounded } from "next/font/google";
+import { Anybody, Bodoni_Moda, Fraunces, Geologica, Gloock, Instrument_Serif, Lexend_Giga, Schibsted_Grotesk, Sofia_Sans_Extra_Condensed, Unbounded } from "next/font/google";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Card } from "@/components/websites/index/Card";
@@ -21,7 +21,9 @@ const salon = Bodoni_Moda({ subsets: ["latin"], variable: "--wb-salon" });
 const dental = Geologica({ subsets: ["latin"], variable: "--wb-dental" });
 const pilates = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--wb-pilates" });
 const renovation = Schibsted_Grotesk({ subsets: ["latin"], variable: "--wb-renovation" });
-const fonts = [cafe, laundry, apparel, detailing, homestay, salon, dental, pilates, renovation].map((f) => f.variable).join(" ");
+// The home page's serif, for what the page itself says large. Keep in step with src/components/cinema/Cinema.tsx.
+const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--cn-serif" });
+const fonts = [serif, cafe, laundry, apparel, detailing, homestay, salon, dental, pilates, renovation].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: `Sample websites for businesses: ${profile.name}`,
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/websites" },
 };
 
-export const viewport: Viewport = { themeColor: "#080b16" };
+export const viewport: Viewport = { themeColor: "#080706" };
 
 const kinds = ["café.", "laundry.", "clothing label.", "detailing studio.", "homestay.", "hair salon.", "dental clinic.", "pilates studio.", "renovation firm."];
 
