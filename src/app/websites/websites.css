@@ -144,7 +144,7 @@ html:has(.sx-doc) body {
   }
 }
 
-/* ───────── the sample strip and the way back ───────── */
+/* ───────── the sample strip and the way back: in the home page's near-black and cream ───────── */
 
 .sx-strip {
   position: relative;
@@ -155,8 +155,8 @@ html:has(.sx-doc) body {
   gap: 4px 20px;
   min-height: var(--sx-strip);
   padding: 0 clamp(8px, 2.6vw, 50px);
-  background: #080b16;
-  color: rgb(255 255 255 / 0.78);
+  background: #080706;
+  color: rgb(245 241 232 / 0.78);
   font: 500 13.5px/1.25 var(--font-geist-sans), system-ui, sans-serif;
   letter-spacing: 0;
 }
@@ -167,7 +167,7 @@ html:has(.sx-doc) body {
 }
 .sx-strip strong {
   font-weight: 600;
-  color: white;
+  color: #f5f1e8;
 }
 .sx-doc .sx-strip a,
 .sx-doc .sx-chip {
@@ -175,7 +175,7 @@ html:has(.sx-doc) body {
   align-items: center;
   gap: 7px;
   border-radius: 999px;
-  color: white;
+  color: #f5f1e8;
   font: 600 13.5px/1 var(--font-geist-sans), system-ui, sans-serif;
   letter-spacing: 0;
   text-decoration: none;
@@ -200,7 +200,7 @@ html:has(.sx-doc) body {
   bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 900;
   padding: 12px 16px 12px 12px;
-  background: rgb(8 11 22 / 0.86);
+  background: rgb(8 7 6 / 0.86);
   backdrop-filter: blur(14px) saturate(1.6);
   box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 10px 30px rgb(0 0 0 / 0.28);
   opacity: 0;
@@ -217,7 +217,7 @@ html:has(.sx-doc) body {
     background: rgb(255 255 255 / 0.14);
   }
   .sx-chip:hover {
-    background: rgb(8 11 22 / 1);
+    background: rgb(8 7 6 / 1);
   }
 }
 @media (max-width: 680px) {
@@ -252,7 +252,7 @@ html:has(.sx-doc) body {
 }
 /* The strip across the top of a sample is not in that picture, so its place is kept above it, in its colour: the picture then lies exactly where the page does. */
 :root:active-view-transition-type(sample-open, sample-close) .sx-arrive[data-live] {
-  background: linear-gradient(#080b16, #080b16) top / 100% var(--sx-strip) no-repeat;
+  background: linear-gradient(#080706, #080706) top / 100% var(--sx-strip) no-repeat;
 }
 
 /* ───────── the next sample, under every sample ───────── */
