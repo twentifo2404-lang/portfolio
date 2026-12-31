@@ -9,13 +9,16 @@ import { useScrollProgress } from "@/components/websites/motion";
  */
 export const Front = createContext<{ front: string | null; claim: (slug: string) => void }>({ front: null, claim: () => {} });
 
+/** How covered a card is once all that shows of it is the strip above the next card, which is narrower than the card's own margin. */
+const BURIED = 0.97;
+
 /** How long a sample that was asked for stays in front whatever is in view, while the page brings its screen back. */
 const GRACE = 1400;
 
 /**
  * The list of samples. On wide screens its panels stick near the top and pile up like a deck of cards;
- * as the next panel slides over, the one underneath is told how covered it is (`--cover`, 0 to 1)
- * so the stylesheet can push it back.
+ * as the next panel slides over, the card underneath is told how covered it is (`--cover`, 0 to 1)
+ * so the stylesheet can push it back. Only a card whose figure has changed is told: most frames that is one card.
  */
 export function Stack({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -26,6 +29,8 @@ export function Stack({ children }: { children: ReactNode }) {
   const claimed = useRef<string | null>(null);
   const claimedAt = useRef(0);
   const later = useRef(0);
+  /** What each panel's card was last told, so that a card whose figure has not changed is left alone. */
+  const told = useRef(new WeakMap<HTMLElement, string>());
 
   /** Looks at where every panel is: says how covered each one is, and puts the right sample in front. */
   const weigh = useCallback(() => {
@@ -40,7 +45,14 @@ export function Stack({ children }: { children: ReactNode }) {
     panels.forEach((panel, i) => {
       const next = rects[i + 1];
       const cover = next ? Math.min(1, Math.max(0, (rects[i].bottom - next.top) / rects[i].height)) : 0;
-      panel.style.setProperty("--cover", cover.toFixed(3));
+      const figure = cover.toFixed(3);
+      if (told.current.get(panel) !== figure) {
+        told.current.set(panel, figure);
+        const card = panel.firstElementChild as HTMLElement | null;
+        card?.style.setProperty("--cover", figure);
+        // A card with only its top edge still showing has nothing inside it left to see: the stylesheet stops drawing that.
+        card?.toggleAttribute("data-buried", cover >= BURIED);
+      }
       // How much of this sample's screen shows: the share of it inside the window, less what the next panel hides.
       const shot = panel.querySelector(".wb-browser")?.getBoundingClientRect();
       const slug = panel.dataset.site;

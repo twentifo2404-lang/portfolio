@@ -1,7 +1,7 @@
-/* The list of sample websites at /websites. It wears the portfolio's own colours; the panels wear each sample's. */
+/* The list of sample websites at /websites. It wears the home page's dark, cream and serif (see src/app/cinema.css); the panels wear each sample's own colours and typeface. */
 
 html:has(.wb) {
-  background: #080b16;
+  background: #080706;
 }
 
 .wb {
@@ -9,8 +9,8 @@ html:has(.wb) {
   --blue: #3d5bff;
   --gold: #ffc53d;
   min-height: 100svh;
-  background: #080b16;
-  color: white;
+  background: #080706;
+  color: #f5f1e8;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.5;
@@ -40,8 +40,8 @@ html:has(.wb) {
     z-index: 20;
     padding: 12px 18px;
     border-radius: 999px;
-    background: white;
-    color: #080b16;
+    background: #f5f1e8;
+    color: #080706;
     font-weight: 600;
   }
   .wb-skip:focus {
@@ -70,14 +70,16 @@ html:has(.wb) {
     }
   }
   .wb-name {
-    font-size: 22px;
-    font-weight: 800;
+    font-family: var(--cn-serif), "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
   .wb-pill {
     padding: 12px 20px;
     border-radius: 999px;
-    background: white;
-    color: #080b16;
+    background: #f5f1e8;
+    color: #080706;
     transition: background-color 0.15s ease, transform 0.16s var(--sx-out);
   }
   .wb-pill:active {
@@ -100,21 +102,22 @@ html:has(.wb) {
     transform: scale(0.97);
   }
   .wb-btn-blue {
-    background: var(--blue);
+    background: #f5f1e8;
+    color: #080706;
   }
   .wb-btn-line {
-    box-shadow: inset 0 0 0 2px white;
+    box-shadow: inset 0 0 0 2px #f5f1e8;
   }
   .wb-btn-accent {
     background: var(--accent);
     color: var(--accent-ink);
   }
   .wb-btn-dark {
-    background: #080b16;
-    color: white;
+    background: #080706;
+    color: #f5f1e8;
   }
   .wb-btn-darkline {
-    box-shadow: inset 0 0 0 2px #080b16;
+    box-shadow: inset 0 0 0 2px #080706;
   }
   @media (hover: hover) and (pointer: fine) {
     .wb-top nav a:not(.wb-pill):hover {
@@ -124,18 +127,18 @@ html:has(.wb) {
       background: var(--gold);
     }
     .wb-btn-blue:hover {
-      background: #5a74ff;
+      background: #fff;
     }
     .wb-btn-line:hover {
-      background: white;
-      color: #080b16;
+      background: #f5f1e8;
+      color: #080706;
     }
     .wb-btn-dark:hover {
-      background: #1b2140;
+      background: #2a251d;
     }
     .wb-btn-darkline:hover {
-      background: #080b16;
-      color: white;
+      background: #080706;
+      color: #f5f1e8;
     }
   }
 
@@ -147,10 +150,11 @@ html:has(.wb) {
     padding: clamp(40px, 7vw, 96px) var(--pad) clamp(44px, 6vw, 84px);
 
     h1 {
-      font-size: clamp(40px, 8.6vw, 132px);
-      font-weight: 800;
+      font-family: var(--cn-serif), "Times New Roman", serif;
+      font-size: clamp(44px, 9.4vw, 144px);
+      font-weight: 400;
       line-height: 0.96;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.02em;
     }
   }
   .wb-h1-line {
@@ -172,6 +176,7 @@ html:has(.wb) {
     margin-block: -0.09em;
     overflow: clip;
     color: var(--gold);
+    font-style: italic;
     animation: wb-fade 0.6s ease 0.45s both;
   }
   .wb-kinds-track {
@@ -198,7 +203,7 @@ html:has(.wb) {
     p {
       flex: 1 1 440px;
       max-width: 620px;
-      color: #dfe3f5;
+      color: #bdb6a8;
       font-size: clamp(18px, 1.7vw, 22px);
       text-wrap: pretty;
     }
@@ -216,7 +221,7 @@ html:has(.wb) {
     align-items: baseline;
     gap: 2px 26px;
     margin-top: clamp(28px, 3.4vw, 44px);
-    color: #c9cfe6;
+    color: #bdb6a8;
     animation: wb-fade 0.8s ease 0.6s both;
 
     ul {
@@ -227,7 +232,7 @@ html:has(.wb) {
     a {
       display: block;
       padding: 9px 0;
-      color: white;
+      color: #f5f1e8;
       font-weight: 600;
       text-decoration: underline;
       text-decoration-color: rgb(255 255 255 / 0.4);
@@ -251,7 +256,6 @@ html:has(.wb) {
     padding: 0 var(--pad);
   }
   .wb-panel {
-    --cover: 0;
     margin-bottom: 22px;
   }
   .wb-card {
@@ -515,17 +519,26 @@ html:has(.wb) {
       top: calc(18px + var(--i) * 7px);
       margin-bottom: 9vh;
     }
+    /* Each on a layer of its own, so that pushing a card back and shading it as the next one slides over is not a repaint of the card. */
     .wb-card {
       min-height: min(640px, calc(100svh - 110px));
       transform: scale(calc(1 - var(--cover) * 0.05));
       transform-origin: 50% 0;
+      will-change: transform;
+    }
+    /* Under the pile only a card's top edge shows, and that is its own colour: what is inside it is not drawn, so the browser draws two or three cards at a time, not nine. */
+    .wb-card[data-buried] > * {
+      visibility: hidden;
     }
     .wb-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: #080b16;
+      /* Not inherited (see below), so the shade asks for its card's value by name. */
+      --cover: inherit;
+      background: #080706;
       opacity: calc(var(--cover) * 0.5);
+      will-change: opacity;
       pointer-events: none;
     }
   }
@@ -543,10 +556,11 @@ html:has(.wb) {
     h2 {
       position: sticky;
       top: 40px;
-      font-size: clamp(40px, 5.6vw, 84px);
-      font-weight: 800;
+      font-family: var(--cn-serif), "Times New Roman", serif;
+      font-size: clamp(44px, 6vw, 92px);
+      font-weight: 400;
       line-height: 0.98;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
   }
   .wb-promises {
@@ -555,14 +569,16 @@ html:has(.wb) {
       border-top: 2px solid rgb(255 255 255 / 0.16);
     }
     h3 {
-      font-size: clamp(22px, 2.2vw, 28px);
-      font-weight: 700;
+      font-family: var(--cn-serif), "Times New Roman", serif;
+      font-size: clamp(26px, 2.6vw, 34px);
+      font-weight: 400;
+      line-height: 1.1;
       letter-spacing: -0.01em;
     }
     p {
       max-width: 56ch;
       margin-top: 8px;
-      color: #c9cfe6;
+      color: #bdb6a8;
       font-size: 18px;
       text-wrap: pretty;
     }
@@ -585,17 +601,18 @@ html:has(.wb) {
     padding: clamp(28px, 5vw, 72px);
     border-radius: 30px;
     background: var(--gold);
-    color: #080b16;
+    color: #080706;
 
     h2 {
-      font-size: clamp(44px, 8.4vw, 124px);
-      font-weight: 800;
+      font-family: var(--cn-serif), "Times New Roman", serif;
+      font-size: clamp(48px, 9vw, 136px);
+      font-weight: 400;
       line-height: 0.92;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
     a:focus-visible {
-      outline-color: #080b16;
+      outline-color: #080706;
     }
   }
   @media (min-width: 1436px) {
@@ -623,10 +640,10 @@ html:has(.wb) {
     max-width: 1340px;
     margin: 0 auto;
     padding: 36px var(--pad) 44px;
-    color: #c9cfe6;
+    color: #bdb6a8;
 
     a {
-      color: white;
+      color: #f5f1e8;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -697,6 +714,16 @@ html:has(.wb) {
       transition: opacity 0.3s ease;
     }
   }
+}
+
+/*
+ * How far the next card covers this one, 0 to 1: Stack writes it on the card as the page scrolls. Not inherited, or
+ * everything inside the card would be restyled on every frame of the scroll.
+ */
+@property --cover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
 
 @keyframes wb-rise {
