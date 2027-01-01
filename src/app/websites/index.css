@@ -522,7 +522,7 @@ html:has(.wb) {
     /* Each on a layer of its own, so that pushing a card back and shading it as the next one slides over is not a repaint of the card. */
     .wb-card {
       min-height: min(640px, calc(100svh - 110px));
-      transform: scale(calc(1 - var(--cover) * 0.05));
+      transform: scale(calc(1 - var(--wb-cover) * 0.05));
       transform-origin: 50% 0;
       will-change: transform;
     }
@@ -535,9 +535,9 @@ html:has(.wb) {
       position: absolute;
       inset: 0;
       /* Not inherited (see below), so the shade asks for its card's value by name. */
-      --cover: inherit;
+      --wb-cover: inherit;
       background: #080706;
-      opacity: calc(var(--cover) * 0.5);
+      opacity: calc(var(--wb-cover) * 0.5);
       will-change: opacity;
       pointer-events: none;
     }
@@ -720,7 +720,7 @@ html:has(.wb) {
  * How far the next card covers this one, 0 to 1: Stack writes it on the card as the page scrolls. Not inherited, or
  * everything inside the card would be restyled on every frame of the scroll.
  */
-@property --cover {
+@property --wb-cover {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;

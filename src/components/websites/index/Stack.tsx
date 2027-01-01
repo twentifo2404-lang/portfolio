@@ -17,7 +17,7 @@ const GRACE = 1400;
 
 /**
  * The list of samples. On wide screens its panels stick near the top and pile up like a deck of cards;
- * as the next panel slides over, the card underneath is told how covered it is (`--cover`, 0 to 1)
+ * as the next panel slides over, the card underneath is told how covered it is (`--wb-cover`, 0 to 1)
  * so the stylesheet can push it back. Only a card whose figure has changed is told: most frames that is one card.
  */
 export function Stack({ children }: { children: ReactNode }) {
@@ -49,7 +49,7 @@ export function Stack({ children }: { children: ReactNode }) {
       if (told.current.get(panel) !== figure) {
         told.current.set(panel, figure);
         const card = panel.firstElementChild as HTMLElement | null;
-        card?.style.setProperty("--cover", figure);
+        card?.style.setProperty("--wb-cover", figure);
         // A card with only its top edge still showing has nothing inside it left to see: the stylesheet stops drawing that.
         card?.toggleAttribute("data-buried", cover >= BURIED);
       }

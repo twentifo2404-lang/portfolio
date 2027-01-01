@@ -191,11 +191,11 @@ export function Stage({ start, turns, lede, screens, featured }: { start: string
       const r = ring.current;
       r.t = Math.min(1, p / OPEN);
       r.at = Math.max(0, (p - OPEN) / (1 - OPEN)) * (featured - 1);
-      // --t goes on the elements that read it, and not on the opening, where everything under it would be restyled each frame.
+      // --cn-t goes on the elements that read it, and not on the opening, where everything under it would be restyled each frame.
       const t = r.t.toFixed(4);
       if (t !== shown.current.t) {
         shown.current.t = t;
-        for (const part of rising.current) part.style.setProperty("--t", t);
+        for (const part of rising.current) part.style.setProperty("--cn-t", t);
         const mirror = String(Math.round(r.t * 4) / 4);
         if (mirror !== shown.current.mirror) {
           shown.current.mirror = mirror;
