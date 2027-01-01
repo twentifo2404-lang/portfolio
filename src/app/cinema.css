@@ -33,7 +33,7 @@ html:has(.cn-page) body {
   initial-value: #8a6a1c;
 }
 /* How far the ring has come up, 0 to 1. Stage writes it on the title, the pool of light, the ring, its marks and its words. */
-@property --t {
+@property --cn-t {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
@@ -263,8 +263,8 @@ html:has(.cn-page) body {
   padding: min(4.6svh, 50px) var(--cn-pad) 0;
   text-align: center;
   /* Gone by the time the ring has risen a third of the way, so the two never sit over each other for long. */
-  opacity: calc(1 - var(--t) * 2.8);
-  transform: translateY(calc(var(--t) * -12svh));
+  opacity: calc(1 - var(--cn-t) * 2.8);
+  transform: translateY(calc(var(--cn-t) * -12svh));
   /* On a layer of its own, so that fading and lifting it does not mean drawing its words again on every frame. */
   will-change: opacity, transform;
 }
@@ -357,7 +357,7 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--cn-glow) 50%, transparent), transparent);
   filter: blur(7px);
   opacity: 0.5;
-  transform: translate(-50%, calc((1 - var(--t)) * var(--drop))) scale(calc((var(--small) + (1 - var(--small)) * var(--t)) * 4));
+  transform: translate(-50%, calc((1 - var(--cn-t)) * var(--drop))) scale(calc((var(--small) + (1 - var(--small)) * var(--cn-t)) * 4));
   transition: --cn-glow 0.8s ease;
   will-change: transform;
   pointer-events: none;
@@ -382,8 +382,8 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
   height: 0;
   transform-style: preserve-3d;
   /* The ring's size is written out three times here, not kept in a property of its own: every screen on the ring would inherit that property, and be restyled on each frame of the rise. */
-  transform: translateY(calc((1 - var(--t)) * var(--drop)))
-    scale3d(calc(var(--small) + (1 - var(--small)) * var(--t)), calc(var(--small) + (1 - var(--small)) * var(--t)), calc(var(--small) + (1 - var(--small)) * var(--t)))
+  transform: translateY(calc((1 - var(--cn-t)) * var(--drop)))
+    scale3d(calc(var(--small) + (1 - var(--small)) * var(--cn-t)), calc(var(--small) + (1 - var(--small)) * var(--cn-t)), calc(var(--small) + (1 - var(--small)) * var(--cn-t)))
     rotateX(var(--cn-py, 0deg)) rotateY(var(--cn-px, 0deg));
 }
 .cn-drum {
@@ -468,7 +468,7 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
   align-items: center;
   justify-content: center;
   gap: 5px;
-  opacity: clamp(0, calc((var(--t) - 0.72) * 3.6), 1);
+  opacity: clamp(0, calc((var(--cn-t) - 0.72) * 3.6), 1);
 }
 .cn-step {
   display: grid;
@@ -494,7 +494,7 @@ html:has(.cn-dialog[open]) .cn-marks i { animation-play-state: paused; }
   justify-items: center;
   padding-inline: var(--cn-pad);
   text-align: center;
-  opacity: clamp(0, calc((var(--t) - 0.72) * 3.6), 1);
+  opacity: clamp(0, calc((var(--cn-t) - 0.72) * 3.6), 1);
 }
 .cn-cap {
   grid-area: 1 / 1;
