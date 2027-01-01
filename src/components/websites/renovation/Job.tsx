@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { prefersReducedMotion, useScrollProgress } from "@/components/websites/motion";
+import { prefersReducedMotion, useInView } from "@/components/websites/motion";
 import { Photo, Roll } from "@/components/websites/parts";
 import { IMG, JOB, money, sizes, stages, trades } from "./data";
 import { createFollower } from "./follower";
 
 /**
  * One kitchen, eight weeks. The sheet opens with the whole job on show: the five photographs side by side as strips of
- * one picture, oldest at the left, and every bar of the programme filled in. Scrolling winds it back to the first day
- * and then runs it, each photograph drawn across the one before it as its part of the job goes by.
+ * one picture, oldest at the left, and every bar of the programme filled in. Once it is in view it winds back to the
+ * first day and runs by itself, each photograph drawn across the one before it as its part of the job goes by.
  *
- * The scroll position is the only clock. Dragging along the chart, pulling the next photograph across the last one and
- * choosing a point on the axis all move the page itself, so there is never a second clock to disagree with the first.
+ * The scene fits one screen and keeps one clock of its own, a number from 0 to 1. Dragging along the chart, pulling the
+ * next photograph across the last one and choosing a point on the axis all set that clock, and take it from the run.
  * The stylesheet draws everything from three numbers: --q (0 the whole job, 1 wound back), --s (the place among the
  * photographs, 0 to 4) and --t (the week, 0 to 8).
  */
@@ -20,12 +20,12 @@ import { createFollower } from "./follower";
 const WEEKS = JOB.weeks;
 const LAST = stages.length - 1;
 
-/* How the scene's stretch of the page is spent, as shares of it. */
+/* How the clock's run from 0 to 1 is spent, as shares of it. */
 const WOUND = 0.09; // wound back to the first day
 const START = 0.12; // the first day has been held for a moment, and the job begins
 const END = 0.9; // handed over; the finished kitchen has the rest
 
-/** The scroll given to each gap between two photographs. Evened out, or the first week would be over in a blink. */
+/** The share given to each gap between two photographs. Evened out, or the first week would be over in a blink. */
 const LEGS = [0.21, 0.25, 0.25, 0.29];
 /** Of each gap, the share at either end in which the photograph holds still. The stylesheet has the same figure. */
 const REST = 0.18;
@@ -59,7 +59,7 @@ function placeOf(week: number) {
 const pulledTo = (place: number) => Math.floor(place) + within((place - Math.floor(place) - REST) / (1 - 2 * REST), 0, 1);
 const placePulled = (pulled: number) => (Number.isInteger(pulled) ? pulled : Math.floor(pulled) + REST + (pulled - Math.floor(pulled)) * (1 - 2 * REST));
 
-/** What the sheet says at a point in its stretch of the page. */
+/** What the sheet says at a point on the clock. */
 function momentAt(progress: number) {
   const wound = within(progress / WOUND, 0, 1);
   const place = placeAt(progress);
@@ -83,12 +83,21 @@ type Reading = ReturnType<typeof readingAt>;
 const WHOLE: Reading = { week: WEEKS, day: JOB.days, paid: 100, near: -1, handed: false };
 const same = (a: Reading, b: Reading) => a.week === b.week && a.day === b.day && a.paid === b.paid && a.near === b.near && a.handed === b.handed;
 
+/** How long the job takes to run by itself, and to glide to a point that was chosen. */
+const RUN = 13000;
+const GLIDE = 750;
+const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+
 type Pull = { x: number; from: number; pulled: number; moving: boolean; lastX: number; lastT: number; speed: number };
 
 export function Job() {
   const scene = useRef<HTMLElement>(null);
   const clock = useRef<ReturnType<typeof createFollower> | null>(null);
   const place = useRef(0);
+  /** Where the clock stands, the run or glide in flight, and whether a hand has taken the job over. */
+  const at = useRef(0);
+  const flight = useRef(0);
+  const taken = useRef(false);
   const pull = useRef<Pull | null>(null);
   const [read, setRead] = useState(WHOLE);
   const [held, setHeld] = useState<"photo" | "chart" | null>(null);
@@ -98,6 +107,7 @@ export function Job() {
     const el = scene.current;
     if (!el) return;
     const follower = createFollower((progress) => {
+      at.current = progress;
       const now = momentAt(progress);
       place.current = now.place;
       el.style.setProperty("--q", now.wound.toFixed(4));
@@ -107,13 +117,39 @@ export function Job() {
       setRead((was) => (same(was, next) ? was : next));
     });
     clock.current = follower;
-    return () => follower.stop();
+    follower.to(0, "once");
+    return () => {
+      follower.stop();
+      cancelAnimationFrame(flight.current);
+    };
   }, []);
-  useScrollProgress(scene, {
-    range: "contain",
-    cssVar: null,
-    onProgress: (progress) => clock.current?.to(progress, prefersReducedMotion() ? "once" : "ease"),
-  });
+
+  /** Carries the clock to a point over a length of time. */
+  const fly = (to: number, ms: number, ease: (k: number) => number) => {
+    cancelAnimationFrame(flight.current);
+    const from = at.current;
+    const began = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - began) / ms);
+      clock.current?.to(from + (to - from) * ease(k), "once");
+      flight.current = k < 1 ? requestAnimationFrame(step) : 0;
+    };
+    flight.current = requestAnimationFrame(step);
+  };
+
+  // The job runs once by itself, a moment after the strips have slid in and while the sheet is on screen.
+  const inView = useInView(scene, "-25% 0px");
+  useEffect(() => {
+    if (!open || !inView || taken.current || prefersReducedMotion()) return;
+    const wait = setTimeout(() => {
+      if (!taken.current && at.current < 1) fly(1, RUN * (1 - at.current), (k) => k);
+    }, 1400);
+    return () => {
+      clearTimeout(wait);
+      // Out of view it stops where it is, and goes on from there when it is back.
+      cancelAnimationFrame(flight.current);
+    };
+  }, [open, inView]);
 
   // The strips slide in once all five photographs are ready to be shown, or after three seconds whatever has happened.
   useEffect(() => {
@@ -130,12 +166,12 @@ export function Job() {
     };
   }, []);
 
-  /** Moves the page to a point in the scene. */
+  /** Sets the clock to a point, for a hand: under it at once, or gliding there. */
   const goTo = (progress: number, glide: boolean) => {
-    const el = scene.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + progress * (el.offsetHeight - window.innerHeight), behavior: glide && !prefersReducedMotion() ? "smooth" : "instant" });
+    taken.current = true;
+    if (glide && !prefersReducedMotion()) return fly(progress, GLIDE, inOut);
+    cancelAnimationFrame(flight.current);
+    clock.current?.to(progress, prefersReducedMotion() ? "once" : "ease");
   };
   const hold = (what: "photo" | "chart" | null) => {
     clock.current?.hold(what !== null);
@@ -255,7 +291,7 @@ export function Job() {
           <div className="sp-says">
             <div className="sp-say" data-on={read.near === -1 || undefined}>
               <h2 id="sp-job-title">Eight weeks, start to finish</h2>
-              <p>One kitchen in Seksyen 17, from one spot, at five points in the job. Scroll to wind it back and run it.</p>
+              <p>One kitchen in Seksyen 17, from one spot, at five points in the job. It runs by itself; drag the chart to run it yourself.</p>
             </div>
             {stages.map((stage, i) => (
               <div key={stage.id} className="sp-say" data-on={read.near === i || undefined}>
@@ -331,7 +367,7 @@ export function Job() {
             {Array.from({ length: WEEKS + 1 }, (_, week) => (
               <span key={week} className="sp-week-line" style={{ "--w": week } as CSSProperties} />
             ))}
-            <span className="sp-hint">Scroll, or drag here</span>
+            <span className="sp-hint">Drag, or pick a week</span>
             <span className="sp-now">
               <span className="sp-now-tag">
                 Day <Roll value={String(read.day)} />

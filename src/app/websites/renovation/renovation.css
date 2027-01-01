@@ -66,7 +66,7 @@ html:has(.siap) {
     outline: none;
   }
   .sp-h2 {
-    font-size: clamp(38px, 5vw, 76px);
+    font-size: clamp(30px, 3.6vw, 46px);
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.038em;
@@ -182,7 +182,7 @@ html:has(.siap) {
     padding: clamp(8px, 1.5vh, 28px) var(--pad) 0;
   }
   .sp-h1 {
-    font-size: clamp(58px, 17.6cqw, 144px);
+    font-size: clamp(44px, 12.5cqw, 84px);
     font-weight: 800;
     line-height: 0.86;
     letter-spacing: -0.055em;
@@ -280,18 +280,16 @@ html:has(.siap) {
   .sp-job {
     --rest: 0.18;
     /* Under the photograph on a phone: the words, the chart, and room at the foot for the way back to the samples. */
-    --foot: 374px;
+    --foot: 384px;
     --ph: min(100cqw / 1.5, 100svh - var(--foot));
     container-type: inline-size;
     position: relative;
-    height: 520svh;
   }
+  /* One screen, and no taller: the job runs in place. */
   .sp-sheet {
-    position: sticky;
-    top: 0;
+    position: relative;
     display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr);
-    height: 100svh;
+    grid-template-rows: auto auto 168px;
     background: var(--paper);
     overflow: clip;
   }
@@ -499,7 +497,7 @@ html:has(.siap) {
     display: grid;
     grid-template-rows: 20px minmax(0, 1fr) 40px;
     min-height: 0;
-    margin: 10px var(--pad) 54px;
+    margin: 10px var(--pad) 44px;
   }
   /* From the back: the week lines, the bars, today's line, the names. The plot takes the pointer for all of them. */
   .sp-lanes {
@@ -678,10 +676,11 @@ html:has(.siap) {
     background: var(--sheet);
     overflow: clip;
   }
+  /* A band of the samples over the estimate, not the whole board: the estimate is what the screen is for. */
   .sp-board img {
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 5 / 2;
     object-fit: cover;
   }
   .sp-paper {
@@ -958,7 +957,7 @@ html:has(.siap) {
 
   .sp-record {
     container-type: inline-size;
-    padding: clamp(64px, 9vw, 132px) 0 clamp(56px, 8vw, 116px);
+    padding: clamp(40px, 5vw, 56px) 0;
   }
   .sp-head {
     display: grid;
@@ -1005,7 +1004,7 @@ html:has(.siap) {
   }
   .sp-jobs-frame {
     width: calc(var(--weeks) * var(--wk));
-    height: 290px;
+    height: 220px;
     background: #dcd8d0;
     overflow: clip;
 
@@ -1253,7 +1252,7 @@ html:has(.siap) {
   }
 
   .sp-log {
-    padding: 34px var(--pad) clamp(56px, 8vw, 112px);
+    padding: 34px var(--pad) clamp(36px, 5vw, 52px);
   }
   .sp-log-head {
     display: flex;
@@ -1534,9 +1533,11 @@ html:has(.siap) {
     img {
       width: 100%;
       height: auto;
+      aspect-ratio: 5 / 2;
+      object-fit: cover;
     }
     > div {
-      padding: 34px var(--pad) clamp(56px, 8vw, 112px);
+      padding: 30px var(--pad) clamp(36px, 5vw, 52px);
     }
     p {
       max-width: 33em;
@@ -1544,7 +1545,7 @@ html:has(.siap) {
     }
   }
   .sp-promise-fig {
-    font-size: clamp(42px, 5.6vw, 84px);
+    font-size: clamp(34px, 3.6vw, 46px);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -1554,7 +1555,7 @@ html:has(.siap) {
       margin-top: 8px;
     }
     + p + & {
-      margin-top: 34px;
+      margin-top: 26px;
     }
   }
 
@@ -1572,7 +1573,7 @@ html:has(.siap) {
   .sp-visit {
     display: grid;
     gap: 42px;
-    padding: clamp(64px, 9vw, 128px) var(--pad) clamp(48px, 7vw, 96px);
+    padding: clamp(40px, 5vw, 56px) var(--pad) clamp(32px, 4vw, 44px);
   }
   .sp-visit-say > p {
     max-width: 33em;
@@ -1629,7 +1630,7 @@ html:has(.siap) {
     padding: 0 var(--pad) 78px;
   }
   .sp-foot-say {
-    font-size: clamp(52px, 11.4vw, 190px);
+    font-size: clamp(38px, 6.2vw, 84px);
     font-weight: 800;
     line-height: 0.88;
     letter-spacing: -0.055em;
@@ -1655,11 +1656,11 @@ html:has(.siap) {
       font-size: 15.5px;
     }
     .sp-jobs-frame {
-      height: 340px;
+      height: 240px;
     }
     /* The photograph stands beside the rules, about as tall as the three of them, with its caption under it. */
     .sp-how {
-      padding: clamp(48px, 9vw, 80px) var(--pad) 0;
+      padding: clamp(32px, 5vw, 44px) var(--pad) 0;
     }
     .sp-who {
       display: grid;
@@ -1810,49 +1811,71 @@ html:has(.siap) {
     .sp-job {
       /* The words' column, the chart's height, and the margin over the photograph. */
       --side: clamp(300px, 23.6cqw, 440px);
-      --chart: 204px;
-      --over: 24px;
-      --pw: min(100cqw - 2 * var(--pad) - var(--side), (100svh - var(--chart) - var(--over)) * 1.85);
+      --chart: 176px;
+      --over: 20px;
+      /* The top of the page and the sheet share one screen: what the strip, the links and the headline leave is the sheet's. */
+      --head: 198px;
+      --sheet: max(430px, 100svh - var(--sx-strip) - var(--head));
+      --pw: min(100cqw - 2 * var(--pad) - var(--side), (var(--sheet) - var(--chart) - var(--over)) * 2.05);
     }
     .sp-job {
-      --ph: min(100svh - var(--chart) - var(--over), var(--pw) / 1.5);
+      --ph: min(var(--sheet) - var(--chart) - var(--over), var(--pw) / 1.5);
     }
 
     .sp-hero {
-      --say: clamp(290px, 24.8cqw, 380px);
+      --say: clamp(470px, 44cqw, 580px);
       display: grid;
       grid-template-columns: minmax(0, 1fr) var(--say);
-      align-items: end;
+      align-items: center;
       column-gap: 40px;
-      padding-top: clamp(10px, 3.4vh, 40px);
+      padding-top: clamp(4px, 1vh, 12px);
     }
     /* The line is seven times as long as its letters are tall, and has what the lede leaves it. */
     .sp-h1 {
-      font-size: min(21vh, (100cqw - 2 * var(--pad) - 40px - var(--say)) / 7.05);
+      font-size: min(9.4vh, (100cqw - 2 * var(--pad) - 40px - var(--say)) / 7.05, 78px);
       white-space: nowrap;
     }
+    /* The lede and its button on one line beside the headline. */
     .sp-hero-say {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      max-width: none;
       margin: 0;
-      font-size: 17px;
+      font-size: 15.5px;
     }
+    /* The two dates at either end of the dimension line, over the photograph's two edges. */
     .sp-span {
       grid-column: 1 / -1;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: 12px;
       justify-self: end;
       width: var(--pw);
-      margin-top: clamp(14px, 3.4vh, 34px);
+      margin-top: clamp(6px, 1.4vh, 14px);
 
       > p {
-        font-size: 14.5px;
+        font-size: 13px;
+      }
+      > p:nth-child(2) {
+        grid-column: 3;
+      }
+      strong {
+        font-size: 18px;
+      }
+      .sp-span-line {
+        grid-area: 1 / 2;
+        margin: 0 0 2px;
       }
       .sp-span-line::after {
-        bottom: calc(-1 * var(--over));
-        z-index: 2;
+        display: none;
       }
     }
 
     .sp-sheet {
       grid-template-columns: minmax(0, 1fr) var(--pw);
       grid-template-rows: var(--ph) minmax(0, 1fr);
+      height: var(--sheet);
       padding: var(--over) var(--pad) 0;
     }
     .sp-shot {
@@ -1865,32 +1888,32 @@ html:has(.siap) {
       grid-area: 1 / 1 / 3 / 2;
       display: flex;
       flex-direction: column;
-      padding: 0 40px 68px 0;
+      padding: 0 32px 14px 0;
     }
     .sp-read-week {
       > span:first-child {
         font-size: 15px;
       }
       .sx-roll {
-        font-size: min(190px, 25vh);
+        font-size: min(104px, 13vh);
         line-height: 0.88;
       }
     }
     .sp-says {
-      margin-top: 18px;
+      margin-top: 10px;
     }
     .sp-say {
       h2,
       h3 {
-        font-size: clamp(25px, 2.1cqw, 34px);
+        font-size: clamp(21px, 1.75cqw, 26px);
         line-height: 1.08;
         letter-spacing: -0.03em;
         text-wrap: balance;
       }
       p {
-        margin-top: 10px;
-        font-size: 16.5px;
-        line-height: 1.45;
+        margin-top: 6px;
+        font-size: 15px;
+        line-height: 1.42;
       }
     }
     .sp-facts {
@@ -1904,21 +1927,21 @@ html:has(.siap) {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        padding: 8px 0;
+        padding: 5px 0;
         border-top: 1px solid var(--line);
       }
       dt {
-        font-size: 15px;
+        font-size: 14px;
       }
       dd {
-        font-size: 16px;
+        font-size: 15px;
       }
     }
     .sp-block {
       position: static;
-      padding-top: 9px;
+      padding-top: 6px;
       border-top: 1px solid var(--line);
-      font-size: 14px;
+      font-size: 13px;
       text-align: left;
     }
     .sp-gantt {
@@ -1951,6 +1974,7 @@ html:has(.siap) {
       --side: clamp(230px, 30cqw, 340px);
       --chart: 104px;
       --over: 8px;
+      --sheet: max(300px, 100svh);
     }
     .sp-read {
       padding: 0 22px 54px 0;
@@ -2028,14 +2052,17 @@ html:has(.siap) {
     }
     .sp-hero-say .sp-btn {
       display: inline-flex;
-      margin-top: 16px;
+      flex: none;
+      min-height: 44px;
+      padding: 0 18px;
+      font-size: 15px;
     }
 
     /* The samples lie on their board, and the estimate is a sheet of paper put down beside them. */
     .sp-price {
       display: grid;
       justify-items: end;
-      padding: clamp(36px, 5vw, 72px) var(--pad);
+      padding: clamp(28px, 3.4vw, 44px) var(--pad);
       background: #e9cda3;
       isolation: isolate;
     }
@@ -2051,17 +2078,59 @@ html:has(.siap) {
       }
     }
     .sp-paper {
-      width: min(600px, 54vw);
-      padding: 40px 42px 34px;
+      width: min(960px, 75vw);
+      padding: 28px 34px 26px;
       box-shadow: 0 1px 2px rgb(74 50 18 / 0.28), 0 12px 26px rgb(74 50 18 / 0.2), 0 40px 80px rgb(74 50 18 / 0.22);
 
       .sp-h2 {
-        font-size: 44px;
+        font-size: 34px;
       }
     }
+    /* What you choose on the left, what it comes to on the right. */
     .sp-est {
-      gap: 22px;
-      margin-top: 22px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px 0;
+      margin-top: 18px;
+
+      > * {
+        grid-column: 1;
+        padding-right: 34px;
+      }
+    }
+    .sp-est > .sp-answer {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      padding: 0 0 0 34px;
+      border-top: 0;
+      border-left: 1px solid var(--ink);
+    }
+    .sp-answer-facts {
+      margin: 14px 0 16px;
+    }
+    .sp-answer-price {
+      font-size: min(42px, 4.7cqw);
+    }
+    .sp-answer-list {
+      margin-bottom: 16px;
+      font-size: 15px;
+
+      li {
+        break-inside: avoid;
+      }
+    }
+    /* Where the sheet is narrow, its two halves are too: the spaces go two by two and the list in one column. */
+    @container (max-width: 840px) {
+      .sp-opts[data-pairs] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sp-answer-list {
+        columns: 1;
+        min-height: 0;
+      }
+    }
+    .sp-answer-small {
+      margin-top: 10px;
+      font-size: 13.5px;
     }
 
     .sp-head {
@@ -2074,7 +2143,7 @@ html:has(.siap) {
       --gap: 18px;
       --wk: calc((100cqw - 2 * var(--pad) - 2 * var(--gap)) / var(--all));
       flex-direction: row-reverse;
-      margin-top: clamp(32px, 4vw, 56px);
+      margin-top: 28px;
       overflow: visible;
 
       li {
@@ -2085,16 +2154,20 @@ html:has(.siap) {
       }
     }
     .sp-jobs-frame {
-      height: clamp(340px, 33cqw, 640px);
+      height: clamp(180px, 15cqw, 260px);
     }
     .sp-ledger {
       --wk: calc((100cqw - 2 * var(--pad) - 36px) / var(--all));
-      margin-top: clamp(40px, 5vw, 72px);
+      margin-top: 26px;
 
       li {
         grid-template-columns: calc(12.6 * var(--wk)) minmax(0, 1fr);
         column-gap: 0;
-        padding: 18px 0 20px;
+        padding: 9px 0 11px;
+        font-size: 14.5px;
+      }
+      h3 {
+        font-size: 16px;
       }
       h3 + p {
         grid-column: 1;
@@ -2103,7 +2176,7 @@ html:has(.siap) {
       }
       .sp-weeks {
         grid-column: 1;
-        margin: 14px 0 0;
+        margin: 7px 0 0;
       }
       .sp-ledger-taken,
       .sp-ledger-band,
@@ -2122,59 +2195,99 @@ html:has(.siap) {
       }
     }
 
-    /* The whole photograph again, most of the height of the window, with the rules beside it. */
+    /* The photograph, the three rules and the diary under them share one screen. */
     .sp-how {
-      padding: 0;
+      padding: clamp(32px, 3.4vw, 44px) var(--pad) 0;
     }
     .sp-who {
-      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
-      column-gap: 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      column-gap: clamp(32px, 4vw, 64px);
     }
     .sp-farid-stage {
-      height: clamp(560px, 74svh, 760px);
+      height: clamp(250px, 36svh, 340px);
       aspect-ratio: auto;
     }
     .sp-farid-shot img {
-      object-position: 58% 40%;
+      object-position: 58% 34%;
     }
     .sp-farid-says {
-      padding-inline: var(--pad);
+      padding: 8px 0 0;
+      font-size: 13.5px;
     }
     .sp-rules {
-      padding: 48px var(--pad) 48px clamp(36px, 4.4vw, 84px);
+      padding: 0;
 
       ul {
-        margin-top: 30px;
+        margin-top: 16px;
+      }
+      li {
+        padding: 10px 0 12px;
+      }
+      h3 {
+        font-size: 18px;
       }
       p {
-        font-size: 16px;
+        max-width: none;
+        margin-top: 2px;
+        font-size: 15px;
+        line-height: 1.4;
       }
     }
     .sp-log {
-      padding: clamp(48px, 6vw, 88px) var(--pad) clamp(56px, 8vw, 112px);
+      padding: 22px 0 clamp(32px, 3.4vw, 44px);
+    }
+    .sp-log-head h3 {
+      max-width: none;
+      font-size: 16px;
+    }
+    .sp-days {
+      margin-top: 8px;
     }
     .sp-diary {
       --gap: 8px;
-      padding-bottom: 88px;
+      padding-bottom: 74px;
+
+      li {
+        --h: clamp(150px, 24svh, 210px);
+      }
+    }
+    .sp-diary-note {
+      top: calc(var(--h) + 10px);
+    }
+    .sp-diary-text {
+      font-size: 14.5px;
     }
 
+    /* A band: the photograph, then the two guarantees side by side. */
     .sp-promise {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 
       img {
-        height: 100%;
-        min-height: 560px;
-        max-height: max(560px, 82svh);
+        height: clamp(220px, 32svh, 300px);
         object-fit: cover;
       }
       > div {
-        align-self: center;
-        padding: 48px var(--pad) 48px clamp(36px, 5vw, 96px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+        align-content: center;
+        column-gap: clamp(28px, 3.6vw, 56px);
+        padding: 24px var(--pad) 24px clamp(32px, 4vw, 64px);
+      }
+      p:not(.sp-promise-fig) {
+        font-size: 15.5px;
+        line-height: 1.45;
       }
     }
-    .sp-promise-fig + p + .sp-promise-fig {
-      margin-top: 52px;
+    .sp-promise-fig {
+      + p + & {
+        margin-top: 0;
+      }
+    }
+    .sp-foot-small {
+      margin-top: 18px;
     }
     .sp-visit {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
